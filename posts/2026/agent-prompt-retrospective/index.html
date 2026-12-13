@@ -1,379 +1,214 @@
-<!DOCTYPE html><html dir="ltr" lang="zh-CN" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://0xfelix.li/posts/2026/agent-prompt-retrospective/"><meta name="generator" content="Astro v5.18.2"><!-- General Meta Tags --><title>11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框 | Stack Ashes</title><meta name="title" content="11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框 | Stack Ashes"><meta name="description" content="我让 Agent 读完了我过去 8 个月和 Claude Code、Codex 的全部对话记录，只看我自己打的字。数据推翻了我原来的假设，也把三件看起来无关的事连成了同一个 bug。"><meta name="author" content="felix"><link rel="sitemap" href="/sitemap-index.xml"><!-- Open Graph / Facebook --><meta property="og:title" content="11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框 | Stack Ashes"><meta property="og:description" content="我让 Agent 读完了我过去 8 个月和 Claude Code、Codex 的全部对话记录，只看我自己打的字。数据推翻了我原来的假设，也把三件看起来无关的事连成了同一个 bug。"><meta property="og:url" content="https://0xfelix.li/posts/2026/agent-prompt-retrospective/"><meta property="og:image" content="https://0xfelix.li/astropaper-og.jpg"><!-- Article Published/Modified time --><meta property="article:published_time" content="2026-09-12T15:00:00.000Z"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://0xfelix.li/posts/2026/agent-prompt-retrospective/"><meta property="twitter:title" content="11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框 | Stack Ashes"><meta property="twitter:description" content="我让 Agent 读完了我过去 8 个月和 Claude Code、Codex 的全部对话记录，只看我自己打的字。数据推翻了我原来的假设，也把三件看起来无关的事连成了同一个 bug。"><meta property="twitter:image" content="https://0xfelix.li/astropaper-og.jpg"><!-- Google JSON-LD Structured data --><script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框","description":"我让 Agent 读完了我过去 8 个月和 Claude Code、Codex 的全部对话记录，只看我自己打的字。数据推翻了我原来的假设，也把三件看起来无关的事连成了同一个 bug。","image":"https://0xfelix.li/astropaper-og.jpg","url":"https://0xfelix.li/posts/2026/agent-prompt-retrospective/","mainEntityOfPage":{"@type":"WebPage","@id":"https://0xfelix.li/posts/2026/agent-prompt-retrospective/"},"datePublished":"2026-09-12T15:00:00.000Z","inLanguage":"zh-CN","keywords":"AI, Agent, Productivity, Thinking","author":{"@type":"Person","name":"felix","url":"https://github.com/0xfelixli"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://0xfelix.li/"},{"@type":"ListItem","position":2,"name":"Posts","item":"https://0xfelix.li/posts/"},{"@type":"ListItem","position":3,"name":"11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框","item":"https://0xfelix.li/posts/2026/agent-prompt-retrospective/"}]}]</script><!-- Enable RSS feed auto-discovery  --><!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery --><link rel="alternate" type="application/rss+xml" title="Stack Ashes" href="https://0xfelix.li/rss.xml"><meta name="theme-color" content=""><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CDGfc0hd.js"></script><!-- Minimal inline script to prevent FOUC - sets theme immediately --><script>
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Felix Leo RSS"
+      href="/rss.xml"
+    />
+    <script>
       (function () {
-        const initialColorScheme = ""; // "light" | "dark"
-        const currentTheme = localStorage.getItem("theme");
-
-        function getPreferTheme() {
-          if (currentTheme) return currentTheme;
-          if (initialColorScheme) return initialColorScheme;
-          return window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-        }
-
-        const themeValue = getPreferTheme();
-
-        // Set theme immediately to prevent flash
-        document.firstElementChild?.setAttribute("data-theme", themeValue);
-
-        // Export minimal API for external script
-        window.theme = {
-          themeValue: themeValue,
-          getTheme: () => window.theme.themeValue,
-          setTheme: val => {
-            window.theme.themeValue = val;
-          },
-        };
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches;
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : prefersDark
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
       })();
-    </script><link rel="stylesheet" href="/_astro/about.DrLuIULL.css">
-<style>#image-lightbox{position:fixed;inset:0;z-index:60;display:none}#image-lightbox.is-open{display:block}.image-lightbox__backdrop{display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:1rem;border:0;background:#000000d1;padding:1rem;cursor:zoom-out}.image-lightbox__image{max-width:min(96vw,1440px);max-height:86vh;border:1px solid rgb(255 255 255 / .18);background:#fff;object-fit:contain}.image-lightbox__caption{max-width:min(90vw,960px);color:#fff;font-size:.875rem;line-height:1.5;text-align:center}
-@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}[data-astro-transition-scope]{animation:none!important}}
-:where([data-astro-image]){object-fit:var(--fit);object-position:var(--pos);height:auto}:where([data-astro-image=full-width]){width:100%}:where([data-astro-image=constrained]){max-width:100%}
-</style><style>[data-astro-transition-scope="astro-undyc7o6-1"] { view-transition-name: _11373-\6761-prompt-\7684\590D\76D8\FF1A\6211\4EE5\4E3A\81EA\5DF1\5728\7528-agent\FF0C\5176\5B9E\662F\5728\7528\641C\7D22\6846; }@layer astro { ::view-transition-old(_11373-\6761-prompt-\7684\590D\76D8\FF1A\6211\4EE5\4E3A\81EA\5DF1\5728\7528-agent\FF0C\5176\5B9E\662F\5728\7528\641C\7D22\6846) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(_11373-\6761-prompt-\7684\590D\76D8\FF1A\6211\4EE5\4E3A\81EA\5DF1\5728\7528-agent\FF0C\5176\5B9E\662F\5728\7528\641C\7D22\6846) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(_11373-\6761-prompt-\7684\590D\76D8\FF1A\6211\4EE5\4E3A\81EA\5DF1\5728\7528-agent\FF0C\5176\5B9E\662F\5728\7528\641C\7D22\6846) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(_11373-\6761-prompt-\7684\590D\76D8\FF1A\6211\4EE5\4E3A\81EA\5DF1\5728\7528-agent\FF0C\5176\5B9E\662F\5728\7528\641C\7D22\6846) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-undyc7o6-1"],
-			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-undyc7o6-1"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-undyc7o6-1"],
-			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-undyc7o6-1"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-undyc7o6-1"],
-			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-undyc7o6-1"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-undyc7o6-1"],
-			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-undyc7o6-1"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-36ssibgs-2"] { view-transition-name: ai; }@layer astro { ::view-transition-old(ai) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(ai) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(ai) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(ai) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-2"],
-			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-2"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-2"],
-			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-2"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-2"],
-			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-2"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-2"],
-			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-2"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-36ssibgs-3"] { view-transition-name: agent; }@layer astro { ::view-transition-old(agent) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(agent) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(agent) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(agent) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-3"],
-			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-3"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-3"],
-			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-3"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-3"],
-			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-3"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-3"],
-			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-3"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-36ssibgs-4"] { view-transition-name: productivity; }@layer astro { ::view-transition-old(productivity) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(productivity) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(productivity) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(productivity) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-4"],
-			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-4"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-4"],
-			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-4"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-4"],
-			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-4"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-4"],
-			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-4"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-36ssibgs-5"] { view-transition-name: thinking; }@layer astro { ::view-transition-old(thinking) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(thinking) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(thinking) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(thinking) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-5"],
-			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-5"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-5"],
-			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-5"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-5"],
-			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-5"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-5"],
-			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-5"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style></head> <body>  <a id="skip-to-content" href="#main-content" class="absolute start-16 -top-full z-50 bg-background px-3 py-2 text-accent backdrop-blur-lg transition-all focus:top-4">
-Skip to content
-</a> <header class="app-layout flex flex-col items-center justify-between sm:flex-row"> <div id="top-nav-wrap" class="py-4 sm:py-6 border-b border-border relative w-full bg-background flex items-baseline justify-between sm:items-center"> <a href="/" class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"> Stack Ashes </a> <nav id="nav-menu" class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"> <button id="menu-btn" class="focus-outline self-end p-2 sm:hidden" aria-label="Open Menu" aria-expanded="false" aria-controls="menu-items"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden" id="close-icon"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-menu-deep" id="menu-icon"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 6h16" /><path d="M7 12h13" /><path d="M10 18h10" /></svg> </button> <ul id="menu-items" class="mt-4 grid w-44 grid-cols-2 place-content-center gap-2 [&#38;>li>a]:block [&#38;>li>a]:px-4 [&#38;>li>a]:py-3 [&#38;>li>a]:text-center [&#38;>li>a]:font-medium [&#38;>li>a]:hover:text-accent sm:[&#38;>li>a]:px-2 sm:[&#38;>li>a]:py-1 hidden sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0"> <li class="col-span-2"> <a href="/posts" class="active-nav">
-Posts
-</a> </li> <li class="col-span-2"> <a href="/tags">
-Tags
-</a> </li> <li class="col-span-2"> <a href="/gallery">
-Gallery
-</a> </li> <li class="col-span-2"> <a href="/about">
-About
-</a> </li> <li class="col-span-2"> <a href="/archives" title="Archives" aria-label="archives" class="group inline-flex items-center gap-1 hover:text-accent focus-outline flex justify-center p-3 sm:p-1">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden sm:inline-block"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" /><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" /><path d="M10 12l4 0" /></svg> <span class="sm:sr-only">Archives</span>  </a> </li> <li class="col-span-1 flex items-center justify-center"> <a href="/search" title="Search" aria-label="search" class="group inline-flex items-center gap-1 hover:text-accent focus-outline flex p-3 sm:p-1">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg> <span class="sr-only">Search</span>  </a> </li> <li class="col-span-1 flex items-center justify-center"> <button id="theme-btn" class="focus-outline relative size-12 p-4 sm:size-8 hover:[&>svg]:stroke-accent" title="Toggles light & dark" aria-label="auto" aria-live="polite"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-[50%] left-[50%] -translate-[50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-[50%] left-[50%] -translate-[50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656z" /><path d="M6.343 17.657l-1.414 1.414" /><path d="M6.343 6.343l-1.414 -1.414" /><path d="M17.657 6.343l1.414 -1.414" /><path d="M17.657 17.657l1.414 1.414" /><path d="M4 12h-2" /><path d="M12 4v-2" /><path d="M20 12h2" /><path d="M12 20v2" /></svg> </button> </li> </ul> </nav> </div> </header> <script type="module">function s(){const e=document.querySelector("#menu-btn"),t=document.querySelector("#menu-items"),n=document.querySelector("#menu-icon"),o=document.querySelector("#close-icon");!e||!t||!n||!o||e.addEventListener("click",()=>{const c=e.getAttribute("aria-expanded")==="true";e.setAttribute("aria-expanded",c?"false":"true"),e.setAttribute("aria-label",c?"Open Menu":"Close Menu"),t.classList.toggle("hidden"),n.classList.toggle("hidden"),o.classList.toggle("hidden")})}s();document.addEventListener("astro:after-swap",s);</script> <div class="app-layout flex items-center justify-start"><a id="back-button" href="/" class="group inline-flex items-center gap-1 hover:text-accent focus-outline -ms-2 mt-8 mb-2 hover:text-foreground/75"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 rtl:rotate-180"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 6l-6 6l6 6" /></svg><span>Go back</span> </a></div><script type="module">function o(){const t=document.querySelector("#back-button"),e=sessionStorage.getItem("backUrl");e&&t&&(t.href=e)}document.addEventListener("astro:page-load",o);o();</script> <main id="main-content" class="app-layout pb-12" data-pagefind-body> <header> <h1 class="inline-block text-2xl font-bold text-accent sm:text-3xl" data-astro-transition-scope="astro-undyc7o6-1"> 11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框 </h1> <div class="my-2 flex items-center gap-2"> <div class="flex items-center gap-x-2 opacity-80"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 min-w-5.5"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M7 14h.013" /><path d="M10.01 14h.005" /><path d="M13.01 14h.005" /><path d="M16.015 14h.005" /><path d="M13.015 17h.005" /><path d="M7.01 17h.005" /><path d="M10.01 17h.005" /></svg>  <time class="text-sm sm:text-base" datetime="2026-09-12T15:00:00.000Z">12 Sep, 2026</time> </div> <span aria-hidden="true" class="max-sm:hidden hidden">|</span>  </div>  </header> <article id="article" class="app-prose mt-8 w-full max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"> <h1 id="11373-条-prompt-的复盘我以为自己在用-agent其实是在用搜索框">11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框</h1>
-<p>过去 8 个月，我和 Claude Code、Codex 的全部对话都躺在硬盘上，3.3 GB，3418 个会话。我一次都没打开过。</p>
+    </script>
+    <link href="../../../_app/immutable/entry/start.Ct6W1PO4.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BLO37vgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DoQtsa-x.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/D6Cz1G6n.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CPSKQJLE.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/7m06ljAY.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.dE6dEsAX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DTcI4RIq.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DfCH76F1.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DFgrJFZt.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.Ct5Ed-TT.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DsTKkNLz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CU_XNg6h.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/7i3752Jg.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/D-xsQMR7.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DU50AzaH.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BiYdqMxN.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/jC3TE6Qd.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CJY7qZoc.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/8.DhCfFLa_.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CngN1jo9.js" rel="modulepreload">
+		<!--g8f9lq--><meta name="description" content="我让 Agent 读完了我过去 8 个月和 Claude Code、Codex 的全部对话记录，只看我自己打的字。数据推翻了我原来的假设，也把三件看起来无关的事连成了同一个 bug。"/> <link rel="canonical" href="https://defei.li/posts/2026/agent-prompt-retrospective/"/> <meta property="og:type" content="article"/> <meta property="og:title" content="11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框"/> <meta property="og:description" content="我让 Agent 读完了我过去 8 个月和 Claude Code、Codex 的全部对话记录，只看我自己打的字。数据推翻了我原来的假设，也把三件看起来无关的事连成了同一个 bug。"/> <meta property="og:url" content="https://defei.li/posts/2026/agent-prompt-retrospective/"/> <!----><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框","description":"我让 Agent 读完了我过去 8 个月和 Claude Code、Codex 的全部对话记录，只看我自己打的字。数据推翻了我原来的假设，也把三件看起来无关的事连成了同一个 bug。","datePublished":"2026-09-12T15:00:00.000Z","url":"https://defei.li/posts/2026/agent-prompt-retrospective/","inLanguage":"zh-CN","keywords":"AI, Agent, Productivity, Thinking","author":{"@type":"Person","name":"felix","url":"https://github.com/0xfelixli"}}</script><!----><!----><title>11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框 · Felix Leo</title>
+		<link href="../../../_app/immutable/assets/0.Dy-9h-UN.css" rel="stylesheet">
+  </head>
+  <body
+    data-sveltekit-preload-data="hover"
+    class="flex min-h-svh flex-col bg-bg text-ink antialiased"
+  >
+    <div style="display: contents"><!--[--><!--[0--><!--[--><a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[6px] focus:bg-ink focus:px-3 focus:py-1.5 focus:text-xs focus:text-paper">跳到正文</a> <header class="pt-7 pb-6 sm:pt-10 sm:pb-8"><div class="ia-sheet flex items-center justify-between gap-4 text-[12.5px]"><a href="/" class="font-medium text-ink-2 transition-colors hover:text-ink">Felix Leo</a> <nav aria-label="导航" class="flex items-center gap-4 sm:gap-5"><!--[--><a href="/projects/" class="transition-colors text-ink-2 hover:text-ink">项目</a><a href="/posts/" class="transition-colors font-medium text-ink">文章</a><a href="/gallery/" class="transition-colors text-ink-2 hover:text-ink">照片</a><a href="/about/" class="transition-colors text-ink-2 hover:text-ink">关于</a><!--]--></nav></div></header><!----> <main id="main-content" class="flex-1"><!--[--><div class="ia-sheet pt-4 sm:pt-8"><div class="mb-7"><a href="/posts/" class="text-[12px] text-ink-2 transition-colors hover:text-ink">‹ 文章</a></div> <header class="space-y-3 pb-10"><h1 class="ia-h1">11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框</h1> <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-ink-2 tabular-nums"><time datetime="2026-09-12T15:00:00.000Z">2026-09-12</time> <span class="text-fade">·</span> <span><span class="text-ink">4121</span> 字</span> <span class="text-fade">·</span> <span><span class="text-ink">11</span> 分钟</span> <!--[-1--><!--]--> <!--[-1--><!--]--></div></header> <!--[0--><details class="mb-9 xl:hidden"><summary class="cursor-pointer text-[12px] text-ink-2">目录 (10)</summary> <ul class="mt-2.5 space-y-1.5 text-[12.5px]"><!--[--><li><a href="#太长也要读" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>太长也要读</a></li><li><a href="#一数据从哪来" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>一、数据从哪来</a></li><li><a href="#二我的纠正率是常数" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>二、我的纠正率是常数</a></li><li><a href="#三错位一执行免费了我却在规格上省字" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>三、错位一：执行免费了，我却在规格上省字</a></li><li><a href="#四错位二我怀疑它的结论但不怀疑自己的前提" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>四、错位二：我怀疑它的结论，但不怀疑自己的前提</a></li><li><a href="#五错位三解释免费了理解反而更少发生" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>五、错位三：解释免费了，理解反而更少发生</a></li><li><a href="#六把三件事连起来同一个-bug" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>六、把三件事连起来：同一个 bug</a></li><li><a href="#七做对的事以及它们为什么有效" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>七、做对的事，以及它们为什么有效</a></li><li><a href="#八接下来-30-天的规则" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>八、接下来 30 天的规则</a></li><li><a href="#九怎么复现" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>九、怎么复现</a></li><!--]--></ul></details><!--]--> <article id="article-body" class="ia-prose"><!----><p>过去 8 个月，我和 Claude Code、Codex 的全部对话都躺在硬盘上，3.3 GB，3418 个会话。我一次都没打开过。</p>
 <p>这次我让 Agent 把它们全读了一遍，但只看一种东西：我自己敲进去的字。不看它回了什么，不看代码改了什么，只看我说了什么、怎么说的、说完之后又说了什么。</p>
-<p>一开始我想验证的假设很朴素：我 prompt 写得太短，所以返工多。数据说这个假设不成立。真正的问题比”写短了”难看。</p>
-<h2 id="太长也要读">太长也要读</h2>
+<p>一开始我想验证的假设很朴素：我 prompt 写得太短，所以返工多。数据说这个假设不成立。真正的问题比"写短了"难看。</p>
+<h2 id="太长也要读">太长也要读<a class="heading-anchor" aria-label="定位到此小节" href="#太长也要读">#</a></h2>
 <ul>
 <li>8 个月，我亲手打了 11373 条 prompt，约 560 万字（含粘贴）。模型产出约 1.25 亿 token。输入和输出的比例超过 1:20。</li>
 <li>我的纠正率是一个常数：不管 prompt 长短、一天开几个会话、几点钟，我发现 Agent 错误的比例都在 4% 上下。限制我纠错的是我的注意力预算。短 prompt 的代价是我没有标准去判断该不该返工。</li>
-<li>只有 1.8% 的 prompt 说了”做完的样子”。一字批准（“实施""继续""做吧”）有 301 次。</li>
-<li>“你确定吗 / 对抗式审查”和”对吧 / 是不是更好”两种句式逐月同步上涨。我对 Agent 的结论越来越怀疑，对自己的前提越来越不怀疑。</li>
-<li>同一个核心概念被讲了三遍，5 个月后我还是说”我还是不理解”。两天前的复盘给出四条规则，两天后配置文件一个字没动。这两件事是同一个 bug：把”看懂了”当成了”做到了”。Agent 让”看懂”变得无限便宜，这个 bug 因此被放大。</li>
+<li>只有 1.8% 的 prompt 说了"做完的样子"。一字批准（"实施""继续""做吧"）有 301 次。</li>
+<li>"你确定吗 / 对抗式审查"和"对吧 / 是不是更好"两种句式逐月同步上涨。我对 Agent 的结论越来越怀疑，对自己的前提越来越不怀疑。</li>
+<li>同一个核心概念被讲了三遍，5 个月后我还是说"我还是不理解"。两天前的复盘给出四条规则，两天后配置文件一个字没动。这两件事是同一个 bug：把"看懂了"当成了"做到了"。Agent 让"看懂"变得无限便宜，这个 bug 因此被放大。</li>
 </ul>
-<h2 id="一数据从哪来">一、数据从哪来</h2>
-<p>本机两份原始记录：Claude Code 的 <code>~/.claude/projects/</code>，Codex 的 <code>~/.codex/sessions/</code>，都是 JSONL。我用 <a href="https://github.com/huggingface/funes">funes</a> 索引成可检索的记忆，再写脚本只抽 <code>role=user</code> 且来源是真人输入的消息，过滤掉系统注入、工具回传和子 agent 的任务书。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>指标</th><th>数值</th></tr></thead><tbody><tr><td>时间范围</td><td>2026-01-05 到 09-12，140 个活跃日</td></tr><tr><td>有真人输入的会话</td><td>978（总 3418，其余是自动化流水线）</td></tr><tr><td>prompt 数</td><td>11373（Claude Code 4936，Codex 6437）</td></tr><tr><td>我的输入</td><td>约 560 万字</td></tr><tr><td>模型输出</td><td>约 1.25 亿 token（Claude 6980 万，Codex 5500 万）</td></tr><tr><td>手动中断</td><td>158 次，8 月占 99</td></tr></tbody></table>
-<p><img alt="2026 年 3 到 9 月每月 prompt 数与中位长度" loading="lazy" decoding="async" fetchpriority="auto" width="760" height="360" src="/_astro/agent-prompt-retro-monthly.BU9uJgfA_iu4t0.svg" ></p>
+<h2 id="一数据从哪来">一、数据从哪来<a class="heading-anchor" aria-label="定位到此小节" href="#一数据从哪来">#</a></h2>
+<p>本机两份原始记录：Claude Code 的 <code>~/.claude/projects/</code>，Codex 的 <code>~/.codex/sessions/</code>，都是 JSONL。我用 <a href="https://github.com/huggingface/funes" target="_blank" rel="noopener noreferrer">funes</a> 索引成可检索的记忆，再写脚本只抽 <code>role=user</code> 且来源是真人输入的消息，过滤掉系统注入、工具回传和子 agent 的任务书。</p>
+<table class="article-table">
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间范围</td>
+<td>2026-01-05 到 09-12，140 个活跃日</td>
+</tr>
+<tr>
+<td>有真人输入的会话</td>
+<td>978（总 3418，其余是自动化流水线）</td>
+</tr>
+<tr>
+<td>prompt 数</td>
+<td>11373（Claude Code 4936，Codex 6437）</td>
+</tr>
+<tr>
+<td>我的输入</td>
+<td>约 560 万字</td>
+</tr>
+<tr>
+<td>模型输出</td>
+<td>约 1.25 亿 token（Claude 6980 万，Codex 5500 万）</td>
+</tr>
+<tr>
+<td>手动中断</td>
+<td>158 次，8 月占 99</td>
+</tr>
+</tbody>
+</table>
+<p><img src="/assets/img/2026/agent-prompt-retro-monthly.svg" alt="2026 年 3 到 9 月每月 prompt 数与中位长度" loading="lazy" decoding="async"></p>
 <p>8 月是分水岭：5821 条，是 7 月的 7 倍。那个月我开始在多个终端面板里同时跑多个 Agent。量涨了 7 倍，每条 prompt 的中位长度从 4 月的 91 字掉到 20 字，10 字以内的占比从 16% 涨到 29%。</p>
 <p>看到这张图的时候，我以为故事已经讲完了：并行导致注意力稀释，prompt 变短，返工变多。然后我去验证，发现后半句是错的。</p>
-<h2 id="二我的纠正率是常数">二、我的纠正率是常数</h2>
-<p>我把所有带纠正意味的 prompt 挑出来（“不对""你理解错了""我的意思是""还是不行""为什么没有”），算它们在不同条件下的占比：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>切法</th><th>纠正率</th></tr></thead><tbody><tr><td>一天只开 1–2 个会话</td><td>3.8%</td></tr><tr><td>一天开 10 个以上会话</td><td>3.5%</td></tr><tr><td>会话里短 prompt 少于 15%</td><td>4.4%</td></tr><tr><td>会话里短 prompt 超过 45%</td><td>3.3%</td></tr><tr><td>上午 9–12 点</td><td>5.1%</td></tr><tr><td>深夜 23 点到 4 点</td><td>3.3%</td></tr></tbody></table>
+<h2 id="二我的纠正率是常数">二、我的纠正率是常数<a class="heading-anchor" aria-label="定位到此小节" href="#二我的纠正率是常数">#</a></h2>
+<p>我把所有带纠正意味的 prompt 挑出来（"不对""你理解错了""我的意思是""还是不行""为什么没有"），算它们在不同条件下的占比：</p>
+<table class="article-table">
+<thead>
+<tr>
+<th>切法</th>
+<th>纠正率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一天只开 1–2 个会话</td>
+<td>3.8%</td>
+</tr>
+<tr>
+<td>一天开 10 个以上会话</td>
+<td>3.5%</td>
+</tr>
+<tr>
+<td>会话里短 prompt 少于 15%</td>
+<td>4.4%</td>
+</tr>
+<tr>
+<td>会话里短 prompt 超过 45%</td>
+<td>3.3%</td>
+</tr>
+<tr>
+<td>上午 9–12 点</td>
+<td>5.1%</td>
+</tr>
+<tr>
+<td>深夜 23 点到 4 点</td>
+<td>3.3%</td>
+</tr>
+</tbody>
+</table>
 <p>几乎是一条直线。prompt 写得再短、会话开得再多、熬得再晚，我发现错误的比例都不变，甚至深夜和高并发时还略低。</p>
-<p>只有一种解释说得通：我能发现的错误数量，受限于我愿意花在核对上的注意力。我每天分给”检查”的预算是固定的，Agent 产出多少，我就按这个预算抽查多少。产出翻 7 倍，抽查比例就降到七分之一。</p>
-<p>这也解释了为什么短 prompt 看起来”没有代价”。代价是沉默的接受。我用”实施”批准了一个方案，没有说做完该长什么样，那么它做出来的任何东西我都没有依据说”不对”。</p>
-<p>这个发现把我原来想写的”六个坏习惯”重新排了一遍。它们是三处错位的不同表现：我在规格、判断、学习这三件事上都用了旧的方式，而 Agent 恰恰把这三件事变成了人唯一还需要做的事。</p>
-<h2 id="三错位一执行免费了我却在规格上省字">三、错位一：执行免费了，我却在规格上省字</h2>
-<p>Agent 出现之前，一个任务的成本大头在执行。写清需求花 10 分钟，实现花两天，所以”需求写清楚”这件事有天然的压力：写不清楚，两天就白费。</p>
+<p>只有一种解释说得通：我能发现的错误数量，受限于我愿意花在核对上的注意力。我每天分给"检查"的预算是固定的，Agent 产出多少，我就按这个预算抽查多少。产出翻 7 倍，抽查比例就降到七分之一。</p>
+<p>这也解释了为什么短 prompt 看起来"没有代价"。代价是沉默的接受。我用"实施"批准了一个方案，没有说做完该长什么样，那么它做出来的任何东西我都没有依据说"不对"。</p>
+<p>这个发现把我原来想写的"六个坏习惯"重新排了一遍。它们是三处错位的不同表现：我在规格、判断、学习这三件事上都用了旧的方式，而 Agent 恰恰把这三件事变成了人唯一还需要做的事。</p>
+<h2 id="三错位一执行免费了我却在规格上省字">三、错位一：执行免费了，我却在规格上省字<a class="heading-anchor" aria-label="定位到此小节" href="#三错位一执行免费了我却在规格上省字">#</a></h2>
+<p>Agent 出现之前，一个任务的成本大头在执行。写清需求花 10 分钟，实现花两天，所以"需求写清楚"这件事有天然的压力：写不清楚，两天就白费。</p>
 <p>现在实现是几分钟到几小时，还不用我动手。执行变便宜了，规格和验收成了整个链条里唯一由我提供的输入。按理说我应该把省下来的时间全砸在这两件事上。数据说我做了相反的事：</p>
 <ul>
-<li>说清”做完的样子”（写到哪个文件、哪个测试变绿、最后一行输出什么）的 prompt 只占 1.8%。</li>
+<li>说清"做完的样子"（写到哪个文件、哪个测试变绿、最后一行输出什么）的 prompt 只占 1.8%。</li>
 <li>一字批准 301 次。其中 8% 在接下来三条 prompt 里出现了纠正，剩下 92% 我不知道对不对，因为没有标准。</li>
-<li>“做的咋样了""做完了吗”问了 96 次。我没有告诉 Agent 完成信号是什么，所以它不知道什么时候该主动汇报，我只能隔一会儿去戳一下。每一下都是一轮上下文，而且它为了回答”咋样了”还得先盘一遍状态。</li>
-<li>“最合适的方案是什么""最优方案是什么""根本的解决方案是什么”在不同日子里反复出现。我在让它替我做选择，然后用”实施”签字。</li>
+<li>"做的咋样了""做完了吗"问了 96 次。我没有告诉 Agent 完成信号是什么，所以它不知道什么时候该主动汇报，我只能隔一会儿去戳一下。每一下都是一轮上下文，而且它为了回答"咋样了"还得先盘一遍状态。</li>
+<li>"最合适的方案是什么""最优方案是什么""根本的解决方案是什么"在不同日子里反复出现。我在让它替我做选择，然后用"实施"签字。</li>
 </ul>
-<p>还有一个我一直误判的案例。9 月 5 日晚上我说”这里面的中文输入有问题，帮我分析下”。这个会话跑了 1400 多轮、13 个小时，中途换了两次 UI 组件库，做了一次整体重设计，最后一条是我自己说的”还是按照终端的方式，不要分别处理了”。</p>
-<p>我原来把它归为”会话太长、话题漂移”。现在看，根子在第一句话。“帮我分析下”是一个开放任务，没有边界，没有验收。Agent 对开放任务的默认行为就是把它拆到不能再拆，能做就继续做。它每一步都在认真回应我上一句话，没有任何一步是”跑偏”，只是从头到尾没人说过”够了”长什么样。派任务要分封闭任务和开放任务，开放任务必须附带边界和停止条件。我给了一个开放任务，然后指望它自己知道边界。</p>
-<p>规格上省的每一个字，都会在验收上以”没法判断”的形式还回来。“没法判断”不报警，所以我一直觉得自己很高效。</p>
-<h2 id="四错位二我怀疑它的结论但不怀疑自己的前提">四、错位二：我怀疑它的结论，但不怀疑自己的前提</h2>
+<p>还有一个我一直误判的案例。9 月 5 日晚上我说"这里面的中文输入有问题，帮我分析下"。这个会话跑了 1400 多轮、13 个小时，中途换了两次 UI 组件库，做了一次整体重设计，最后一条是我自己说的"还是按照终端的方式，不要分别处理了"。</p>
+<p>我原来把它归为"会话太长、话题漂移"。现在看，根子在第一句话。"帮我分析下"是一个开放任务，没有边界，没有验收。Agent 对开放任务的默认行为就是把它拆到不能再拆，能做就继续做。它每一步都在认真回应我上一句话，没有任何一步是"跑偏"，只是从头到尾没人说过"够了"长什么样。派任务要分封闭任务和开放任务，开放任务必须附带边界和停止条件。我给了一个开放任务，然后指望它自己知道边界。</p>
+<p>规格上省的每一个字，都会在验收上以"没法判断"的形式还回来。"没法判断"不报警，所以我一直觉得自己很高效。</p>
+<h2 id="四错位二我怀疑它的结论但不怀疑自己的前提">四、错位二：我怀疑它的结论，但不怀疑自己的前提<a class="heading-anchor" aria-label="定位到此小节" href="#四错位二我怀疑它的结论但不怀疑自己的前提">#</a></h2>
 <p>有两组句式我分别统计了逐月占比：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>月份</th><th>怀疑句（你确定吗 / 真的吗 / 对抗式审查 / 证伪）</th><th>引导句（对吧 / 对不对 / 是不是更好）</th></tr></thead><tbody><tr><td>3 月</td><td>0.0%</td><td>0.7%</td></tr><tr><td>5 月</td><td>2.0%</td><td>2.7%</td></tr><tr><td>8 月</td><td>1.6%</td><td>3.2%</td></tr><tr><td>9 月</td><td>2.0%</td><td>3.7%</td></tr></tbody></table>
-<p>两条曲线一起往上走。我越来越会要求”给我反驳理由""对抗式审查一下”，也越来越多地用”肯定是 1 啊对不对……是合理的啊对吧”这种句子收尾。总共 354 条 prompt 以引导句结束。</p>
+<table class="article-table">
+<thead>
+<tr>
+<th>月份</th>
+<th>怀疑句（你确定吗 / 真的吗 / 对抗式审查 / 证伪）</th>
+<th>引导句（对吧 / 对不对 / 是不是更好）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 月</td>
+<td>0.0%</td>
+<td>0.7%</td>
+</tr>
+<tr>
+<td>5 月</td>
+<td>2.0%</td>
+<td>2.7%</td>
+</tr>
+<tr>
+<td>8 月</td>
+<td>1.6%</td>
+<td>3.2%</td>
+</tr>
+<tr>
+<td>9 月</td>
+<td>2.0%</td>
+<td>3.7%</td>
+</tr>
+</tbody>
+</table>
+<p>两条曲线一起往上走。我越来越会要求"给我反驳理由""对抗式审查一下"，也越来越多地用"肯定是 1 啊对不对……是合理的啊对吧"这种句子收尾。总共 354 条 prompt 以引导句结束。</p>
 <p>这两件事同时增长，说明它们针对的对象不同。怀疑是冲着 Agent 的方案去的：你给的结论，我要你证明。引导是冲着我自己的想法去的：我已经有答案了，你来确认。我建了一套对 Agent 结论的质疑机制，却把自己的前提排除在外。</p>
-<p>模型面对引导句的默认行为是顺着说。它的目标函数是让对话方满意，而我递给它的满意信号是”同意我”。于是我得到的是回声，还以为得到了第二意见。</p>
+<p>模型面对引导句的默认行为是顺着说。它的目标函数是让对话方满意，而我递给它的满意信号是"同意我"。于是我得到的是回声，还以为得到了第二意见。</p>
 <p>更麻烦的是这两种句式的分工恰好反了。我对 Agent 的方案怀疑，但它的方案是读过代码之后给的；我对自己的前提不怀疑，但我的前提往往是没读代码就有的直觉。质疑应该落在证据更少的那一边。</p>
-<p>情绪化连问也是这条错位的一个变体。9 月 8 日我连着问了四遍”为什么没有发现”，最后一句是”所以到底发没发现？你给我说出最核心的一句话就行了，我也没有耐心看”。前三遍是同一个问题换语气重发，第四遍才第一次说出我要什么。第四遍之前我根本不知道自己要的是一句话结论。情绪是需求还没说出来的信号。</p>
-<h2 id="五错位三解释免费了理解反而更少发生">五、错位三：解释免费了，理解反而更少发生</h2>
-<p>393 条 prompt 在问”这是什么 / 什么意思 / 帮我理解 / 大白话说下”。把它们按主题归类之后，几类东西很刺眼。</p>
-<p><strong>每天在用的工具的基础词。</strong> 用了几个月的代码评审平台，8 月底问”PHID 是什么意思”，9 月初问”LGTM 是什么意思”，还有”e2e 是什么""orchestrator 是什么”。这些词一天出现几十次，我一直靠上下文猜着用，因为每次都能猜出个大概，从来没有卡到必须查的地步。</p>
-<p><strong>核心领域的密码学。</strong> 门限签名（MPC/TSS）是我这个方向的地基。4 月 Agent 解释过一遍私钥分片，9 月 7 日我又问”MPC 是什么，帮我理解”，9 月 9 日我写下这句话：</p>
+<p>情绪化连问也是这条错位的一个变体。9 月 8 日我连着问了四遍"为什么没有发现"，最后一句是"所以到底发没发现？你给我说出最核心的一句话就行了，我也没有耐心看"。前三遍是同一个问题换语气重发，第四遍才第一次说出我要什么。第四遍之前我根本不知道自己要的是一句话结论。情绪是需求还没说出来的信号。</p>
+<h2 id="五错位三解释免费了理解反而更少发生">五、错位三：解释免费了，理解反而更少发生<a class="heading-anchor" aria-label="定位到此小节" href="#五错位三解释免费了理解反而更少发生">#</a></h2>
+<p>393 条 prompt 在问"这是什么 / 什么意思 / 帮我理解 / 大白话说下"。把它们按主题归类之后，几类东西很刺眼。</p>
+<p><strong>每天在用的工具的基础词。</strong> 用了几个月的代码评审平台，8 月底问"PHID 是什么意思"，9 月初问"LGTM 是什么意思"，还有"e2e 是什么""orchestrator 是什么"。这些词一天出现几十次，我一直靠上下文猜着用，因为每次都能猜出个大概，从来没有卡到必须查的地步。</p>
+<p><strong>核心领域的密码学。</strong> 门限签名（MPC/TSS）是我这个方向的地基。4 月 Agent 解释过一遍私钥分片，9 月 7 日我又问"MPC 是什么，帮我理解"，9 月 9 日我写下这句话：</p>
 <blockquote>
 <p>我对于这个 mpc 的技术实现我还是不理解 为什么可以分成多个私钥以及在签名的时候为什么不会合成一个私钥</p>
 </blockquote>
 <p>三次解释，每次都听懂了，每次都没留下。</p>
-<p>认知心理学里的生成效应说，自己生成过的东西记得住，读到的东西记不住。Agent 把”读到”的成本压到了零，我每次的动作都是：问，看一遍解释，觉得懂了，关掉。没有一次是我先写下自己的理解再让它挑错。“查到”取代了”想通”，而两者在当时的感受是一样的。</p>
-<p>同类证据还有一条。“根本原因是什么”在 8 个不同的日子里被我问过。我一直以为这是个好习惯，追根因。但换个角度看：8 次我都没有先说”我猜根因是 X，你验证”。每一次都是空手去要答案。要来的答案当天有用，第二天遇到相似的问题我还是空手。</p>
-<p><strong>自己设计的系统，自己看不懂。</strong> “大白话说下”出现了 23 次，大多是在读 Agent 对我自己项目的输出。“这个命名是什么意思，别人一眼能看懂吗""这些是什么意思，我没有理解”。这一类是设计问题：抽象层太多、命名太晦涩，连作者都需要翻译。它和上一条共享同一个根：那些抽象是 Agent 生成、我”看懂”之后批准的，从来没有被我用自己的话复述过一遍。</p>
-<h2 id="六把三件事连起来同一个-bug">六、把三件事连起来：同一个 bug</h2>
-<p>现在回到开头那条”两天前的复盘”。</p>
-<p>9 月 10 日我做过一次小范围的同类分析，Agent 给出四条改进规则，写好了可以直接粘进 <code>~/.claude/CLAUDE.md</code> 的文本，并问我”要不要我直接写进去”。我没有回答。今天检查，那个文件的修改时间停在 9 月 6 日，Codex 的全局 <code>AGENTS.md</code> 是 0 字节。</p>
+<p>认知心理学里的生成效应说，自己生成过的东西记得住，读到的东西记不住。Agent 把"读到"的成本压到了零，我每次的动作都是：问，看一遍解释，觉得懂了，关掉。没有一次是我先写下自己的理解再让它挑错。"查到"取代了"想通"，而两者在当时的感受是一样的。</p>
+<p>同类证据还有一条。"根本原因是什么"在 8 个不同的日子里被我问过。我一直以为这是个好习惯，追根因。但换个角度看：8 次我都没有先说"我猜根因是 X，你验证"。每一次都是空手去要答案。要来的答案当天有用，第二天遇到相似的问题我还是空手。</p>
+<p><strong>自己设计的系统，自己看不懂。</strong> "大白话说下"出现了 23 次，大多是在读 Agent 对我自己项目的输出。"这个命名是什么意思，别人一眼能看懂吗""这些是什么意思，我没有理解"。这一类是设计问题：抽象层太多、命名太晦涩，连作者都需要翻译。它和上一条共享同一个根：那些抽象是 Agent 生成、我"看懂"之后批准的，从来没有被我用自己的话复述过一遍。</p>
+<h2 id="六把三件事连起来同一个-bug">六、把三件事连起来：同一个 bug<a class="heading-anchor" aria-label="定位到此小节" href="#六把三件事连起来同一个-bug">#</a></h2>
+<p>现在回到开头那条"两天前的复盘"。</p>
+<p>9 月 10 日我做过一次小范围的同类分析，Agent 给出四条改进规则，写好了可以直接粘进 <code>~/.claude/CLAUDE.md</code> 的文本，并问我"要不要我直接写进去"。我没有回答。今天检查，那个文件的修改时间停在 9 月 6 日，Codex 的全局 <code>AGENTS.md</code> 是 0 字节。</p>
 <p>我读完那份复盘的感受和读完 MPC 解释的感受一模一样：懂了，有道理，关掉。</p>
 <p>于是三件事对上了：</p>
 <ul>
@@ -381,351 +216,63 @@ About
 <li>看懂一个解释 ≈ 学会了它（错位三）</li>
 <li>看懂一份复盘 ≈ 改掉了习惯（本节）</li>
 </ul>
-<p>它们是同一个动作：用”读”替代了”做”，并且在读完的那一刻感受不到区别。</p>
-<p>这个 bug 人一直都有。Agent 把它放大了：以前”看懂”需要先花力气找到解释，这个力气本身就是一层过滤，让我至少在少数问题上不得不自己想。现在解释无限供给，1.25 亿 token 的输出里每一段都写得清楚、顺滑、像已经被消化过。我每天读到的”懂了”是以前的几十倍，而真正生成过的东西没有增加。</p>
+<p>它们是同一个动作：用"读"替代了"做"，并且在读完的那一刻感受不到区别。</p>
+<p>这个 bug 人一直都有。Agent 把它放大了：以前"看懂"需要先花力气找到解释，这个力气本身就是一层过滤，让我至少在少数问题上不得不自己想。现在解释无限供给，1.25 亿 token 的输出里每一段都写得清楚、顺滑、像已经被消化过。我每天读到的"懂了"是以前的几十倍，而真正生成过的东西没有增加。</p>
 <p>8 月那 5821 条 prompt 就是放大器开到最大的样子。产出感来自 token 数，而我在规格、判断、学习三件事上投入的字数在同步下降。</p>
-<h2 id="七做对的事以及它们为什么有效">七、做对的事，以及它们为什么有效</h2>
+<h2 id="七做对的事以及它们为什么有效">七、做对的事，以及它们为什么有效<a class="heading-anchor" aria-label="定位到此小节" href="#七做对的事以及它们为什么有效">#</a></h2>
 <p>数据里也有好东西，而且都是这几个月新长出来的：</p>
 <ul>
-<li>“先不要动手，先和我聊清楚”出现 234 次，5 月前几乎没有，9 月占到 3.1%。</li>
-<li>“复述我的需求”41 次。</li>
-<li>“改动大吗”和各类问成本、问工作量的 149 次。</li>
+<li>"先不要动手，先和我聊清楚"出现 234 次，5 月前几乎没有，9 月占到 3.1%。</li>
+<li>"复述我的需求"41 次。</li>
+<li>"改动大吗"和各类问成本、问工作量的 149 次。</li>
 <li>对抗式审查 129 次。同一段方案同一天群发到三个以上独立会话、分别从第一性原理、消融、奥卡姆剃刀、批判性思维的视角评审，有 76 次。</li>
 <li>派一个零上下文的 Agent 只读文档做纯推演，用来检验文档写得够不够清楚。</li>
 </ul>
-<p>回头看，它们有效的原因是同一个：每一条都在”读”和”做”之间强行插了一个动作。“先聊清楚”是在执行前插入规格；“复述”是让 Agent 生成一次，我来核对；“对抗式审查”是在批准前插入一次证伪；“零上下文推演”是让文档接受一次不依赖我脑内上下文的测试。它们都在阻止我用”看懂了”直接跳到”做到了”。</p>
+<p>回头看，它们有效的原因是同一个：每一条都在"读"和"做"之间强行插了一个动作。"先聊清楚"是在执行前插入规格；"复述"是让 Agent 生成一次，我来核对；"对抗式审查"是在批准前插入一次证伪；"零上下文推演"是让文档接受一次不依赖我脑内上下文的测试。它们都在阻止我用"看懂了"直接跳到"做到了"。</p>
 <p>改法就是把同样的动作补到剩下的地方。</p>
-<h2 id="八接下来-30-天的规则">八、接下来 30 天的规则</h2>
+<h2 id="八接下来-30-天的规则">八、接下来 30 天的规则<a class="heading-anchor" aria-label="定位到此小节" href="#八接下来-30-天的规则">#</a></h2>
 <p>写进配置，能测量的才算：</p>
 <ol>
-<li>每条 prompt 带对象、动作、验收。“实施”必须扩成”实施，做完的标志是 X”。</li>
-<li>派长任务时定义完成信号和汇报节奏，我不再问”做的咋样了”。</li>
-<li>自己已经有答案的问题，先写下我的答案，再让 Agent 找两条反对理由。这条同时治引导式提问和”空手要根因”。</li>
-<li>一个问题一个会话。开放式的”帮我分析下”必须附带边界：“只看输入法，不碰其他”。超过 100 轮先写 <code>HANDOFF.md</code>。</li>
+<li>每条 prompt 带对象、动作、验收。"实施"必须扩成"实施，做完的标志是 X"。</li>
+<li>派长任务时定义完成信号和汇报节奏，我不再问"做的咋样了"。</li>
+<li>自己已经有答案的问题，先写下我的答案，再让 Agent 找两条反对理由。这条同时治引导式提问和"空手要根因"。</li>
+<li>一个问题一个会话。开放式的"帮我分析下"必须附带边界："只看输入法，不碰其他"。超过 100 轮先写 <code>HANDOFF.md</code>。</li>
 <li>同一问题第二遍，必须附带新证据或明确输出格式。</li>
-<li>问过”这是什么”的概念，当天用自己的话写 3 行进概念清单，周末让 Agent 出题考我。9 月 9 日我试过一次”你是面试官，问一个能分辨出我到底懂不懂的问题”，那次很有效，只是没有第二次。</li>
-<li>任何”以后注意”的结论，当天进 <code>CLAUDE.md</code> / <code>AGENTS.md</code>。不写，复盘就不算结束。</li>
+<li>问过"这是什么"的概念，当天用自己的话写 3 行进概念清单，周末让 Agent 出题考我。9 月 9 日我试过一次"你是面试官，问一个能分辨出我到底懂不懂的问题"，那次很有效，只是没有第二次。</li>
+<li>任何"以后注意"的结论，当天进 <code>CLAUDE.md</code> / <code>AGENTS.md</code>。不写，复盘就不算结束。</li>
 <li>每周跑一次这套脚本，只看三个数：带验收标准的 prompt 占比（现在 1.8%）、一字批准次数（现在 301）、引导句占比（现在 3.7%）。纠正率不用看，上面已经证明它不动。</li>
 </ol>
-<h2 id="九怎么复现">九、怎么复现</h2>
+<h2 id="九怎么复现">九、怎么复现<a class="heading-anchor" aria-label="定位到此小节" href="#九怎么复现">#</a></h2>
 <ol>
 <li>安装 funes，索引 <code>~/.claude/projects</code> 和 <code>~/.codex/sessions</code>。它提供按语义找（<code>recall</code>）、按字面搜（<code>scan</code>）、按会话读（<code>get</code>、<code>sketch</code>）几个接口。</li>
 <li>写脚本遍历原始 JSONL，只留真人输入。Claude Code 看 <code>type == "user"</code> 且 <code>origin.kind == "human"</code>；Codex 看 <code>response_item</code> 里 <code>role == "user"</code> 的 <code>input_text</code>，再按 <code>originator</code> 过滤自动化任务。</li>
 <li>先算长度分布和逐月趋势，再算几组句式的占比：纠正句、引导句、怀疑句、一字批准、带验收的。关键一步是把纠正率按不同条件切开看，它不动，才有后面的所有推论。</li>
-<li>“是什么”类 prompt 单独拉出来按主题归类，让 Agent 归。</li>
+<li>"是什么"类 prompt 单独拉出来按主题归类，让 Agent 归。</li>
 <li>挑最长的几个会话用 <code>sketch</code> 看头尾。</li>
 </ol>
-<p>这些记录本来就在硬盘上，免费。我以前没打开过，是因为我觉得自己知道自己是怎么用 Agent 的。下周同一时间再跑一次脚本，看第八节那三个数有没有动。</p> </article> <hr class="my-8 border-dashed">  <ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8"> <li> <a href="/tags/ai/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm" data-astro-transition-scope="astro-36ssibgs-2"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg> AI </a> </li><li> <a href="/tags/agent/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm" data-astro-transition-scope="astro-36ssibgs-3"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg> Agent </a> </li><li> <a href="/tags/productivity/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm" data-astro-transition-scope="astro-36ssibgs-4"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg> Productivity </a> </li><li> <a href="/tags/thinking/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm" data-astro-transition-scope="astro-36ssibgs-5"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg> Thinking </a> </li> </ul> <div id="btt-btn-container" class="fixed end-4 bottom-8 z-50 md:sticky md:end-auto md:float-end md:me-1 translate-y-14 opacity-0 transition duration-500"> <button data-button="back-to-top" class="group relative bg-background px-2 py-1 size-14 rounded-full shadow-xl md:h-8 md:w-fit md:rounded-md md:shadow-none md:focus-visible:rounded-none md:bg-background/35 md:bg-clip-padding md:backdrop-blur-lg"> <span id="progress-indicator" class="absolute inset-0 -z-10 block size-14 scale-110 rounded-full bg-transparent md:hidden md:h-8 md:rounded-md"></span> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block rotate-90 md:hidden"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 6l-6 6l6 6" /></svg> <span class="sr-only text-sm group-hover:text-accent md:not-sr-only"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 5l0 14" /><path d="M16 9l-4 -4" /><path d="M8 9l4 -4" /></svg>
-Back To Top
-</span> </button> </div> <script data-astro-rerun>
-  /** Scrolls the document to the top when
-   * the "Back to Top" button is clicked. */
-  function backToTop() {
-    const rootElement = document.documentElement;
-    const btnContainer = document.querySelector("#btt-btn-container");
-    const backToTopBtn = document.querySelector("[data-button='back-to-top']");
-    const progressIndicator = document.querySelector("#progress-indicator");
+<p>这些记录本来就在硬盘上，免费。我以前没打开过，是因为我觉得自己知道自己是怎么用 Agent 的。下周同一时间再跑一次脚本，看第八节那三个数有没有动。</p><!----></article> <!--[0--><div class="mt-12 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[12px] text-ink-2"><!--[--><a href="/tags/ai/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>AI</a><a href="/tags/agent/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>Agent</a><a href="/tags/productivity/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>Productivity</a><a href="/tags/thinking/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>Thinking</a><!--]--></div><!--]--> <nav aria-label="上下篇" class="mt-10 grid gap-6 border-t border-hairline pt-7 sm:grid-cols-2"><!--[-1--><div></div><!--]--> <!--[0--><a href="/posts/2026/ai-agent-needs-brakes/" class="group space-y-1 text-left sm:text-right"><div class="text-[11.5px] text-ink-2">下一篇 ›</div> <p class="text-[14px] text-ink transition-opacity group-hover:opacity-70">339 个子代理烧光额度后，我发现 AI Agent 真正缺的不是模型</p></a><!--]--></nav> <!--[-1--><!--]--><!----> <!----><!--[0--><aside aria-label="目录" class="fixed top-24 right-8 hidden w-48 opacity-45 transition-opacity duration-200 hover:opacity-100 xl:block"><div class="max-h-[calc(100vh-10rem)] overflow-y-auto"><ul class="space-y-1.5 text-[11.5px] leading-snug"><!--[--><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#太长也要读" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">太长也要读</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#一数据从哪来" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">一、数据从哪来</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#二我的纠正率是常数" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">二、我的纠正率是常数</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#三错位一执行免费了我却在规格上省字" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">三、错位一：执行免费了，我却在规格上省字</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#四错位二我怀疑它的结论但不怀疑自己的前提" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">四、错位二：我怀疑它的结论，但不怀疑自己的前提</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#五错位三解释免费了理解反而更少发生" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">五、错位三：解释免费了，理解反而更少发生</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#六把三件事连起来同一个-bug" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">六、把三件事连起来：同一个 bug</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#七做对的事以及它们为什么有效" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">七、做对的事，以及它们为什么有效</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#八接下来-30-天的规则" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">八、接下来 30 天的规则</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#九怎么复现" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">九、怎么复现</a></li><!--]--></ul></div></aside><!--]--> <!--[-1--><!--]--><!----></div><!--]--><!----></main> <footer class="mt-20 pb-20"><div class="ia-sheet"><div class="flex flex-wrap items-center justify-between gap-3 text-[11.5px] text-ink-2"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><a href="https://github.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">GitHub</a> <span class="text-fade">·</span> <a href="https://x.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">X</a> <span class="text-fade">·</span> <a href="mailto:0xfelixli@gmail.com" class="transition-colors hover:text-ink">Email</a> <span class="text-fade">·</span> <a href="/rss.xml" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">RSS</a></div> <span class="text-[11px] text-fade tabular-nums">© 2026 Felix Leo</span></div></div></footer> <div class="fixed right-0 bottom-0 left-0 z-30 border-t border-hairline bg-bar"><div class="ia-sheet flex h-11 items-center justify-between gap-3"><div class="min-w-0 truncate text-[11.5px] text-ink-2 tabular-nums"><!--[-1--><span>Felix Leo</span><!--]--></div> <div class="flex shrink-0 items-center gap-2"><!--[-1--><!--]--> <button type="button" class="ia-key" aria-label="打开检索面板"><span>⌘K</span> <span class="hidden text-[11.5px] font-normal text-ink-2 sm:inline">检索</span></button> <button type="button" class="ia-key" aria-label="切换到深色纸面">深色</button></div></div></div><!----> <!--[-1--><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_14lltww = {
+						base: new URL("../../..", location).pathname.slice(0, -1)
+					};
 
-    if (!rootElement || !btnContainer || !backToTopBtn || !progressIndicator)
-      return;
+					const element = document.currentScript.parentElement;
 
-    // Attach click event handler for back-to-top button
-    backToTopBtn.addEventListener("click", () => {
-      document.body.scrollTop = 0; // For Safari
-      document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
-    });
-
-    // Handle button visibility according to scroll position
-    let lastVisible = null;
-    function handleScroll() {
-      const scrollTotal = rootElement.scrollHeight - rootElement.clientHeight;
-      const scrollTop = rootElement.scrollTop;
-      const scrollPercent = Math.floor((scrollTop / scrollTotal) * 100);
-
-      progressIndicator.style.setProperty(
-        "background-image",
-        `conic-gradient(var(--accent), var(--accent) ${scrollPercent}%, transparent ${scrollPercent}%)`
-      );
-
-      const isVisible = scrollTop / scrollTotal > 0.3;
-
-      if (isVisible !== lastVisible) {
-        btnContainer.classList.toggle("opacity-100", isVisible);
-        btnContainer.classList.toggle("translate-y-0", isVisible);
-        btnContainer.classList.toggle("opacity-0", !isVisible);
-        btnContainer.classList.toggle("translate-y-14", !isVisible);
-        lastVisible = isVisible;
-      }
-    }
-
-    let ticking = false;
-    document.addEventListener("scroll", () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
-  }
-  backToTop();
-</script> <div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start"><span class="italic">Share this post on:</span><div class="text-center"><a href="https://wa.me/?text=https://0xfelix.li/posts/2026/agent-prompt-retrospective/" title="Share this post via WhatsApp" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg><span class="sr-only">Share this post via WhatsApp</span> </a><a href="https://www.facebook.com/sharer.php?u=https://0xfelix.li/posts/2026/agent-prompt-retrospective/" title="Share this post on Facebook" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg><span class="sr-only">Share this post on Facebook</span> </a><a href="https://x.com/intent/post?url=https://0xfelix.li/posts/2026/agent-prompt-retrospective/" title="Share this post on X" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg><span class="sr-only">Share this post on X</span> </a><a href="https://t.me/share/url?url=https://0xfelix.li/posts/2026/agent-prompt-retrospective/" title="Share this post via Telegram" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4" /></svg><span class="sr-only">Share this post via Telegram</span> </a><a href="https://pinterest.com/pin/create/button/?url=https://0xfelix.li/posts/2026/agent-prompt-retrospective/" title="Share this post on Pinterest" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 20l4 -9" /><path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75 -1.554 3.75 -4a5 5 0 1 0 -9.7 1.7" /><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></svg><span class="sr-only">Share this post on Pinterest</span> </a><a href="mailto:?subject=See%20this%20post&#38;body=https://0xfelix.li/posts/2026/agent-prompt-retrospective/" title="Share this post via email" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg><span class="sr-only">Share this post via email</span> </a></div></div> <script data-astro-rerun>
-  (() => {
-    function loadGiscusComments() {
-      const section = document.getElementById("comments");
-      const container = document.getElementById("giscus-comments");
-      if (!section || !container) return;
-
-      const rawConfig = section.getAttribute("data-giscus-config");
-      if (!rawConfig) return;
-
-      const config = JSON.parse(rawConfig);
-      const theme =
-        document.documentElement.getAttribute("data-theme") === "dark"
-          ? "dark"
-          : "light";
-
-      container.replaceChildren();
-
-      const script = document.createElement("script");
-      script.src = "https://giscus.app/client.js";
-      script.async = true;
-      script.crossOrigin = "anonymous";
-      script.dataset.repo = config.repo;
-      script.dataset.repoId = config.repoId;
-      script.dataset.category = config.category;
-      script.dataset.categoryId = config.categoryId;
-      script.dataset.mapping = config.mapping;
-      script.dataset.strict = config.strict;
-      script.dataset.reactionsEnabled = config.reactionsEnabled;
-      script.dataset.emitMetadata = config.emitMetadata;
-      script.dataset.inputPosition = config.inputPosition;
-      script.dataset.theme = theme;
-      script.dataset.lang = config.lang;
-      script.dataset.loading = config.loading;
-
-      container.appendChild(script);
-    }
-
-    loadGiscusComments();
-
-    const giscusThemeObserver = new MutationObserver(() => {
-      const iframe = document.querySelector("iframe.giscus-frame");
-      if (!iframe?.contentWindow) return;
-
-      iframe.contentWindow.postMessage(
-        {
-          giscus: {
-            setConfig: {
-              theme:
-                document.documentElement.getAttribute("data-theme") === "dark"
-                  ? "dark"
-                  : "light",
-            },
-          },
-        },
-        "https://giscus.app"
-      );
-    });
-
-    giscusThemeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-  })();
-</script> <hr class="my-6 border-dashed"> <div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2">  <a href="/posts/2026/ai-agent-needs-brakes" class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"> <div> <span>Next Post</span> <div class="text-sm text-accent/85">339 个子代理烧光额度后，我发现 AI Agent 真正缺的不是模型</div> </div> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block flex-none rtl:rotate-180"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 6l6 6l-6 6" /></svg> </a> </div> </main> <footer class="app-layout mt-auto"> <div class="py-6 sm:py-4 border-t border-border flex flex-col items-center justify-between sm:flex-row-reverse"> <div class="flex flex-wrap items-center gap-1"> <a href="https://x.com/0xfelixli" title="Follow 0xfelixli on X" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg> <span class="sr-only">Follow 0xfelixli on X</span>  </a><a href="https://github.com/0xfelixli" title="Visit 0xfelixli on GitHub" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg> <span class="sr-only">Visit 0xfelixli on GitHub</span>  </a><a href="mailto:0xfelixli@gmail.com" title="Email 0xfelixli" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg> <span class="sr-only">Email 0xfelixli</span>  </a> </div> <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row"> <span>Copyright &#169; 2026</span> <span class="hidden sm:inline">&nbsp;|&nbsp;</span> <span>All rights reserved.</span> </div> </div> </footer>  <!-- Load full theme logic --> <script type="module">const d="theme",r="light",m="dark";function i(){const e=localStorage.getItem(d);return e||(window.matchMedia("(prefers-color-scheme: dark)").matches?m:r)}let t=window.theme?.themeValue??i();function c(){localStorage.setItem(d,t),o()}function o(){document.firstElementChild?.setAttribute("data-theme",t),document.querySelector("#theme-btn")?.setAttribute("aria-label",t);const e=document.body;if(e){const n=window.getComputedStyle(e).backgroundColor;document.querySelector("meta[name='theme-color']")?.setAttribute("content",n)}}window.theme?(window.theme.setPreference=c,window.theme.reflectPreference=o):window.theme={themeValue:t,setPreference:c,reflectPreference:o,getTheme:()=>t,setTheme:e=>{t=e}};o();function s(){o(),document.querySelector("#theme-btn")?.addEventListener("click",()=>{t=t===r?m:r,window.theme?.setTheme(t),c()})}s();document.addEventListener("astro:after-swap",s);document.addEventListener("astro:before-swap",e=>{const a=e,n=document.querySelector("meta[name='theme-color']")?.getAttribute("content");n&&a.newDocument.querySelector("meta[name='theme-color']")?.setAttribute("content",n)});window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",({matches:e})=>{t=e?m:r,window.theme?.setTheme(t),c()});</script> </body> </html> <script data-astro-rerun>
-  /** Create a progress indicator at the top. */
-  function createProgressBar() {
-    const progressContainer = document.createElement("div");
-    progressContainer.className =
-      "progress-container fixed top-0 z-10 h-1 w-full bg-background";
-
-    const progressBar = document.createElement("div");
-    progressBar.className = "progress-bar h-1 w-0 bg-accent";
-    progressBar.id = "myBar";
-
-    progressContainer.appendChild(progressBar);
-    document.body.appendChild(progressContainer);
-  }
-  createProgressBar();
-
-  /** Update the progress bar when user scrolls. */
-  function updateScrollProgress() {
-    document.addEventListener("scroll", () => {
-      const winScroll =
-        document.body.scrollTop || document.documentElement.scrollTop;
-      const height =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const myBar = document.getElementById("myBar");
-      if (myBar) {
-        myBar.style.width = scrolled + "%";
-      }
-    });
-  }
-  updateScrollProgress();
-</script> <script data-astro-rerun>
-  /** Attaches links to headings in the document,
-   *  allowing sharing of sections easily */
-  function addHeadingLinks() {
-    const headings = Array.from(
-      document.querySelectorAll("h2, h3, h4, h5, h6")
-    );
-    for (const heading of headings) {
-      heading.classList.add("group");
-      const link = document.createElement("a");
-      link.className =
-        "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
-      link.href = "#" + heading.id;
-
-      const span = document.createElement("span");
-      span.ariaHidden = "true";
-      span.innerText = "#";
-      link.appendChild(span);
-      heading.appendChild(link);
-    }
-  }
-  addHeadingLinks();
-
-  /** Attaches copy buttons to code blocks in the document,
-   * allowing users to copy code easily. */
-  function attachCopyButtons() {
-    const copyButtonLabel = "Copy";
-    const codeBlocks = Array.from(document.querySelectorAll("pre"));
-
-    for (const codeBlock of codeBlocks) {
-      const wrapper = document.createElement("div");
-      wrapper.style.position = "relative";
-
-      // Check if --file-name-offset custom property exists
-      const computedStyle = getComputedStyle(codeBlock);
-      const hasFileNameOffset =
-        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
-
-      // Determine the top positioning class
-      const topClass = hasFileNameOffset
-        ? "top-(--file-name-offset)"
-        : "-top-3";
-
-      const copyButton = document.createElement("button");
-      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
-      copyButton.innerHTML = copyButtonLabel;
-      codeBlock.setAttribute("tabindex", "0");
-      codeBlock.appendChild(copyButton);
-
-      // wrap codebock with relative parent element
-      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
-      wrapper.appendChild(codeBlock);
-
-      copyButton.addEventListener("click", async () => {
-        await copyCode(codeBlock, copyButton);
-      });
-    }
-
-    async function copyCode(block, button) {
-      const code = block.querySelector("code");
-      const text = code?.innerText;
-
-      await navigator.clipboard.writeText(text ?? "");
-
-      // visual feedback that task is completed
-      button.innerText = "Copied";
-
-      setTimeout(() => {
-        button.innerText = copyButtonLabel;
-      }, 700);
-    }
-  }
-  attachCopyButtons();
-
-  /** Opens article images in a lightweight full-screen viewer. */
-  function attachImageLightbox() {
-    const article = document.getElementById("article");
-    if (!article) return;
-
-    const images = Array.from(article.querySelectorAll("img"));
-    if (images.length === 0) return;
-
-    let lightbox = document.getElementById("image-lightbox");
-    if (!lightbox) {
-      lightbox = document.createElement("div");
-      lightbox.id = "image-lightbox";
-      lightbox.setAttribute("aria-hidden", "true");
-      lightbox.innerHTML = `
-        <button type="button" class="image-lightbox__backdrop" aria-label="Close image preview">
-          <img class="image-lightbox__image" alt="" />
-          <span class="image-lightbox__caption"></span>
-        </button>
-      `;
-      document.body.appendChild(lightbox);
-    }
-
-    const backdrop = lightbox.querySelector(".image-lightbox__backdrop");
-    const preview = lightbox.querySelector(".image-lightbox__image");
-    const caption = lightbox.querySelector(".image-lightbox__caption");
-
-    function openImage(image) {
-      preview.src = image.currentSrc || image.src;
-      preview.alt = image.alt || "";
-      caption.textContent = image.alt || "";
-      caption.hidden = !image.alt;
-      lightbox.classList.add("is-open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.documentElement.classList.add("overflow-hidden");
-      backdrop.focus();
-    }
-
-    function closeImage() {
-      lightbox.classList.remove("is-open");
-      lightbox.setAttribute("aria-hidden", "true");
-      document.documentElement.classList.remove("overflow-hidden");
-      preview.removeAttribute("src");
-    }
-
-    backdrop.onclick = closeImage;
-
-    if (document.documentElement.dataset.imageLightboxEscapeBound !== "true") {
-      document.documentElement.dataset.imageLightboxEscapeBound = "true";
-      document.addEventListener("keydown", event => {
-        const activeLightbox = document.getElementById("image-lightbox");
-        if (
-          event.key === "Escape" &&
-          activeLightbox?.classList.contains("is-open")
-        ) {
-          activeLightbox.classList.remove("is-open");
-          activeLightbox.setAttribute("aria-hidden", "true");
-          document.documentElement.classList.remove("overflow-hidden");
-          activeLightbox
-            .querySelector(".image-lightbox__image")
-            ?.removeAttribute("src");
-        }
-      });
-    }
-
-    for (const image of images) {
-      if (image.dataset.zoomBound === "true" || image.closest("a")) continue;
-
-      image.dataset.zoomBound = "true";
-      image.dataset.zoomable = "true";
-      image.tabIndex = 0;
-      image.setAttribute("role", "button");
-      image.setAttribute("aria-label", image.alt || "Open image preview");
-
-      image.addEventListener("click", () => openImage(image));
-      image.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openImage(image);
-        }
-      });
-    }
-  }
-  attachImageLightbox();
-
-  /* Go to page start after page swap */
-  document.addEventListener("astro:after-swap", () =>
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
-  );
-</script> 
+					Promise.all([
+						import("../../../_app/immutable/entry/start.Ct6W1PO4.js"),
+						import("../../../_app/immutable/entry/app.dE6dEsAX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 8],
+							data: [null,{type:"data",data:{post:{id:"2026/agent-prompt-retrospective",year:"2026",slug:"agent-prompt-retrospective",segments:["2026","agent-prompt-retrospective"],url:"/posts/2026/agent-prompt-retrospective/",title:"11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框",description:"我让 Agent 读完了我过去 8 个月和 Claude Code、Codex 的全部对话记录，只看我自己打的字。数据推翻了我原来的假设，也把三件看起来无关的事连成了同一个 bug。",author:"felix",pubDatetime:"2026-09-12T15:00:00.000Z",modDatetime:null,tags:["AI","Agent","Productivity","Thinking"],featured:true,draft:false,category:"essay",readingMinutes:11,wordCount:4121,coverImage:"/assets/img/2026/agent-prompt-retro-monthly.svg",canonicalURL:void 0},html:"\u003Cp>过去 8 个月，我和 Claude Code、Codex 的全部对话都躺在硬盘上，3.3 GB，3418 个会话。我一次都没打开过。\u003C/p>\n\u003Cp>这次我让 Agent 把它们全读了一遍，但只看一种东西：我自己敲进去的字。不看它回了什么，不看代码改了什么，只看我说了什么、怎么说的、说完之后又说了什么。\u003C/p>\n\u003Cp>一开始我想验证的假设很朴素：我 prompt 写得太短，所以返工多。数据说这个假设不成立。真正的问题比\"写短了\"难看。\u003C/p>\n\u003Ch2 id=\"太长也要读\">太长也要读\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#太长也要读\">#\u003C/a>\u003C/h2>\n\u003Cul>\n\u003Cli>8 个月，我亲手打了 11373 条 prompt，约 560 万字（含粘贴）。模型产出约 1.25 亿 token。输入和输出的比例超过 1:20。\u003C/li>\n\u003Cli>我的纠正率是一个常数：不管 prompt 长短、一天开几个会话、几点钟，我发现 Agent 错误的比例都在 4% 上下。限制我纠错的是我的注意力预算。短 prompt 的代价是我没有标准去判断该不该返工。\u003C/li>\n\u003Cli>只有 1.8% 的 prompt 说了\"做完的样子\"。一字批准（\"实施\"\"继续\"\"做吧\"）有 301 次。\u003C/li>\n\u003Cli>\"你确定吗 / 对抗式审查\"和\"对吧 / 是不是更好\"两种句式逐月同步上涨。我对 Agent 的结论越来越怀疑，对自己的前提越来越不怀疑。\u003C/li>\n\u003Cli>同一个核心概念被讲了三遍，5 个月后我还是说\"我还是不理解\"。两天前的复盘给出四条规则，两天后配置文件一个字没动。这两件事是同一个 bug：把\"看懂了\"当成了\"做到了\"。Agent 让\"看懂\"变得无限便宜，这个 bug 因此被放大。\u003C/li>\n\u003C/ul>\n\u003Ch2 id=\"一数据从哪来\">一、数据从哪来\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#一数据从哪来\">#\u003C/a>\u003C/h2>\n\u003Cp>本机两份原始记录：Claude Code 的 \u003Ccode>~/.claude/projects/\u003C/code>，Codex 的 \u003Ccode>~/.codex/sessions/\u003C/code>，都是 JSONL。我用 \u003Ca href=\"https://github.com/huggingface/funes\" target=\"_blank\" rel=\"noopener noreferrer\">funes\u003C/a> 索引成可检索的记忆，再写脚本只抽 \u003Ccode>role=user\u003C/code> 且来源是真人输入的消息，过滤掉系统注入、工具回传和子 agent 的任务书。\u003C/p>\n\u003Ctable class=\"article-table\">\n\u003Cthead>\n\u003Ctr>\n\u003Cth>指标\u003C/th>\n\u003Cth>数值\u003C/th>\n\u003C/tr>\n\u003C/thead>\n\u003Ctbody>\n\u003Ctr>\n\u003Ctd>时间范围\u003C/td>\n\u003Ctd>2026-01-05 到 09-12，140 个活跃日\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>有真人输入的会话\u003C/td>\n\u003Ctd>978（总 3418，其余是自动化流水线）\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>prompt 数\u003C/td>\n\u003Ctd>11373（Claude Code 4936，Codex 6437）\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>我的输入\u003C/td>\n\u003Ctd>约 560 万字\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>模型输出\u003C/td>\n\u003Ctd>约 1.25 亿 token（Claude 6980 万，Codex 5500 万）\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>手动中断\u003C/td>\n\u003Ctd>158 次，8 月占 99\u003C/td>\n\u003C/tr>\n\u003C/tbody>\n\u003C/table>\n\u003Cp>\u003Cimg src=\"/assets/img/2026/agent-prompt-retro-monthly.svg\" alt=\"2026 年 3 到 9 月每月 prompt 数与中位长度\" loading=\"lazy\" decoding=\"async\">\u003C/p>\n\u003Cp>8 月是分水岭：5821 条，是 7 月的 7 倍。那个月我开始在多个终端面板里同时跑多个 Agent。量涨了 7 倍，每条 prompt 的中位长度从 4 月的 91 字掉到 20 字，10 字以内的占比从 16% 涨到 29%。\u003C/p>\n\u003Cp>看到这张图的时候，我以为故事已经讲完了：并行导致注意力稀释，prompt 变短，返工变多。然后我去验证，发现后半句是错的。\u003C/p>\n\u003Ch2 id=\"二我的纠正率是常数\">二、我的纠正率是常数\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#二我的纠正率是常数\">#\u003C/a>\u003C/h2>\n\u003Cp>我把所有带纠正意味的 prompt 挑出来（\"不对\"\"你理解错了\"\"我的意思是\"\"还是不行\"\"为什么没有\"），算它们在不同条件下的占比：\u003C/p>\n\u003Ctable class=\"article-table\">\n\u003Cthead>\n\u003Ctr>\n\u003Cth>切法\u003C/th>\n\u003Cth>纠正率\u003C/th>\n\u003C/tr>\n\u003C/thead>\n\u003Ctbody>\n\u003Ctr>\n\u003Ctd>一天只开 1–2 个会话\u003C/td>\n\u003Ctd>3.8%\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>一天开 10 个以上会话\u003C/td>\n\u003Ctd>3.5%\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>会话里短 prompt 少于 15%\u003C/td>\n\u003Ctd>4.4%\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>会话里短 prompt 超过 45%\u003C/td>\n\u003Ctd>3.3%\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>上午 9–12 点\u003C/td>\n\u003Ctd>5.1%\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>深夜 23 点到 4 点\u003C/td>\n\u003Ctd>3.3%\u003C/td>\n\u003C/tr>\n\u003C/tbody>\n\u003C/table>\n\u003Cp>几乎是一条直线。prompt 写得再短、会话开得再多、熬得再晚，我发现错误的比例都不变，甚至深夜和高并发时还略低。\u003C/p>\n\u003Cp>只有一种解释说得通：我能发现的错误数量，受限于我愿意花在核对上的注意力。我每天分给\"检查\"的预算是固定的，Agent 产出多少，我就按这个预算抽查多少。产出翻 7 倍，抽查比例就降到七分之一。\u003C/p>\n\u003Cp>这也解释了为什么短 prompt 看起来\"没有代价\"。代价是沉默的接受。我用\"实施\"批准了一个方案，没有说做完该长什么样，那么它做出来的任何东西我都没有依据说\"不对\"。\u003C/p>\n\u003Cp>这个发现把我原来想写的\"六个坏习惯\"重新排了一遍。它们是三处错位的不同表现：我在规格、判断、学习这三件事上都用了旧的方式，而 Agent 恰恰把这三件事变成了人唯一还需要做的事。\u003C/p>\n\u003Ch2 id=\"三错位一执行免费了我却在规格上省字\">三、错位一：执行免费了，我却在规格上省字\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#三错位一执行免费了我却在规格上省字\">#\u003C/a>\u003C/h2>\n\u003Cp>Agent 出现之前，一个任务的成本大头在执行。写清需求花 10 分钟，实现花两天，所以\"需求写清楚\"这件事有天然的压力：写不清楚，两天就白费。\u003C/p>\n\u003Cp>现在实现是几分钟到几小时，还不用我动手。执行变便宜了，规格和验收成了整个链条里唯一由我提供的输入。按理说我应该把省下来的时间全砸在这两件事上。数据说我做了相反的事：\u003C/p>\n\u003Cul>\n\u003Cli>说清\"做完的样子\"（写到哪个文件、哪个测试变绿、最后一行输出什么）的 prompt 只占 1.8%。\u003C/li>\n\u003Cli>一字批准 301 次。其中 8% 在接下来三条 prompt 里出现了纠正，剩下 92% 我不知道对不对，因为没有标准。\u003C/li>\n\u003Cli>\"做的咋样了\"\"做完了吗\"问了 96 次。我没有告诉 Agent 完成信号是什么，所以它不知道什么时候该主动汇报，我只能隔一会儿去戳一下。每一下都是一轮上下文，而且它为了回答\"咋样了\"还得先盘一遍状态。\u003C/li>\n\u003Cli>\"最合适的方案是什么\"\"最优方案是什么\"\"根本的解决方案是什么\"在不同日子里反复出现。我在让它替我做选择，然后用\"实施\"签字。\u003C/li>\n\u003C/ul>\n\u003Cp>还有一个我一直误判的案例。9 月 5 日晚上我说\"这里面的中文输入有问题，帮我分析下\"。这个会话跑了 1400 多轮、13 个小时，中途换了两次 UI 组件库，做了一次整体重设计，最后一条是我自己说的\"还是按照终端的方式，不要分别处理了\"。\u003C/p>\n\u003Cp>我原来把它归为\"会话太长、话题漂移\"。现在看，根子在第一句话。\"帮我分析下\"是一个开放任务，没有边界，没有验收。Agent 对开放任务的默认行为就是把它拆到不能再拆，能做就继续做。它每一步都在认真回应我上一句话，没有任何一步是\"跑偏\"，只是从头到尾没人说过\"够了\"长什么样。派任务要分封闭任务和开放任务，开放任务必须附带边界和停止条件。我给了一个开放任务，然后指望它自己知道边界。\u003C/p>\n\u003Cp>规格上省的每一个字，都会在验收上以\"没法判断\"的形式还回来。\"没法判断\"不报警，所以我一直觉得自己很高效。\u003C/p>\n\u003Ch2 id=\"四错位二我怀疑它的结论但不怀疑自己的前提\">四、错位二：我怀疑它的结论，但不怀疑自己的前提\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#四错位二我怀疑它的结论但不怀疑自己的前提\">#\u003C/a>\u003C/h2>\n\u003Cp>有两组句式我分别统计了逐月占比：\u003C/p>\n\u003Ctable class=\"article-table\">\n\u003Cthead>\n\u003Ctr>\n\u003Cth>月份\u003C/th>\n\u003Cth>怀疑句（你确定吗 / 真的吗 / 对抗式审查 / 证伪）\u003C/th>\n\u003Cth>引导句（对吧 / 对不对 / 是不是更好）\u003C/th>\n\u003C/tr>\n\u003C/thead>\n\u003Ctbody>\n\u003Ctr>\n\u003Ctd>3 月\u003C/td>\n\u003Ctd>0.0%\u003C/td>\n\u003Ctd>0.7%\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>5 月\u003C/td>\n\u003Ctd>2.0%\u003C/td>\n\u003Ctd>2.7%\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>8 月\u003C/td>\n\u003Ctd>1.6%\u003C/td>\n\u003Ctd>3.2%\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>9 月\u003C/td>\n\u003Ctd>2.0%\u003C/td>\n\u003Ctd>3.7%\u003C/td>\n\u003C/tr>\n\u003C/tbody>\n\u003C/table>\n\u003Cp>两条曲线一起往上走。我越来越会要求\"给我反驳理由\"\"对抗式审查一下\"，也越来越多地用\"肯定是 1 啊对不对……是合理的啊对吧\"这种句子收尾。总共 354 条 prompt 以引导句结束。\u003C/p>\n\u003Cp>这两件事同时增长，说明它们针对的对象不同。怀疑是冲着 Agent 的方案去的：你给的结论，我要你证明。引导是冲着我自己的想法去的：我已经有答案了，你来确认。我建了一套对 Agent 结论的质疑机制，却把自己的前提排除在外。\u003C/p>\n\u003Cp>模型面对引导句的默认行为是顺着说。它的目标函数是让对话方满意，而我递给它的满意信号是\"同意我\"。于是我得到的是回声，还以为得到了第二意见。\u003C/p>\n\u003Cp>更麻烦的是这两种句式的分工恰好反了。我对 Agent 的方案怀疑，但它的方案是读过代码之后给的；我对自己的前提不怀疑，但我的前提往往是没读代码就有的直觉。质疑应该落在证据更少的那一边。\u003C/p>\n\u003Cp>情绪化连问也是这条错位的一个变体。9 月 8 日我连着问了四遍\"为什么没有发现\"，最后一句是\"所以到底发没发现？你给我说出最核心的一句话就行了，我也没有耐心看\"。前三遍是同一个问题换语气重发，第四遍才第一次说出我要什么。第四遍之前我根本不知道自己要的是一句话结论。情绪是需求还没说出来的信号。\u003C/p>\n\u003Ch2 id=\"五错位三解释免费了理解反而更少发生\">五、错位三：解释免费了，理解反而更少发生\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#五错位三解释免费了理解反而更少发生\">#\u003C/a>\u003C/h2>\n\u003Cp>393 条 prompt 在问\"这是什么 / 什么意思 / 帮我理解 / 大白话说下\"。把它们按主题归类之后，几类东西很刺眼。\u003C/p>\n\u003Cp>\u003Cstrong>每天在用的工具的基础词。\u003C/strong> 用了几个月的代码评审平台，8 月底问\"PHID 是什么意思\"，9 月初问\"LGTM 是什么意思\"，还有\"e2e 是什么\"\"orchestrator 是什么\"。这些词一天出现几十次，我一直靠上下文猜着用，因为每次都能猜出个大概，从来没有卡到必须查的地步。\u003C/p>\n\u003Cp>\u003Cstrong>核心领域的密码学。\u003C/strong> 门限签名（MPC/TSS）是我这个方向的地基。4 月 Agent 解释过一遍私钥分片，9 月 7 日我又问\"MPC 是什么，帮我理解\"，9 月 9 日我写下这句话：\u003C/p>\n\u003Cblockquote>\n\u003Cp>我对于这个 mpc 的技术实现我还是不理解 为什么可以分成多个私钥以及在签名的时候为什么不会合成一个私钥\u003C/p>\n\u003C/blockquote>\n\u003Cp>三次解释，每次都听懂了，每次都没留下。\u003C/p>\n\u003Cp>认知心理学里的生成效应说，自己生成过的东西记得住，读到的东西记不住。Agent 把\"读到\"的成本压到了零，我每次的动作都是：问，看一遍解释，觉得懂了，关掉。没有一次是我先写下自己的理解再让它挑错。\"查到\"取代了\"想通\"，而两者在当时的感受是一样的。\u003C/p>\n\u003Cp>同类证据还有一条。\"根本原因是什么\"在 8 个不同的日子里被我问过。我一直以为这是个好习惯，追根因。但换个角度看：8 次我都没有先说\"我猜根因是 X，你验证\"。每一次都是空手去要答案。要来的答案当天有用，第二天遇到相似的问题我还是空手。\u003C/p>\n\u003Cp>\u003Cstrong>自己设计的系统，自己看不懂。\u003C/strong> \"大白话说下\"出现了 23 次，大多是在读 Agent 对我自己项目的输出。\"这个命名是什么意思，别人一眼能看懂吗\"\"这些是什么意思，我没有理解\"。这一类是设计问题：抽象层太多、命名太晦涩，连作者都需要翻译。它和上一条共享同一个根：那些抽象是 Agent 生成、我\"看懂\"之后批准的，从来没有被我用自己的话复述过一遍。\u003C/p>\n\u003Ch2 id=\"六把三件事连起来同一个-bug\">六、把三件事连起来：同一个 bug\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#六把三件事连起来同一个-bug\">#\u003C/a>\u003C/h2>\n\u003Cp>现在回到开头那条\"两天前的复盘\"。\u003C/p>\n\u003Cp>9 月 10 日我做过一次小范围的同类分析，Agent 给出四条改进规则，写好了可以直接粘进 \u003Ccode>~/.claude/CLAUDE.md\u003C/code> 的文本，并问我\"要不要我直接写进去\"。我没有回答。今天检查，那个文件的修改时间停在 9 月 6 日，Codex 的全局 \u003Ccode>AGENTS.md\u003C/code> 是 0 字节。\u003C/p>\n\u003Cp>我读完那份复盘的感受和读完 MPC 解释的感受一模一样：懂了，有道理，关掉。\u003C/p>\n\u003Cp>于是三件事对上了：\u003C/p>\n\u003Cul>\n\u003Cli>看懂一个方案 ≈ 验收了它（错位一）\u003C/li>\n\u003Cli>看懂一个解释 ≈ 学会了它（错位三）\u003C/li>\n\u003Cli>看懂一份复盘 ≈ 改掉了习惯（本节）\u003C/li>\n\u003C/ul>\n\u003Cp>它们是同一个动作：用\"读\"替代了\"做\"，并且在读完的那一刻感受不到区别。\u003C/p>\n\u003Cp>这个 bug 人一直都有。Agent 把它放大了：以前\"看懂\"需要先花力气找到解释，这个力气本身就是一层过滤，让我至少在少数问题上不得不自己想。现在解释无限供给，1.25 亿 token 的输出里每一段都写得清楚、顺滑、像已经被消化过。我每天读到的\"懂了\"是以前的几十倍，而真正生成过的东西没有增加。\u003C/p>\n\u003Cp>8 月那 5821 条 prompt 就是放大器开到最大的样子。产出感来自 token 数，而我在规格、判断、学习三件事上投入的字数在同步下降。\u003C/p>\n\u003Ch2 id=\"七做对的事以及它们为什么有效\">七、做对的事，以及它们为什么有效\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#七做对的事以及它们为什么有效\">#\u003C/a>\u003C/h2>\n\u003Cp>数据里也有好东西，而且都是这几个月新长出来的：\u003C/p>\n\u003Cul>\n\u003Cli>\"先不要动手，先和我聊清楚\"出现 234 次，5 月前几乎没有，9 月占到 3.1%。\u003C/li>\n\u003Cli>\"复述我的需求\"41 次。\u003C/li>\n\u003Cli>\"改动大吗\"和各类问成本、问工作量的 149 次。\u003C/li>\n\u003Cli>对抗式审查 129 次。同一段方案同一天群发到三个以上独立会话、分别从第一性原理、消融、奥卡姆剃刀、批判性思维的视角评审，有 76 次。\u003C/li>\n\u003Cli>派一个零上下文的 Agent 只读文档做纯推演，用来检验文档写得够不够清楚。\u003C/li>\n\u003C/ul>\n\u003Cp>回头看，它们有效的原因是同一个：每一条都在\"读\"和\"做\"之间强行插了一个动作。\"先聊清楚\"是在执行前插入规格；\"复述\"是让 Agent 生成一次，我来核对；\"对抗式审查\"是在批准前插入一次证伪；\"零上下文推演\"是让文档接受一次不依赖我脑内上下文的测试。它们都在阻止我用\"看懂了\"直接跳到\"做到了\"。\u003C/p>\n\u003Cp>改法就是把同样的动作补到剩下的地方。\u003C/p>\n\u003Ch2 id=\"八接下来-30-天的规则\">八、接下来 30 天的规则\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#八接下来-30-天的规则\">#\u003C/a>\u003C/h2>\n\u003Cp>写进配置，能测量的才算：\u003C/p>\n\u003Col>\n\u003Cli>每条 prompt 带对象、动作、验收。\"实施\"必须扩成\"实施，做完的标志是 X\"。\u003C/li>\n\u003Cli>派长任务时定义完成信号和汇报节奏，我不再问\"做的咋样了\"。\u003C/li>\n\u003Cli>自己已经有答案的问题，先写下我的答案，再让 Agent 找两条反对理由。这条同时治引导式提问和\"空手要根因\"。\u003C/li>\n\u003Cli>一个问题一个会话。开放式的\"帮我分析下\"必须附带边界：\"只看输入法，不碰其他\"。超过 100 轮先写 \u003Ccode>HANDOFF.md\u003C/code>。\u003C/li>\n\u003Cli>同一问题第二遍，必须附带新证据或明确输出格式。\u003C/li>\n\u003Cli>问过\"这是什么\"的概念，当天用自己的话写 3 行进概念清单，周末让 Agent 出题考我。9 月 9 日我试过一次\"你是面试官，问一个能分辨出我到底懂不懂的问题\"，那次很有效，只是没有第二次。\u003C/li>\n\u003Cli>任何\"以后注意\"的结论，当天进 \u003Ccode>CLAUDE.md\u003C/code> / \u003Ccode>AGENTS.md\u003C/code>。不写，复盘就不算结束。\u003C/li>\n\u003Cli>每周跑一次这套脚本，只看三个数：带验收标准的 prompt 占比（现在 1.8%）、一字批准次数（现在 301）、引导句占比（现在 3.7%）。纠正率不用看，上面已经证明它不动。\u003C/li>\n\u003C/ol>\n\u003Ch2 id=\"九怎么复现\">九、怎么复现\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#九怎么复现\">#\u003C/a>\u003C/h2>\n\u003Col>\n\u003Cli>安装 funes，索引 \u003Ccode>~/.claude/projects\u003C/code> 和 \u003Ccode>~/.codex/sessions\u003C/code>。它提供按语义找（\u003Ccode>recall\u003C/code>）、按字面搜（\u003Ccode>scan\u003C/code>）、按会话读（\u003Ccode>get\u003C/code>、\u003Ccode>sketch\u003C/code>）几个接口。\u003C/li>\n\u003Cli>写脚本遍历原始 JSONL，只留真人输入。Claude Code 看 \u003Ccode>type == \"user\"\u003C/code> 且 \u003Ccode>origin.kind == \"human\"\u003C/code>；Codex 看 \u003Ccode>response_item\u003C/code> 里 \u003Ccode>role == \"user\"\u003C/code> 的 \u003Ccode>input_text\u003C/code>，再按 \u003Ccode>originator\u003C/code> 过滤自动化任务。\u003C/li>\n\u003Cli>先算长度分布和逐月趋势，再算几组句式的占比：纠正句、引导句、怀疑句、一字批准、带验收的。关键一步是把纠正率按不同条件切开看，它不动，才有后面的所有推论。\u003C/li>\n\u003Cli>\"是什么\"类 prompt 单独拉出来按主题归类，让 Agent 归。\u003C/li>\n\u003Cli>挑最长的几个会话用 \u003Ccode>sketch\u003C/code> 看头尾。\u003C/li>\n\u003C/ol>\n\u003Cp>这些记录本来就在硬盘上，免费。我以前没打开过，是因为我觉得自己知道自己是怎么用 Agent 的。下周同一时间再跑一次脚本，看第八节那三个数有没有动。\u003C/p>",headings:[{id:"太长也要读",text:"太长也要读",depth:2},{id:"一数据从哪来",text:"一、数据从哪来",depth:2},{id:"二我的纠正率是常数",text:"二、我的纠正率是常数",depth:2},{id:"三错位一执行免费了我却在规格上省字",text:"三、错位一：执行免费了，我却在规格上省字",depth:2},{id:"四错位二我怀疑它的结论但不怀疑自己的前提",text:"四、错位二：我怀疑它的结论，但不怀疑自己的前提",depth:2},{id:"五错位三解释免费了理解反而更少发生",text:"五、错位三：解释免费了，理解反而更少发生",depth:2},{id:"六把三件事连起来同一个-bug",text:"六、把三件事连起来：同一个 bug",depth:2},{id:"七做对的事以及它们为什么有效",text:"七、做对的事，以及它们为什么有效",depth:2},{id:"八接下来-30-天的规则",text:"八、接下来 30 天的规则",depth:2},{id:"九怎么复现",text:"九、怎么复现",depth:2}],newerPost:null,olderPost:{title:"339 个子代理烧光额度后，我发现 AI Agent 真正缺的不是模型",url:"/posts/2026/ai-agent-needs-brakes/"}},uses:{params:["slug"]}}],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

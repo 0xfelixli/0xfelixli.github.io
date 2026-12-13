@@ -1,361 +1,235 @@
-<!DOCTYPE html><html dir="ltr" lang="zh-CN" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/"><meta name="generator" content="Astro v5.18.2"><!-- General Meta Tags --><title>windows基础-NTFS 与共享权限 | Stack Ashes</title><meta name="title" content="windows基础-NTFS 与共享权限 | Stack Ashes"><meta name="description" content="Microsoft 在使用 Windows 的桌面操作系统上拥有超过 70% 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows"><meta name="author" content="felix"><link rel="sitemap" href="/sitemap-index.xml"><!-- Open Graph / Facebook --><meta property="og:title" content="windows基础-NTFS 与共享权限 | Stack Ashes"><meta property="og:description" content="Microsoft 在使用 Windows 的桌面操作系统上拥有超过 70% 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows"><meta property="og:url" content="https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/"><meta property="og:image" content="https://0xfelix.li/astropaper-og.jpg"><!-- Article Published/Modified time --><meta property="article:published_time" content="2024-09-17T16:00:00.000Z"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/"><meta property="twitter:title" content="windows基础-NTFS 与共享权限 | Stack Ashes"><meta property="twitter:description" content="Microsoft 在使用 Windows 的桌面操作系统上拥有超过 70% 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows"><meta property="twitter:image" content="https://0xfelix.li/astropaper-og.jpg"><!-- Google JSON-LD Structured data --><script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"windows基础-NTFS 与共享权限","description":"Microsoft 在使用 Windows 的桌面操作系统上拥有超过 70% 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows","image":"https://0xfelix.li/astropaper-og.jpg","url":"https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/","mainEntityOfPage":{"@type":"WebPage","@id":"https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/"},"datePublished":"2024-09-17T16:00:00.000Z","inLanguage":"zh-CN","keywords":"Windows, NTFS, 权限管理","author":{"@type":"Person","name":"felix","url":"https://github.com/0xfelixli"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://0xfelix.li/"},{"@type":"ListItem","position":2,"name":"Posts","item":"https://0xfelix.li/posts/"},{"@type":"ListItem","position":3,"name":"windows基础-NTFS 与共享权限","item":"https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/"}]}]</script><!-- Enable RSS feed auto-discovery  --><!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery --><link rel="alternate" type="application/rss+xml" title="Stack Ashes" href="https://0xfelix.li/rss.xml"><meta name="theme-color" content=""><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CDGfc0hd.js"></script><!-- Minimal inline script to prevent FOUC - sets theme immediately --><script>
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Felix Leo RSS"
+      href="/rss.xml"
+    />
+    <script>
       (function () {
-        const initialColorScheme = ""; // "light" | "dark"
-        const currentTheme = localStorage.getItem("theme");
-
-        function getPreferTheme() {
-          if (currentTheme) return currentTheme;
-          if (initialColorScheme) return initialColorScheme;
-          return window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-        }
-
-        const themeValue = getPreferTheme();
-
-        // Set theme immediately to prevent flash
-        document.firstElementChild?.setAttribute("data-theme", themeValue);
-
-        // Export minimal API for external script
-        window.theme = {
-          themeValue: themeValue,
-          getTheme: () => window.theme.themeValue,
-          setTheme: val => {
-            window.theme.themeValue = val;
-          },
-        };
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches;
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : prefersDark
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
       })();
-    </script><link rel="stylesheet" href="/_astro/about.DrLuIULL.css">
-<style>#image-lightbox{position:fixed;inset:0;z-index:60;display:none}#image-lightbox.is-open{display:block}.image-lightbox__backdrop{display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:1rem;border:0;background:#000000d1;padding:1rem;cursor:zoom-out}.image-lightbox__image{max-width:min(96vw,1440px);max-height:86vh;border:1px solid rgb(255 255 255 / .18);background:#fff;object-fit:contain}.image-lightbox__caption{max-width:min(90vw,960px);color:#fff;font-size:.875rem;line-height:1.5;text-align:center}
-@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}[data-astro-transition-scope]{animation:none!important}}
-:where([data-astro-image]){object-fit:var(--fit);object-position:var(--pos);height:auto}:where([data-astro-image=full-width]){width:100%}:where([data-astro-image=constrained]){max-width:100%}
-</style><style>[data-astro-transition-scope="astro-undyc7o6-1"] { view-transition-name: windows\57FA\7840-ntfs-\4E0E\5171\4EAB\6743\9650; }@layer astro { ::view-transition-old(windows\57FA\7840-ntfs-\4E0E\5171\4EAB\6743\9650) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(windows\57FA\7840-ntfs-\4E0E\5171\4EAB\6743\9650) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(windows\57FA\7840-ntfs-\4E0E\5171\4EAB\6743\9650) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(windows\57FA\7840-ntfs-\4E0E\5171\4EAB\6743\9650) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-undyc7o6-1"],
-			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-undyc7o6-1"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-undyc7o6-1"],
-			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-undyc7o6-1"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-undyc7o6-1"],
-			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-undyc7o6-1"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-undyc7o6-1"],
-			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-undyc7o6-1"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-36ssibgs-2"] { view-transition-name: windows; }@layer astro { ::view-transition-old(windows) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(windows) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(windows) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(windows) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-2"],
-			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-2"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-2"],
-			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-2"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-2"],
-			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-2"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-2"],
-			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-2"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-36ssibgs-3"] { view-transition-name: ntfs; }@layer astro { ::view-transition-old(ntfs) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(ntfs) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(ntfs) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(ntfs) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-3"],
-			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-3"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-3"],
-			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-3"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-3"],
-			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-3"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-3"],
-			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-3"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-36ssibgs-4"] { view-transition-name: \6743\9650\7BA1\7406; }@layer astro { ::view-transition-old(\6743\9650\7BA1\7406) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(\6743\9650\7BA1\7406) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(\6743\9650\7BA1\7406) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(\6743\9650\7BA1\7406) { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-4"],
-			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-4"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-4"],
-			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-4"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-36ssibgs-4"],
-			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-36ssibgs-4"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-36ssibgs-4"],
-			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-36ssibgs-4"] { 
-	animation-duration: 180ms;
-	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style></head> <body>  <a id="skip-to-content" href="#main-content" class="absolute start-16 -top-full z-50 bg-background px-3 py-2 text-accent backdrop-blur-lg transition-all focus:top-4">
-Skip to content
-</a> <header class="app-layout flex flex-col items-center justify-between sm:flex-row"> <div id="top-nav-wrap" class="py-4 sm:py-6 border-b border-border relative w-full bg-background flex items-baseline justify-between sm:items-center"> <a href="/" class="absolute py-1 text-xl leading-8 font-semibold whitespace-nowrap sm:static sm:my-auto sm:text-2xl sm:leading-none"> Stack Ashes </a> <nav id="nav-menu" class="flex w-full flex-col items-center sm:ms-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0"> <button id="menu-btn" class="focus-outline self-end p-2 sm:hidden" aria-label="Open Menu" aria-expanded="false" aria-controls="menu-items"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden" id="close-icon"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-menu-deep" id="menu-icon"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 6h16" /><path d="M7 12h13" /><path d="M10 18h10" /></svg> </button> <ul id="menu-items" class="mt-4 grid w-44 grid-cols-2 place-content-center gap-2 [&#38;>li>a]:block [&#38;>li>a]:px-4 [&#38;>li>a]:py-3 [&#38;>li>a]:text-center [&#38;>li>a]:font-medium [&#38;>li>a]:hover:text-accent sm:[&#38;>li>a]:px-2 sm:[&#38;>li>a]:py-1 hidden sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0"> <li class="col-span-2"> <a href="/posts" class="active-nav">
-Posts
-</a> </li> <li class="col-span-2"> <a href="/tags">
-Tags
-</a> </li> <li class="col-span-2"> <a href="/gallery">
-Gallery
-</a> </li> <li class="col-span-2"> <a href="/about">
-About
-</a> </li> <li class="col-span-2"> <a href="/archives" title="Archives" aria-label="archives" class="group inline-flex items-center gap-1 hover:text-accent focus-outline flex justify-center p-3 sm:p-1">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden sm:inline-block"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" /><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" /><path d="M10 12l4 0" /></svg> <span class="sm:sr-only">Archives</span>  </a> </li> <li class="col-span-1 flex items-center justify-center"> <a href="/search" title="Search" aria-label="search" class="group inline-flex items-center gap-1 hover:text-accent focus-outline flex p-3 sm:p-1">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg> <span class="sr-only">Search</span>  </a> </li> <li class="col-span-1 flex items-center justify-center"> <button id="theme-btn" class="focus-outline relative size-12 p-4 sm:size-8 hover:[&>svg]:stroke-accent" title="Toggles light & dark" aria-label="auto" aria-live="polite"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-[50%] left-[50%] -translate-[50%] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute top-[50%] left-[50%] -translate-[50%] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656z" /><path d="M6.343 17.657l-1.414 1.414" /><path d="M6.343 6.343l-1.414 -1.414" /><path d="M17.657 6.343l1.414 -1.414" /><path d="M17.657 17.657l1.414 1.414" /><path d="M4 12h-2" /><path d="M12 4v-2" /><path d="M20 12h2" /><path d="M12 20v2" /></svg> </button> </li> </ul> </nav> </div> </header> <script type="module">function s(){const e=document.querySelector("#menu-btn"),t=document.querySelector("#menu-items"),n=document.querySelector("#menu-icon"),o=document.querySelector("#close-icon");!e||!t||!n||!o||e.addEventListener("click",()=>{const c=e.getAttribute("aria-expanded")==="true";e.setAttribute("aria-expanded",c?"false":"true"),e.setAttribute("aria-label",c?"Open Menu":"Close Menu"),t.classList.toggle("hidden"),n.classList.toggle("hidden"),o.classList.toggle("hidden")})}s();document.addEventListener("astro:after-swap",s);</script> <div class="app-layout flex items-center justify-start"><a id="back-button" href="/" class="group inline-flex items-center gap-1 hover:text-accent focus-outline -ms-2 mt-8 mb-2 hover:text-foreground/75"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 rtl:rotate-180"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 6l-6 6l6 6" /></svg><span>Go back</span> </a></div><script type="module">function o(){const t=document.querySelector("#back-button"),e=sessionStorage.getItem("backUrl");e&&t&&(t.href=e)}document.addEventListener("astro:page-load",o);o();</script> <main id="main-content" class="app-layout pb-12" data-pagefind-body> <header> <h1 class="inline-block text-2xl font-bold text-accent sm:text-3xl" data-astro-transition-scope="astro-undyc7o6-1"> windows基础-NTFS 与共享权限 </h1> <div class="my-2 flex items-center gap-2"> <div class="flex items-center gap-x-2 opacity-80"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 min-w-5.5"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M7 14h.013" /><path d="M10.01 14h.005" /><path d="M13.01 14h.005" /><path d="M16.015 14h.005" /><path d="M13.015 17h.005" /><path d="M7.01 17h.005" /><path d="M10.01 17h.005" /></svg>  <time class="text-sm sm:text-base" datetime="2024-09-17T16:00:00.000Z">18 Sep, 2024</time> </div> <span aria-hidden="true" class="max-sm:hidden hidden">|</span>  </div>  </header> <article id="article" class="app-prose mt-8 w-full max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"> <h2 id="ntfs-与共享权限"><strong>NTFS 与共享权限</strong></h2>
+    </script>
+    <link href="../../../_app/immutable/entry/start.Ct6W1PO4.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BLO37vgl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DoQtsa-x.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/D6Cz1G6n.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CPSKQJLE.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/7m06ljAY.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.dE6dEsAX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DTcI4RIq.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DfCH76F1.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DFgrJFZt.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.Ct5Ed-TT.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DsTKkNLz.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CU_XNg6h.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/7i3752Jg.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/D-xsQMR7.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DU50AzaH.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BiYdqMxN.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/jC3TE6Qd.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CJY7qZoc.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/8.DhCfFLa_.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CngN1jo9.js" rel="modulepreload">
+		<!--g8f9lq--><meta name="description" content="Microsoft 在使用 Windows 的桌面操作系统上拥有超过 70% 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows"/> <link rel="canonical" href="https://defei.li/posts/2024/windows%E5%9F%BA%E7%A1%80/"/> <meta property="og:type" content="article"/> <meta property="og:title" content="windows基础-NTFS 与共享权限"/> <meta property="og:description" content="Microsoft 在使用 Windows 的桌面操作系统上拥有超过 70% 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows"/> <meta property="og:url" content="https://defei.li/posts/2024/windows%E5%9F%BA%E7%A1%80/"/> <!----><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"windows基础-NTFS 与共享权限","description":"Microsoft 在使用 Windows 的桌面操作系统上拥有超过 70% 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows","datePublished":"2024-09-17T16:00:00.000Z","url":"https://defei.li/posts/2024/windows%E5%9F%BA%E7%A1%80/","inLanguage":"zh-CN","keywords":"Windows, NTFS, 权限管理","author":{"@type":"Person","name":"felix","url":"https://github.com/0xfelixli"}}</script><!----><!----><title>windows基础-NTFS 与共享权限 · Felix Leo</title>
+		<link href="../../../_app/immutable/assets/0.Dy-9h-UN.css" rel="stylesheet">
+  </head>
+  <body
+    data-sveltekit-preload-data="hover"
+    class="flex min-h-svh flex-col bg-bg text-ink antialiased"
+  >
+    <div style="display: contents"><!--[--><!--[0--><!--[--><a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[6px] focus:bg-ink focus:px-3 focus:py-1.5 focus:text-xs focus:text-paper">跳到正文</a> <header class="pt-7 pb-6 sm:pt-10 sm:pb-8"><div class="ia-sheet flex items-center justify-between gap-4 text-[12.5px]"><a href="/" class="font-medium text-ink-2 transition-colors hover:text-ink">Felix Leo</a> <nav aria-label="导航" class="flex items-center gap-4 sm:gap-5"><!--[--><a href="/projects/" class="transition-colors text-ink-2 hover:text-ink">项目</a><a href="/posts/" class="transition-colors font-medium text-ink">文章</a><a href="/gallery/" class="transition-colors text-ink-2 hover:text-ink">照片</a><a href="/about/" class="transition-colors text-ink-2 hover:text-ink">关于</a><!--]--></nav></div></header><!----> <main id="main-content" class="flex-1"><!--[--><div class="ia-sheet pt-4 sm:pt-8"><div class="mb-7"><a href="/posts/" class="text-[12px] text-ink-2 transition-colors hover:text-ink">‹ 文章</a></div> <header class="space-y-3 pb-10"><h1 class="ia-h1">windows基础-NTFS 与共享权限</h1> <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-ink-2 tabular-nums"><time datetime="2024-09-17T16:00:00.000Z">2024-09-17</time> <span class="text-fade">·</span> <span><span class="text-ink">3680</span> 字</span> <span class="text-fade">·</span> <span><span class="text-ink">10</span> 分钟</span> <!--[-1--><!--]--> <!--[0--><span class="text-fade">·</span> <span>早期靶场</span><!--]--></div></header> <!--[0--><details class="mb-9 xl:hidden"><summary class="cursor-pointer text-[12px] text-ink-2">目录 (17)</summary> <ul class="mt-2.5 space-y-1.5 text-[12.5px]"><!--[--><li><a href="#ntfs-与共享权限" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>NTFS 与共享权限</a></li><li class="pl-4"><a href="#共享权限" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>共享权限</a></li><li class="pl-4"><a href="#ntfs-基本权限" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>NTFS 基本权限</a></li><li class="pl-4"><a href="#ntfs-特殊权限" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>NTFS 特殊权限</a></li><li><a href="#创建网络共享" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>创建网络共享</a></li><li class="pl-4"><a href="#创建文件夹" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>创建文件夹</a></li><li class="pl-4"><a href="#将文件夹设为共享文件夹" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>将文件夹设为共享文件夹</a></li><li class="pl-4"><a href="#共享权限-acl共享选项卡" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>共享权限 ACL（“共享”选项卡）</a></li><li class="pl-4"><a href="#使用-smbclient-列出可用的共享" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>使用 smbclient 列出可用的共享</a></li><li class="pl-4"><a href="#连接到公司数据共享" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>连接到公司数据共享</a></li><li><a href="#windows-defender-防火墙注意事项" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>Windows Defender 防火墙注意事项</a></li><li class="pl-4"><a href="#ntfs-权限-acl安全选项卡" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>NTFS 权限 ACL（“安全”选项卡）</a></li><li class="pl-4"><a href="#挂载到共享" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>挂载到共享</a></li><li class="pl-4"><a href="#安装-cifs-实用程序" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>安装 CIFS 实用程序</a></li><li class="pl-4"><a href="#使用-net-share-显示共享" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>使用 Net Share 显示共享</a></li><li class="pl-4"><a href="#从计算机管理中监控共享" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>从计算机管理中监控共享</a></li><li class="pl-4"><a href="#在-event-viewer-中查看共享访问日志" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>在 Event Viewer 中查看共享访问日志</a></li><!--]--></ul></details><!--]--> <article id="article-body" class="ia-prose"><!----><h2 id="ntfs-与共享权限"><strong>NTFS 与共享权限</strong><a class="heading-anchor" aria-label="定位到此小节" href="#ntfs-与共享权限">#</a></h2>
 <hr>
-<p>Microsoft 在使用 Windows 的桌面操作系统上拥有超过 <a href="https://gs.statcounter.com/os-market-share/desktop/worldwide/#monthly-201804-202104">70%</a> 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows 恶意软件是有意义的。这是一个高价值的目标。任何操作系统都不受恶意软件影响的想法是一种技术谬误。如果可以为操作系统编写软件，那么可以为操作系统编写病毒。请记住，根据定义，病毒是出于恶意编写的软件，可以为任何操作系统编写。为 Windows 编写的许多恶意软件变体可以通过应用了宽松权限的网络共享在网络上传播。还值得注意的是，直到今天，这个臭名昭著的漏洞仍然困扰着正在运行的未打补丁的 Windows 系统，并且经常为勒索软件关闭组织铺平道路。<code>EternalBlueSMBv1</code></p>
+<p>Microsoft 在使用 Windows 的桌面操作系统上拥有超过 <a href="https://gs.statcounter.com/os-market-share/desktop/worldwide/#monthly-201804-202104" target="_blank" rel="noopener noreferrer">70%</a> 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows 恶意软件是有意义的。这是一个高价值的目标。任何操作系统都不受恶意软件影响的想法是一种技术谬误。如果可以为操作系统编写软件，那么可以为操作系统编写病毒。请记住，根据定义，病毒是出于恶意编写的软件，可以为任何操作系统编写。为 Windows 编写的许多恶意软件变体可以通过应用了宽松权限的网络共享在网络上传播。还值得注意的是，直到今天，这个臭名昭著的漏洞仍然困扰着正在运行的未打补丁的 Windows 系统，并且经常为勒索软件关闭组织铺平道路。<code>EternalBlueSMBv1</code></p>
 <p>（） 在 Windows 中用于连接共享资源，如文件和打印机。它用于大型、中型和小型企业环境。请参阅下图以直观地了解此概念：<code>Server Message Block protocolSMB</code></p>
-<p>!<a href="https://academy.hackthebox.com/storage/modules/49/smb_diagram.png">https://academy.hackthebox.com/storage/modules/49/smb_diagram.png</a></p>
+<p>!<a href="https://academy.hackthebox.com/storage/modules/49/smb_diagram.png" target="_blank" rel="noopener noreferrer">https://academy.hackthebox.com/storage/modules/49/smb_diagram.png</a></p>
 <p>注意：每当您看到某个概念的可视化/图表时，请花时间彻底理解它。一张图片可能胜过千言万语，但在阅读时非常诱人地跳过。</p>
 <p>NTFS 权限和共享权限通常被理解为相同。请注意，它们并不相同，但通常适用于相同的共享资源。让我们看一下可以设置的各个权限，以保护/授予对象对运行 NTFS 文件系统的 Windows 操作系统上托管的网络共享的访问权限。</p>
-<h3 id="共享权限"><strong>共享权限</strong></h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th><strong>许可</strong></th><th><strong>描述</strong></th></tr></thead><tbody><tr><td><code>Full Control</code></td><td>允许用户执行更改和读取权限提供的所有操作，以及更改 NTFS 文件和子文件夹的权限</td></tr><tr><td><code>Change</code></td><td>允许用户读取、编辑、删除和添加文件和子文件夹</td></tr><tr><td><code>Read</code></td><td>用户可以查看文件和子文件夹内容</td></tr></tbody></table>
-<h3 id="ntfs-基本权限"><strong>NTFS 基本权限</strong></h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th><strong>许可</strong></th><th><strong>描述</strong></th></tr></thead><tbody><tr><td><code>Full Control</code></td><td>用户可以添加、编辑、移动、删除文件和文件夹，以及更改适用于所有允许文件夹的NTFS权限。</td></tr><tr><td><code>Modify</code></td><td>允许用户查看和修改文件和文件夹的权限。这包括添加或删除文件</td></tr><tr><td><code>Read &#x26; Execute</code></td><td>允许用户或拒绝读取文件内容和执行程序的权限</td></tr><tr><td><code>List folder contents</code></td><td>允许用户或拒绝用户查看文件和子文件夹列表的权限</td></tr><tr><td><code>Read</code></td><td>允许或拒绝用户读取文件内容的权限</td></tr><tr><td><code>Write</code></td><td>允许或拒绝用户对文件写入更改以及将新文件添加到文件夹的权限</td></tr><tr><td><code>Special Permissions</code></td><td>各种高级权限选项</td></tr></tbody></table>
-<h3 id="ntfs-特殊权限"><strong>NTFS 特殊权限</strong></h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th><strong>许可</strong></th><th><strong>描述</strong></th></tr></thead><tbody><tr><td><code>Full control</code></td><td>用户有权添加、编辑、移动、删除文件和文件夹，以及更改适用于所有允许文件夹的NTFS权限。</td></tr><tr><td><code>Traverse folder / execute file</code></td><td>允许或拒绝用户访问目录结构中的子文件夹的权限，即使拒绝用户访问父文件夹级别的内容也是如此。用户也可能被允许或拒绝执行程序的权限</td></tr><tr><td><code>List folder/read data</code></td><td>允许用户或拒绝用户查看父文件夹中包含的文件和文件夹的权限。还可以允许用户打开和查看文件</td></tr><tr><td><code>Read attributes</code></td><td>允许用户或拒绝查看文件或文件夹的基本属性的权限。基本属性示例：system、archive、read-only 和 hidden</td></tr><tr><td><code>Read extended attributes</code></td><td>允许用户或拒绝查看文件或文件夹的扩展属性的权限。属性因程序而异</td></tr><tr><td><code>Create files/write data</code></td><td>允许用户或拒绝用户在文件夹中创建文件和更改文件的权限</td></tr><tr><td><code>Create folders/append data</code></td><td>允许用户或拒绝在文件夹中创建子文件夹的权限。可以将数据添加到文件中，但不能覆盖预先存在的内容</td></tr><tr><td><code>Write attributes</code></td><td>允许或拒绝用户更改文件属性。此权限不授予创建文件或文件夹的权限</td></tr><tr><td><code>Write extended attributes</code></td><td>允许用户或拒绝用户更改文件或文件夹的扩展属性的权限。属性因程序而异</td></tr><tr><td><code>Delete subfolders and files</code></td><td>允许用户删除子文件夹和文件的权限。不会删除父文件夹</td></tr><tr><td><code>Delete</code></td><td>允许用户或拒绝用户删除父文件夹、子文件夹和文件的权限。</td></tr><tr><td><code>Read permissions</code></td><td>允许或拒绝用户读取文件夹的权限</td></tr><tr><td><code>Change permissions</code></td><td>允许用户或拒绝用户更改文件或文件夹的权限</td></tr><tr><td><code>Take ownership</code></td><td>允许用户或拒绝用户获得文件或文件夹的所有权。文件所有者具有更改任何权限的完全权限</td></tr></tbody></table>
+<h3 id="共享权限"><strong>共享权限</strong><a class="heading-anchor" aria-label="定位到此小节" href="#共享权限">#</a></h3>
+<table class="article-table">
+<thead>
+<tr>
+<th><strong>许可</strong></th>
+<th><strong>描述</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Full Control</code></td>
+<td>允许用户执行更改和读取权限提供的所有操作，以及更改 NTFS 文件和子文件夹的权限</td>
+</tr>
+<tr>
+<td><code>Change</code></td>
+<td>允许用户读取、编辑、删除和添加文件和子文件夹</td>
+</tr>
+<tr>
+<td><code>Read</code></td>
+<td>用户可以查看文件和子文件夹内容</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ntfs-基本权限"><strong>NTFS 基本权限</strong><a class="heading-anchor" aria-label="定位到此小节" href="#ntfs-基本权限">#</a></h3>
+<table class="article-table">
+<thead>
+<tr>
+<th><strong>许可</strong></th>
+<th><strong>描述</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Full Control</code></td>
+<td>用户可以添加、编辑、移动、删除文件和文件夹，以及更改适用于所有允许文件夹的NTFS权限。</td>
+</tr>
+<tr>
+<td><code>Modify</code></td>
+<td>允许用户查看和修改文件和文件夹的权限。这包括添加或删除文件</td>
+</tr>
+<tr>
+<td><code>Read &#x26; Execute</code></td>
+<td>允许用户或拒绝读取文件内容和执行程序的权限</td>
+</tr>
+<tr>
+<td><code>List folder contents</code></td>
+<td>允许用户或拒绝用户查看文件和子文件夹列表的权限</td>
+</tr>
+<tr>
+<td><code>Read</code></td>
+<td>允许或拒绝用户读取文件内容的权限</td>
+</tr>
+<tr>
+<td><code>Write</code></td>
+<td>允许或拒绝用户对文件写入更改以及将新文件添加到文件夹的权限</td>
+</tr>
+<tr>
+<td><code>Special Permissions</code></td>
+<td>各种高级权限选项</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ntfs-特殊权限"><strong>NTFS 特殊权限</strong><a class="heading-anchor" aria-label="定位到此小节" href="#ntfs-特殊权限">#</a></h3>
+<table class="article-table">
+<thead>
+<tr>
+<th><strong>许可</strong></th>
+<th><strong>描述</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Full control</code></td>
+<td>用户有权添加、编辑、移动、删除文件和文件夹，以及更改适用于所有允许文件夹的NTFS权限。</td>
+</tr>
+<tr>
+<td><code>Traverse folder / execute file</code></td>
+<td>允许或拒绝用户访问目录结构中的子文件夹的权限，即使拒绝用户访问父文件夹级别的内容也是如此。用户也可能被允许或拒绝执行程序的权限</td>
+</tr>
+<tr>
+<td><code>List folder/read data</code></td>
+<td>允许用户或拒绝用户查看父文件夹中包含的文件和文件夹的权限。还可以允许用户打开和查看文件</td>
+</tr>
+<tr>
+<td><code>Read attributes</code></td>
+<td>允许用户或拒绝查看文件或文件夹的基本属性的权限。基本属性示例：system、archive、read-only 和 hidden</td>
+</tr>
+<tr>
+<td><code>Read extended attributes</code></td>
+<td>允许用户或拒绝查看文件或文件夹的扩展属性的权限。属性因程序而异</td>
+</tr>
+<tr>
+<td><code>Create files/write data</code></td>
+<td>允许用户或拒绝用户在文件夹中创建文件和更改文件的权限</td>
+</tr>
+<tr>
+<td><code>Create folders/append data</code></td>
+<td>允许用户或拒绝在文件夹中创建子文件夹的权限。可以将数据添加到文件中，但不能覆盖预先存在的内容</td>
+</tr>
+<tr>
+<td><code>Write attributes</code></td>
+<td>允许或拒绝用户更改文件属性。此权限不授予创建文件或文件夹的权限</td>
+</tr>
+<tr>
+<td><code>Write extended attributes</code></td>
+<td>允许用户或拒绝用户更改文件或文件夹的扩展属性的权限。属性因程序而异</td>
+</tr>
+<tr>
+<td><code>Delete subfolders and files</code></td>
+<td>允许用户删除子文件夹和文件的权限。不会删除父文件夹</td>
+</tr>
+<tr>
+<td><code>Delete</code></td>
+<td>允许用户或拒绝用户删除父文件夹、子文件夹和文件的权限。</td>
+</tr>
+<tr>
+<td><code>Read permissions</code></td>
+<td>允许或拒绝用户读取文件夹的权限</td>
+</tr>
+<tr>
+<td><code>Change permissions</code></td>
+<td>允许用户或拒绝用户更改文件或文件夹的权限</td>
+</tr>
+<tr>
+<td><code>Take ownership</code></td>
+<td>允许用户或拒绝用户获得文件或文件夹的所有权。文件所有者具有更改任何权限的完全权限</td>
+</tr>
+</tbody>
+</table>
 <p>请记住，NTFS 权限适用于托管文件夹和文件的系统。默认情况下，在 NTFS 中创建的文件夹会从父文件夹继承权限。可以禁用继承以设置对父文件夹和子文件夹的自定义权限，就像我们稍后将在本模块中所做的那样。当通过 SMB 访问文件夹时（通常从网络中的其他系统访问），共享权限适用。这意味着在本地或通过 RDP 登录到计算机的人只需导航到文件系统上的位置即可访问共享文件夹和文件，并且只需要考虑 NTFS 权限。NTFS 级别的权限使管理员能够更精细地控制用户可以在文件夹或文件中执行的操作。</p>
 <hr>
-<h2 id="创建网络共享"><strong>创建网络共享</strong></h2>
+<h2 id="创建网络共享"><strong>创建网络共享</strong><a class="heading-anchor" aria-label="定位到此小节" href="#创建网络共享">#</a></h2>
 <p>为了对 SMB 及其与 NTFS 的关系有一个扎实的基本理解，我们将在 上创建一个网络共享。<code>Windows 10 target box</code></p>
 <p>注意：让 Pwnbox 在单独的显示器上全屏打开是一种理想的学习体验，这样我们至少可以有一个显示器专门用于显示书面内容，还有一个显示器用于我们正在交互的盒子。或者，如果我们只能访问一个显示器，我们可以将该显示器用于与盒子和智能手机或平板电脑交互以引用写入的内容。</p>
 <p>在这种情况下，我们将首先在 Windows 10 桌面上创建一个新文件夹来创建共享文件夹。请记住，在大多数大型企业环境中，共享是在存储区域网络 （SAN）、网络连接存储设备 （NAS） 或通过服务器操作系统（如 Windows Server）访问的驱动器上的单独分区上创建的。如果我们在桌面操作系统上遇到共享，它可能是一家小型企业，也可能是渗透测试人员或恶意攻击者用来收集和泄露数据的滩头系统。</p>
 <p>我们将使用 Windows 中的 GUI 完成此过程。</p>
-<h3 id="创建文件夹"><strong>创建文件夹</strong></h3>
-<p>!<a href="https://academy.hackthebox.com/storage/modules/49/creating_directory.png">https://academy.hackthebox.com/storage/modules/49/creating_directory.png</a></p>
+<h3 id="创建文件夹"><strong>创建文件夹</strong><a class="heading-anchor" aria-label="定位到此小节" href="#创建文件夹">#</a></h3>
+<p>!<a href="https://academy.hackthebox.com/storage/modules/49/creating_directory.png" target="_blank" rel="noopener noreferrer">https://academy.hackthebox.com/storage/modules/49/creating_directory.png</a></p>
 <p>我们将使用该选项来配置我们的共享。<code>Advanced Sharing</code></p>
-<h3 id="将文件夹设为共享文件夹"><strong>将文件夹设为共享文件夹</strong></h3>
-<p>!<a href="https://academy.hackthebox.com/storage/modules/49/configuring_share.png">https://academy.hackthebox.com/storage/modules/49/configuring_share.png</a></p>
+<h3 id="将文件夹设为共享文件夹"><strong>将文件夹设为共享文件夹</strong><a class="heading-anchor" aria-label="定位到此小节" href="#将文件夹设为共享文件夹">#</a></h3>
+<p>!<a href="https://academy.hackthebox.com/storage/modules/49/configuring_share.png" target="_blank" rel="noopener noreferrer">https://academy.hackthebox.com/storage/modules/49/configuring_share.png</a></p>
 <p>请注意共享名称如何自动默认为文件夹的名称。此外，我们可以看到可以限制可以同时连接到此共享的用户数。在实际环境中，管理员最好根据经常需要访问正在共享的资源的用户数来设置此数字。</p>
 <p>与 NTFS 权限类似，有一个 （） 用于共享资源。我们可以将此视为 SMB 权限列表。请记住，对于共享资源，SMB 和 NTFS 权限列表都适用于在 Windows 中共享的每个资源。ACL 包含 （）。通常这些ACEs由&#x26;（也称为安全主体）组成，因为它们是管理和跟踪对共享资源的访问的合适机制。<code>access control listACLaccess control entriesACEsusersgroups</code></p>
 <p>请注意默认的 access control entry 和 permissions 设置。</p>
-<h3 id="共享权限-acl共享选项卡"><strong>共享权限 ACL（“共享”选项卡）</strong></h3>
-<p>!<a href="https://academy.hackthebox.com/storage/modules/49/share_permissions.png">https://academy.hackthebox.com/storage/modules/49/share_permissions.png</a></p>
+<h3 id="共享权限-acl共享选项卡"><strong>共享权限 ACL（“共享”选项卡）</strong><a class="heading-anchor" aria-label="定位到此小节" href="#共享权限-acl共享选项卡">#</a></h3>
+<p>!<a href="https://academy.hackthebox.com/storage/modules/49/share_permissions.png" target="_blank" rel="noopener noreferrer">https://academy.hackthebox.com/storage/modules/49/share_permissions.png</a></p>
 <p>现在，我们将应用这些设置来测试此 ACL 的效果以及按原样应用的权限。我们将通过打开终端并使用 来测试 Pwnbox 的连接。<code>smbclient</code></p>
 <p>注意：从技术上讲，服务器是一种用于为客户端请求提供服务的软件功能。在这种情况下，Pwnbox 是我们的客户端，而 Windows 10 目标框是我们的服务器。</p>
-<h3 id="使用-smbclient-列出可用的共享"><strong>使用 smbclient 列出可用的共享</strong></h3>
+<h3 id="使用-smbclient-列出可用的共享"><strong>使用 smbclient 列出可用的共享</strong><a class="heading-anchor" aria-label="定位到此小节" href="#使用-smbclient-列出可用的共享">#</a></h3>
 <p>NTFS 与共享权限</p>
-<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>DeviLeo@htb[/htb]$ smbclient -L SERVER_IP -U htb-studentEnter WORKGROUP\htb-student's password:</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>	Sharename       Type      Comment</span></span>
-<span class="line"><span>	---------       ----      -------</span></span>
-<span class="line"><span>	ADMIN$          Disk      Remote Admin	C$              Disk      Default share	Company Data    Disk</span></span>
-<span class="line"><span>	IPC$            IPC       Remote IPC</span></span></code></pre>
-<h3 id="连接到公司数据共享"><strong>连接到公司数据共享</strong></h3>
+<pre><code>DeviLeo@htb[/htb]$ smbclient -L SERVER_IP -U htb-studentEnter WORKGROUP\htb-student's password:
+
+	Sharename       Type      Comment
+	---------       ----      -------
+	ADMIN$          Disk      Remote Admin	C$              Disk      Default share	Company Data    Disk
+	IPC$            IPC       Remote IPC
+</code></pre>
+<h3 id="连接到公司数据共享"><strong>连接到公司数据共享</strong><a class="heading-anchor" aria-label="定位到此小节" href="#连接到公司数据共享">#</a></h3>
 <p>NTFS 与共享权限</p>
-<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>DeviLeo@htb[/htb]$ smbclient '\\SERVER_IP\Company Data' -U htb-studentPassword for [WORKGROUP\htb-student]:</span></span>
-<span class="line"><span>Try "help" to get a list of possible commands.</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>smb: \></span></span>
-<span class="line"><span></span></span></code></pre>
+<pre><code>DeviLeo@htb[/htb]$ smbclient '\\SERVER_IP\Company Data' -U htb-studentPassword for [WORKGROUP\htb-student]:
+Try "help" to get a list of possible commands.
+
+smb: \>
+
+</code></pre>
 <p>如果我们的所有条目都正确无误，并且我们的权限列表中存在至少具有读取权限的 Everyone 组，那么什么可能会阻止我们访问此共享？</p>
 <hr>
-<h2 id="windows-defender-防火墙注意事项"><strong>Windows Defender 防火墙注意事项</strong></h2>
+<h2 id="windows-defender-防火墙注意事项"><strong>Windows Defender 防火墙注意事项</strong><a class="heading-anchor" aria-label="定位到此小节" href="#windows-defender-防火墙注意事项">#</a></h2>
 <p>Windows Defender 防火墙可能会阻止对 SMB 共享的访问。由于我们从基于 Linux 的系统进行连接，因此防火墙已阻止来自任何未加入同一设备的访问 .同样重要的是要注意，当 Windows 系统是工作组的一部分时，所有请求都会根据该特定 Windows 系统的数据库进行身份验证。当 Windows 系统加入 Windows 域环境时，所有 netlogon 请求都将根据 进行身份验证。工作组和 Windows 域在身份验证方面的主要区别在于，工作组使用本地 SAM 数据库，而在 Windows 域中使用基于网络的集中式数据库 （Active Directory）。我们在尝试登录和验证Windows系统时必须知道这些信息。考虑 htb-student 账户的托管位置以正确连接到目标。<code>workgroupnetlogonSAMActive Directory</code></p>
 <p>在防火墙阻止连接方面，可以通过在 Windows 中完全停用每个防火墙配置文件或在 中启用特定的预定义入站防火墙规则来测试。像大多数防火墙一样，Windows Defender防火墙允许或拒绝流量（在这种情况下是访问和连接请求）流动和/或<code>Windows Defender Firewall advanced security settingsinboundoutbound</code></p>
 <p>不同的入站和出站规则与 Defender 中的不同防火墙配置文件相关联。</p>
@@ -367,354 +241,69 @@ About
 </ul>
 <p>最佳实践是启用预定义规则或添加自定义例外，而不是完全停用防火墙。不幸的是，为了方便或缺乏理解而完全停用防火墙是很常见的。通过使用组策略加入 Windows 域环境时，可以集中管理桌面系统上的防火墙规则。组策略概念和配置超出了本模块的范围。</p>
 <p>启用适当的防火墙规则后，我们将成功连接到共享。请记住，我们只能连接到共享，因为我们使用的用户帐户 （） 位于 .回想一下，我们将 Everyone 组的特定共享权限设置为 Read，这实际上意味着我们将只能读取此共享上的文件。一旦与共享建立连接，我们就可以创建一个从 Pwnbox 到 Windows 10 目标框的文件系统。在这里，我们还必须考虑 NTFS 权限与共享权限一起应用。回想一下，NTFS 是 Windows 中的默认文件系统。让我们跳回到 Windows 10 目标框的 xfreerdp 会话，看看 Company Data 文件夹的 NTFS 权限。<code>inboundhtb-studentEveryone groupmount point</code></p>
-<h3 id="ntfs-权限-acl安全选项卡"><strong>NTFS 权限 ACL（“安全”选项卡）</strong></h3>
-<p>!<a href="https://academy.hackthebox.com/storage/modules/49/ntfs.png">https://academy.hackthebox.com/storage/modules/49/ntfs.png</a></p>
+<h3 id="ntfs-权限-acl安全选项卡"><strong>NTFS 权限 ACL（“安全”选项卡）</strong><a class="heading-anchor" aria-label="定位到此小节" href="#ntfs-权限-acl安全选项卡">#</a></h3>
+<p>!<a href="https://academy.hackthebox.com/storage/modules/49/ntfs.png" target="_blank" rel="noopener noreferrer">https://academy.hackthebox.com/storage/modules/49/ntfs.png</a></p>
 <p>NTFS 权限可以应用于用户和组，从而进行更精细的控制。每当我们在权限旁边看到灰色复选标记时，它都是从父目录继承的。默认情况下，所有 NTFS 权限都是从父目录继承的。在 Windows 世界中，它是统治所有目录的父目录，除非系统管理员在新创建的文件夹的高级安全设置中禁用继承。<code>C:\ drive</code></p>
 <p>在许多情况下，组织的系统管理员将负责决定用户或用户组对网络资源获得哪些权限。这就是为什么许多鱼叉式网络钓鱼攻击都是针对系统管理员和其他 IT 领导者的原因。他们对他们所监督的环境中允许的内容有很大的影响力，在许多情况下甚至比组织的非技术 C 级领导者还要大。例如，在医院工作的医生或管理人员将不具有对网络的管理权限，但系统管理员可以。</p>
 <p>现在让我们在共享级别为 Everyone 组提供，并通过尝试从 Pwnbox 的桌面创建到共享的挂载点来测试更改的影响<code>Full control</code></p>
-<h3 id="挂载到共享"><strong>挂载到共享</strong></h3>
+<h3 id="挂载到共享"><strong>挂载到共享</strong><a class="heading-anchor" aria-label="定位到此小节" href="#挂载到共享">#</a></h3>
 <p>NTFS 与共享权限</p>
-<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>DeviLeo@htb[/htb]$ sudo mount -t cifs -o username=htb-student,password=Academy_WinFun! //ipaddoftarget/"Company Data" /home/user/Desktop/</span></span></code></pre>
+<pre><code>DeviLeo@htb[/htb]$ sudo mount -t cifs -o username=htb-student,password=Academy_WinFun! //ipaddoftarget/"Company Data" /home/user/Desktop/
+</code></pre>
 <p>如果此命令不起作用，请检查语法。如果语法正确但命令仍然不起作用，则可能需要安装。这可以通过以下命令完成：<code>cifs-utils</code></p>
-<h3 id="安装-cifs-实用程序"><strong>安装 CIFS 实用程序</strong></h3>
+<h3 id="安装-cifs-实用程序"><strong>安装 CIFS 实用程序</strong><a class="heading-anchor" aria-label="定位到此小节" href="#安装-cifs-实用程序">#</a></h3>
 <p>NTFS 与共享权限</p>
-<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>DeviLeo@htb[/htb]$ sudo apt-get install cifs-utils</span></span></code></pre>
+<pre><code>DeviLeo@htb[/htb]$ sudo apt-get install cifs-utils
+</code></pre>
 <p>一旦我们在 Pwnbox 的桌面上成功创建了挂载点，我们应该看看 Windows 内置的几个工具，它们将允许我们跟踪和监控我们所做的工作。</p>
 <p>该命令允许我们查看系统上的所有共享文件夹。请注意我们创建的共享以及 C：\ 驱动器。<code>net share</code></p>
 <p><code>Do you remember us sharing the C:\ drive?</code></p>
 <p>我们没有手动共享 C：。Windows 系统上包含最重要文件的最重要的驱动器在安装时通过 SMB 共享。这意味着任何具有适当访问权限的人都可以远程访问网络上每个 Windows 系统的整个 C：\。</p>
 <p>我们还可以看到我们创建的共享。</p>
-<h3 id="使用-net-share-显示共享"><strong>使用 Net Share 显示共享</strong></h3>
+<h3 id="使用-net-share-显示共享"><strong>使用 Net Share 显示共享</strong><a class="heading-anchor" aria-label="定位到此小节" href="#使用-net-share-显示共享">#</a></h3>
 <p>NTFS 与共享权限</p>
-<pre class="astro-code astro-code-themes min-light night-owl" style="--shiki-light:#24292eff;--shiki-dark:#d6deeb;--shiki-light-bg:#ffffff;--shiki-dark-bg:#011627; overflow-x: auto;--file-name-offset: -0.75rem;" tabindex="0" data-language="plaintext"><code><span class="line"><span>C:\Users\htb-student> net share</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>Share name   Resource                        Remark</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>-------------------------------------------------------------------------------</span></span>
-<span class="line"><span>C$           C:\                             Default share</span></span>
-<span class="line"><span>IPC$                                         Remote IPC</span></span>
-<span class="line"><span>ADMIN$       C:\WINDOWS                      Remote Admin</span></span>
-<span class="line"><span>Company Data C:\Users\htb-student\Desktop\Company Data</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>The command completed successfully.</span></span>
-<span class="line"><span></span></span></code></pre>
+<pre><code>C:\Users\htb-student> net share
+
+Share name   Resource                        Remark
+
+-------------------------------------------------------------------------------
+C$           C:\                             Default share
+IPC$                                         Remote IPC
+ADMIN$       C:\WINDOWS                      Remote Admin
+Company Data C:\Users\htb-student\Desktop\Company Data
+
+The command completed successfully.
+
+</code></pre>
 <p><code>Computer Management</code>是我们可以用来识别和监控 Windows 系统上共享资源的另一种工具。</p>
-<h3 id="从计算机管理中监控共享"><strong>从计算机管理中监控共享</strong></h3>
-<p>!<a href="https://academy.hackthebox.com/storage/modules/49/computer_management.png">https://academy.hackthebox.com/storage/modules/49/computer_management.png</a></p>
+<h3 id="从计算机管理中监控共享"><strong>从计算机管理中监控共享</strong><a class="heading-anchor" aria-label="定位到此小节" href="#从计算机管理中监控共享">#</a></h3>
+<p>!<a href="https://academy.hackthebox.com/storage/modules/49/computer_management.png" target="_blank" rel="noopener noreferrer">https://academy.hackthebox.com/storage/modules/49/computer_management.png</a></p>
 <p>我们可以在 ， 中四处探索，并了解它为我们提供了什么信息。如果我们协助个人或组织应对与 SMB 相关的违规行为，这些都是检查并开始了解违规行为可能如何发生以及可能留下什么的好地方。<code>SharesSessionsOpen Files</code></p>
-<h3 id="在-event-viewer-中查看共享访问日志"><strong>在 Event Viewer 中查看共享访问日志</strong></h3>
+<h3 id="在-event-viewer-中查看共享访问日志"><strong>在 Event Viewer 中查看共享访问日志</strong><a class="heading-anchor" aria-label="定位到此小节" href="#在-event-viewer-中查看共享访问日志">#</a></h3>
 <p><code>Event Viewer</code>是调查在 Windows 上完成的操作的另一个好位置。几乎每个操作系统都有一个日志记录机制和一个实用程序来查看捕获的日志。要知道，日志就像计算机的日志条目，计算机在其中记下执行的所有操作以及与该操作相关的许多详细信息。我们可以查看为我们在访问 Windows 10 目标框以及创建、编辑和访问共享文件夹时执行的每项操作创建的日志。</p>
-<p><img src="https://academy.hackthebox.com/storage/modules/49/event_viewer.png" alt="alt text"></p> </article> <hr class="my-8 border-dashed">  <ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8"> <li> <a href="/tags/windows/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm" data-astro-transition-scope="astro-36ssibgs-2"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg> Windows </a> </li><li> <a href="/tags/ntfs/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm" data-astro-transition-scope="astro-36ssibgs-3"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg> NTFS </a> </li><li> <a href="/tags/权限管理/" class="flex items-center gap-0.5 border-b-2 border-dashed border-foreground hover:-mt-0.5 hover:border-accent hover:text-accent focus-visible:border-none focus-visible:text-accent text-sm" data-astro-transition-scope="astro-36ssibgs-4"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-80 size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9l14 0" /><path d="M5 15l14 0" /><path d="M11 4l-4 16" /><path d="M17 4l-4 16" /></svg> 权限管理 </a> </li> </ul> <div id="btt-btn-container" class="fixed end-4 bottom-8 z-50 md:sticky md:end-auto md:float-end md:me-1 translate-y-14 opacity-0 transition duration-500"> <button data-button="back-to-top" class="group relative bg-background px-2 py-1 size-14 rounded-full shadow-xl md:h-8 md:w-fit md:rounded-md md:shadow-none md:focus-visible:rounded-none md:bg-background/35 md:bg-clip-padding md:backdrop-blur-lg"> <span id="progress-indicator" class="absolute inset-0 -z-10 block size-14 scale-110 rounded-full bg-transparent md:hidden md:h-8 md:rounded-md"></span> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block rotate-90 md:hidden"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 6l-6 6l6 6" /></svg> <span class="sr-only text-sm group-hover:text-accent md:not-sr-only"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-4"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 5l0 14" /><path d="M16 9l-4 -4" /><path d="M8 9l4 -4" /></svg>
-Back To Top
-</span> </button> </div> <script data-astro-rerun>
-  /** Scrolls the document to the top when
-   * the "Back to Top" button is clicked. */
-  function backToTop() {
-    const rootElement = document.documentElement;
-    const btnContainer = document.querySelector("#btt-btn-container");
-    const backToTopBtn = document.querySelector("[data-button='back-to-top']");
-    const progressIndicator = document.querySelector("#progress-indicator");
+<p><img src="https://academy.hackthebox.com/storage/modules/49/event_viewer.png" alt="alt text" loading="lazy" decoding="async"></p><!----></article> <!--[0--><div class="mt-12 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[12px] text-ink-2"><!--[--><a href="/tags/windows/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>Windows</a><a href="/tags/ntfs/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>NTFS</a><a href="/tags/%E6%9D%83%E9%99%90%E7%AE%A1%E7%90%86/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>权限管理</a><!--]--></div><!--]--> <nav aria-label="上下篇" class="mt-10 grid gap-6 border-t border-hairline pt-7 sm:grid-cols-2"><!--[0--><a href="/posts/2024/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/" class="group space-y-1"><div class="text-[11.5px] text-ink-2">‹ 上一篇</div> <p class="text-[14px] text-ink transition-opacity group-hover:opacity-70">应急响应</p></a><!--]--> <!--[0--><a href="/posts/2024/http%E5%9F%BA%E7%A1%80/" class="group space-y-1 text-left sm:text-right"><div class="text-[11.5px] text-ink-2">下一篇 ›</div> <p class="text-[14px] text-ink transition-opacity group-hover:opacity-70">HTTP基础</p></a><!--]--></nav> <!--[-1--><!--]--><!----> <!----><!--[0--><aside aria-label="目录" class="fixed top-24 right-8 hidden w-48 opacity-45 transition-opacity duration-200 hover:opacity-100 xl:block"><div class="max-h-[calc(100vh-10rem)] overflow-y-auto"><ul class="space-y-1.5 text-[11.5px] leading-snug"><!--[--><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#ntfs-与共享权限" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">NTFS 与共享权限</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#共享权限" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">共享权限</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#ntfs-基本权限" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">NTFS 基本权限</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#ntfs-特殊权限" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">NTFS 特殊权限</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#创建网络共享" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">创建网络共享</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#创建文件夹" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">创建文件夹</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#将文件夹设为共享文件夹" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">将文件夹设为共享文件夹</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#共享权限-acl共享选项卡" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">共享权限 ACL（“共享”选项卡）</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#使用-smbclient-列出可用的共享" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">使用 smbclient 列出可用的共享</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#连接到公司数据共享" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">连接到公司数据共享</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#windows-defender-防火墙注意事项" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">Windows Defender 防火墙注意事项</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#ntfs-权限-acl安全选项卡" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">NTFS 权限 ACL（“安全”选项卡）</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#挂载到共享" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">挂载到共享</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#安装-cifs-实用程序" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">安装 CIFS 实用程序</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#使用-net-share-显示共享" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">使用 Net Share 显示共享</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#从计算机管理中监控共享" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">从计算机管理中监控共享</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#在-event-viewer-中查看共享访问日志" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">在 Event Viewer 中查看共享访问日志</a></li><!--]--></ul></div></aside><!--]--> <!--[-1--><!--]--><!----></div><!--]--><!----></main> <footer class="mt-20 pb-20"><div class="ia-sheet"><div class="flex flex-wrap items-center justify-between gap-3 text-[11.5px] text-ink-2"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><a href="https://github.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">GitHub</a> <span class="text-fade">·</span> <a href="https://x.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">X</a> <span class="text-fade">·</span> <a href="mailto:0xfelixli@gmail.com" class="transition-colors hover:text-ink">Email</a> <span class="text-fade">·</span> <a href="/rss.xml" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">RSS</a></div> <span class="text-[11px] text-fade tabular-nums">© 2026 Felix Leo</span></div></div></footer> <div class="fixed right-0 bottom-0 left-0 z-30 border-t border-hairline bg-bar"><div class="ia-sheet flex h-11 items-center justify-between gap-3"><div class="min-w-0 truncate text-[11.5px] text-ink-2 tabular-nums"><!--[-1--><span>Felix Leo</span><!--]--></div> <div class="flex shrink-0 items-center gap-2"><!--[-1--><!--]--> <button type="button" class="ia-key" aria-label="打开检索面板"><span>⌘K</span> <span class="hidden text-[11.5px] font-normal text-ink-2 sm:inline">检索</span></button> <button type="button" class="ia-key" aria-label="切换到深色纸面">深色</button></div></div></div><!----> <!--[-1--><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_14lltww = {
+						base: new URL("../../..", location).pathname.slice(0, -1)
+					};
 
-    if (!rootElement || !btnContainer || !backToTopBtn || !progressIndicator)
-      return;
+					const element = document.currentScript.parentElement;
 
-    // Attach click event handler for back-to-top button
-    backToTopBtn.addEventListener("click", () => {
-      document.body.scrollTop = 0; // For Safari
-      document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
-    });
-
-    // Handle button visibility according to scroll position
-    let lastVisible = null;
-    function handleScroll() {
-      const scrollTotal = rootElement.scrollHeight - rootElement.clientHeight;
-      const scrollTop = rootElement.scrollTop;
-      const scrollPercent = Math.floor((scrollTop / scrollTotal) * 100);
-
-      progressIndicator.style.setProperty(
-        "background-image",
-        `conic-gradient(var(--accent), var(--accent) ${scrollPercent}%, transparent ${scrollPercent}%)`
-      );
-
-      const isVisible = scrollTop / scrollTotal > 0.3;
-
-      if (isVisible !== lastVisible) {
-        btnContainer.classList.toggle("opacity-100", isVisible);
-        btnContainer.classList.toggle("translate-y-0", isVisible);
-        btnContainer.classList.toggle("opacity-0", !isVisible);
-        btnContainer.classList.toggle("translate-y-14", !isVisible);
-        lastVisible = isVisible;
-      }
-    }
-
-    let ticking = false;
-    document.addEventListener("scroll", () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
-  }
-  backToTop();
-</script> <div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start"><span class="italic">Share this post on:</span><div class="text-center"><a href="https://wa.me/?text=https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/" title="Share this post via WhatsApp" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg><span class="sr-only">Share this post via WhatsApp</span> </a><a href="https://www.facebook.com/sharer.php?u=https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/" title="Share this post on Facebook" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg><span class="sr-only">Share this post on Facebook</span> </a><a href="https://x.com/intent/post?url=https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/" title="Share this post on X" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg><span class="sr-only">Share this post on X</span> </a><a href="https://t.me/share/url?url=https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/" title="Share this post via Telegram" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4" /></svg><span class="sr-only">Share this post via Telegram</span> </a><a href="https://pinterest.com/pin/create/button/?url=https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/" title="Share this post on Pinterest" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 20l4 -9" /><path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75 -1.554 3.75 -4a5 5 0 1 0 -9.7 1.7" /><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></svg><span class="sr-only">Share this post on Pinterest</span> </a><a href="mailto:?subject=See%20this%20post&#38;body=https://0xfelix.li/posts/2024/windows%E5%9F%BA%E7%A1%80/" title="Share this post via email" class="group inline-flex items-center gap-1 hover:text-accent scale-90 p-2 hover:rotate-6 sm:p-1"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg><span class="sr-only">Share this post via email</span> </a></div></div> <script data-astro-rerun>
-  (() => {
-    function loadGiscusComments() {
-      const section = document.getElementById("comments");
-      const container = document.getElementById("giscus-comments");
-      if (!section || !container) return;
-
-      const rawConfig = section.getAttribute("data-giscus-config");
-      if (!rawConfig) return;
-
-      const config = JSON.parse(rawConfig);
-      const theme =
-        document.documentElement.getAttribute("data-theme") === "dark"
-          ? "dark"
-          : "light";
-
-      container.replaceChildren();
-
-      const script = document.createElement("script");
-      script.src = "https://giscus.app/client.js";
-      script.async = true;
-      script.crossOrigin = "anonymous";
-      script.dataset.repo = config.repo;
-      script.dataset.repoId = config.repoId;
-      script.dataset.category = config.category;
-      script.dataset.categoryId = config.categoryId;
-      script.dataset.mapping = config.mapping;
-      script.dataset.strict = config.strict;
-      script.dataset.reactionsEnabled = config.reactionsEnabled;
-      script.dataset.emitMetadata = config.emitMetadata;
-      script.dataset.inputPosition = config.inputPosition;
-      script.dataset.theme = theme;
-      script.dataset.lang = config.lang;
-      script.dataset.loading = config.loading;
-
-      container.appendChild(script);
-    }
-
-    loadGiscusComments();
-
-    const giscusThemeObserver = new MutationObserver(() => {
-      const iframe = document.querySelector("iframe.giscus-frame");
-      if (!iframe?.contentWindow) return;
-
-      iframe.contentWindow.postMessage(
-        {
-          giscus: {
-            setConfig: {
-              theme:
-                document.documentElement.getAttribute("data-theme") === "dark"
-                  ? "dark"
-                  : "light",
-            },
-          },
-        },
-        "https://giscus.app"
-      );
-    });
-
-    giscusThemeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-  })();
-</script> <hr class="my-6 border-dashed"> <div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2"> <a href="/posts/2024/应急响应" class="flex w-full gap-1 hover:opacity-75"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block flex-none rtl:rotate-180"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 6l-6 6l6 6" /></svg> <div> <span>Previous Post</span> <div class="text-sm text-accent/85">应急响应</div> </div> </a> <a href="/posts/2024/http基础" class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"> <div> <span>Next Post</span> <div class="text-sm text-accent/85">HTTP基础</div> </div> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block flex-none rtl:rotate-180"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 6l6 6l-6 6" /></svg> </a> </div> </main> <footer class="app-layout mt-auto"> <div class="py-6 sm:py-4 border-t border-border flex flex-col items-center justify-between sm:flex-row-reverse"> <div class="flex flex-wrap items-center gap-1"> <a href="https://x.com/0xfelixli" title="Follow 0xfelixli on X" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg> <span class="sr-only">Follow 0xfelixli on X</span>  </a><a href="https://github.com/0xfelixli" title="Visit 0xfelixli on GitHub" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></svg> <span class="sr-only">Visit 0xfelixli on GitHub</span>  </a><a href="mailto:0xfelixli@gmail.com" title="Email 0xfelixli" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1">  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg> <span class="sr-only">Email 0xfelixli</span>  </a> </div> <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row"> <span>Copyright &#169; 2026</span> <span class="hidden sm:inline">&nbsp;|&nbsp;</span> <span>All rights reserved.</span> </div> </div> </footer>  <!-- Load full theme logic --> <script type="module">const d="theme",r="light",m="dark";function i(){const e=localStorage.getItem(d);return e||(window.matchMedia("(prefers-color-scheme: dark)").matches?m:r)}let t=window.theme?.themeValue??i();function c(){localStorage.setItem(d,t),o()}function o(){document.firstElementChild?.setAttribute("data-theme",t),document.querySelector("#theme-btn")?.setAttribute("aria-label",t);const e=document.body;if(e){const n=window.getComputedStyle(e).backgroundColor;document.querySelector("meta[name='theme-color']")?.setAttribute("content",n)}}window.theme?(window.theme.setPreference=c,window.theme.reflectPreference=o):window.theme={themeValue:t,setPreference:c,reflectPreference:o,getTheme:()=>t,setTheme:e=>{t=e}};o();function s(){o(),document.querySelector("#theme-btn")?.addEventListener("click",()=>{t=t===r?m:r,window.theme?.setTheme(t),c()})}s();document.addEventListener("astro:after-swap",s);document.addEventListener("astro:before-swap",e=>{const a=e,n=document.querySelector("meta[name='theme-color']")?.getAttribute("content");n&&a.newDocument.querySelector("meta[name='theme-color']")?.setAttribute("content",n)});window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",({matches:e})=>{t=e?m:r,window.theme?.setTheme(t),c()});</script> </body> </html> <script data-astro-rerun>
-  /** Create a progress indicator at the top. */
-  function createProgressBar() {
-    const progressContainer = document.createElement("div");
-    progressContainer.className =
-      "progress-container fixed top-0 z-10 h-1 w-full bg-background";
-
-    const progressBar = document.createElement("div");
-    progressBar.className = "progress-bar h-1 w-0 bg-accent";
-    progressBar.id = "myBar";
-
-    progressContainer.appendChild(progressBar);
-    document.body.appendChild(progressContainer);
-  }
-  createProgressBar();
-
-  /** Update the progress bar when user scrolls. */
-  function updateScrollProgress() {
-    document.addEventListener("scroll", () => {
-      const winScroll =
-        document.body.scrollTop || document.documentElement.scrollTop;
-      const height =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const myBar = document.getElementById("myBar");
-      if (myBar) {
-        myBar.style.width = scrolled + "%";
-      }
-    });
-  }
-  updateScrollProgress();
-</script> <script data-astro-rerun>
-  /** Attaches links to headings in the document,
-   *  allowing sharing of sections easily */
-  function addHeadingLinks() {
-    const headings = Array.from(
-      document.querySelectorAll("h2, h3, h4, h5, h6")
-    );
-    for (const heading of headings) {
-      heading.classList.add("group");
-      const link = document.createElement("a");
-      link.className =
-        "heading-link ms-2 no-underline opacity-75 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100";
-      link.href = "#" + heading.id;
-
-      const span = document.createElement("span");
-      span.ariaHidden = "true";
-      span.innerText = "#";
-      link.appendChild(span);
-      heading.appendChild(link);
-    }
-  }
-  addHeadingLinks();
-
-  /** Attaches copy buttons to code blocks in the document,
-   * allowing users to copy code easily. */
-  function attachCopyButtons() {
-    const copyButtonLabel = "Copy";
-    const codeBlocks = Array.from(document.querySelectorAll("pre"));
-
-    for (const codeBlock of codeBlocks) {
-      const wrapper = document.createElement("div");
-      wrapper.style.position = "relative";
-
-      // Check if --file-name-offset custom property exists
-      const computedStyle = getComputedStyle(codeBlock);
-      const hasFileNameOffset =
-        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
-
-      // Determine the top positioning class
-      const topClass = hasFileNameOffset
-        ? "top-(--file-name-offset)"
-        : "-top-3";
-
-      const copyButton = document.createElement("button");
-      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
-      copyButton.innerHTML = copyButtonLabel;
-      codeBlock.setAttribute("tabindex", "0");
-      codeBlock.appendChild(copyButton);
-
-      // wrap codebock with relative parent element
-      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
-      wrapper.appendChild(codeBlock);
-
-      copyButton.addEventListener("click", async () => {
-        await copyCode(codeBlock, copyButton);
-      });
-    }
-
-    async function copyCode(block, button) {
-      const code = block.querySelector("code");
-      const text = code?.innerText;
-
-      await navigator.clipboard.writeText(text ?? "");
-
-      // visual feedback that task is completed
-      button.innerText = "Copied";
-
-      setTimeout(() => {
-        button.innerText = copyButtonLabel;
-      }, 700);
-    }
-  }
-  attachCopyButtons();
-
-  /** Opens article images in a lightweight full-screen viewer. */
-  function attachImageLightbox() {
-    const article = document.getElementById("article");
-    if (!article) return;
-
-    const images = Array.from(article.querySelectorAll("img"));
-    if (images.length === 0) return;
-
-    let lightbox = document.getElementById("image-lightbox");
-    if (!lightbox) {
-      lightbox = document.createElement("div");
-      lightbox.id = "image-lightbox";
-      lightbox.setAttribute("aria-hidden", "true");
-      lightbox.innerHTML = `
-        <button type="button" class="image-lightbox__backdrop" aria-label="Close image preview">
-          <img class="image-lightbox__image" alt="" />
-          <span class="image-lightbox__caption"></span>
-        </button>
-      `;
-      document.body.appendChild(lightbox);
-    }
-
-    const backdrop = lightbox.querySelector(".image-lightbox__backdrop");
-    const preview = lightbox.querySelector(".image-lightbox__image");
-    const caption = lightbox.querySelector(".image-lightbox__caption");
-
-    function openImage(image) {
-      preview.src = image.currentSrc || image.src;
-      preview.alt = image.alt || "";
-      caption.textContent = image.alt || "";
-      caption.hidden = !image.alt;
-      lightbox.classList.add("is-open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.documentElement.classList.add("overflow-hidden");
-      backdrop.focus();
-    }
-
-    function closeImage() {
-      lightbox.classList.remove("is-open");
-      lightbox.setAttribute("aria-hidden", "true");
-      document.documentElement.classList.remove("overflow-hidden");
-      preview.removeAttribute("src");
-    }
-
-    backdrop.onclick = closeImage;
-
-    if (document.documentElement.dataset.imageLightboxEscapeBound !== "true") {
-      document.documentElement.dataset.imageLightboxEscapeBound = "true";
-      document.addEventListener("keydown", event => {
-        const activeLightbox = document.getElementById("image-lightbox");
-        if (
-          event.key === "Escape" &&
-          activeLightbox?.classList.contains("is-open")
-        ) {
-          activeLightbox.classList.remove("is-open");
-          activeLightbox.setAttribute("aria-hidden", "true");
-          document.documentElement.classList.remove("overflow-hidden");
-          activeLightbox
-            .querySelector(".image-lightbox__image")
-            ?.removeAttribute("src");
-        }
-      });
-    }
-
-    for (const image of images) {
-      if (image.dataset.zoomBound === "true" || image.closest("a")) continue;
-
-      image.dataset.zoomBound = "true";
-      image.dataset.zoomable = "true";
-      image.tabIndex = 0;
-      image.setAttribute("role", "button");
-      image.setAttribute("aria-label", image.alt || "Open image preview");
-
-      image.addEventListener("click", () => openImage(image));
-      image.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openImage(image);
-        }
-      });
-    }
-  }
-  attachImageLightbox();
-
-  /* Go to page start after page swap */
-  document.addEventListener("astro:after-swap", () =>
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
-  );
-</script> 
+					Promise.all([
+						import("../../../_app/immutable/entry/start.Ct6W1PO4.js"),
+						import("../../../_app/immutable/entry/app.dE6dEsAX.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 8],
+							data: [null,{type:"data",data:{post:{id:"2024/windows基础",year:"2024",slug:"windows基础",segments:["2024","windows基础"],url:"/posts/2024/windows%E5%9F%BA%E7%A1%80/",title:"windows基础-NTFS 与共享权限",description:"Microsoft 在使用 Windows 的桌面操作系统上拥有超过 70% 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows",author:"felix",pubDatetime:"2024-09-17T16:00:00.000Z",modDatetime:null,tags:["Windows","NTFS","权限管理"],featured:false,draft:false,category:"lab",readingMinutes:10,wordCount:3680,coverImage:"https://academy.hackthebox.com/storage/modules/49/event_viewer.png",canonicalURL:void 0},html:"\u003Ch2 id=\"ntfs-与共享权限\">\u003Cstrong>NTFS 与共享权限\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#ntfs-与共享权限\">#\u003C/a>\u003C/h2>\n\u003Chr>\n\u003Cp>Microsoft 在使用 Windows 的桌面操作系统上拥有超过 \u003Ca href=\"https://gs.statcounter.com/os-market-share/desktop/worldwide/#monthly-201804-202104\" target=\"_blank\" rel=\"noopener noreferrer\">70%\u003C/a> 的全球市场份额。这解释了为什么大多数恶意软件作者选择为 Windows 编写恶意软件，以及为什么许多人认为 Windows 不如其他操作系统安全。从商业角度来看，恶意软件作者花费资源编写 Windows 恶意软件是有意义的。这是一个高价值的目标。任何操作系统都不受恶意软件影响的想法是一种技术谬误。如果可以为操作系统编写软件，那么可以为操作系统编写病毒。请记住，根据定义，病毒是出于恶意编写的软件，可以为任何操作系统编写。为 Windows 编写的许多恶意软件变体可以通过应用了宽松权限的网络共享在网络上传播。还值得注意的是，直到今天，这个臭名昭著的漏洞仍然困扰着正在运行的未打补丁的 Windows 系统，并且经常为勒索软件关闭组织铺平道路。\u003Ccode>EternalBlueSMBv1\u003C/code>\u003C/p>\n\u003Cp>（） 在 Windows 中用于连接共享资源，如文件和打印机。它用于大型、中型和小型企业环境。请参阅下图以直观地了解此概念：\u003Ccode>Server Message Block protocolSMB\u003C/code>\u003C/p>\n\u003Cp>!\u003Ca href=\"https://academy.hackthebox.com/storage/modules/49/smb_diagram.png\" target=\"_blank\" rel=\"noopener noreferrer\">https://academy.hackthebox.com/storage/modules/49/smb_diagram.png\u003C/a>\u003C/p>\n\u003Cp>注意：每当您看到某个概念的可视化/图表时，请花时间彻底理解它。一张图片可能胜过千言万语，但在阅读时非常诱人地跳过。\u003C/p>\n\u003Cp>NTFS 权限和共享权限通常被理解为相同。请注意，它们并不相同，但通常适用于相同的共享资源。让我们看一下可以设置的各个权限，以保护/授予对象对运行 NTFS 文件系统的 Windows 操作系统上托管的网络共享的访问权限。\u003C/p>\n\u003Ch3 id=\"共享权限\">\u003Cstrong>共享权限\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#共享权限\">#\u003C/a>\u003C/h3>\n\u003Ctable class=\"article-table\">\n\u003Cthead>\n\u003Ctr>\n\u003Cth>\u003Cstrong>许可\u003C/strong>\u003C/th>\n\u003Cth>\u003Cstrong>描述\u003C/strong>\u003C/th>\n\u003C/tr>\n\u003C/thead>\n\u003Ctbody>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Full Control\u003C/code>\u003C/td>\n\u003Ctd>允许用户执行更改和读取权限提供的所有操作，以及更改 NTFS 文件和子文件夹的权限\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Change\u003C/code>\u003C/td>\n\u003Ctd>允许用户读取、编辑、删除和添加文件和子文件夹\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Read\u003C/code>\u003C/td>\n\u003Ctd>用户可以查看文件和子文件夹内容\u003C/td>\n\u003C/tr>\n\u003C/tbody>\n\u003C/table>\n\u003Ch3 id=\"ntfs-基本权限\">\u003Cstrong>NTFS 基本权限\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#ntfs-基本权限\">#\u003C/a>\u003C/h3>\n\u003Ctable class=\"article-table\">\n\u003Cthead>\n\u003Ctr>\n\u003Cth>\u003Cstrong>许可\u003C/strong>\u003C/th>\n\u003Cth>\u003Cstrong>描述\u003C/strong>\u003C/th>\n\u003C/tr>\n\u003C/thead>\n\u003Ctbody>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Full Control\u003C/code>\u003C/td>\n\u003Ctd>用户可以添加、编辑、移动、删除文件和文件夹，以及更改适用于所有允许文件夹的NTFS权限。\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Modify\u003C/code>\u003C/td>\n\u003Ctd>允许用户查看和修改文件和文件夹的权限。这包括添加或删除文件\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Read &#x26; Execute\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝读取文件内容和执行程序的权限\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>List folder contents\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝用户查看文件和子文件夹列表的权限\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Read\u003C/code>\u003C/td>\n\u003Ctd>允许或拒绝用户读取文件内容的权限\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Write\u003C/code>\u003C/td>\n\u003Ctd>允许或拒绝用户对文件写入更改以及将新文件添加到文件夹的权限\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Special Permissions\u003C/code>\u003C/td>\n\u003Ctd>各种高级权限选项\u003C/td>\n\u003C/tr>\n\u003C/tbody>\n\u003C/table>\n\u003Ch3 id=\"ntfs-特殊权限\">\u003Cstrong>NTFS 特殊权限\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#ntfs-特殊权限\">#\u003C/a>\u003C/h3>\n\u003Ctable class=\"article-table\">\n\u003Cthead>\n\u003Ctr>\n\u003Cth>\u003Cstrong>许可\u003C/strong>\u003C/th>\n\u003Cth>\u003Cstrong>描述\u003C/strong>\u003C/th>\n\u003C/tr>\n\u003C/thead>\n\u003Ctbody>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Full control\u003C/code>\u003C/td>\n\u003Ctd>用户有权添加、编辑、移动、删除文件和文件夹，以及更改适用于所有允许文件夹的NTFS权限。\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Traverse folder / execute file\u003C/code>\u003C/td>\n\u003Ctd>允许或拒绝用户访问目录结构中的子文件夹的权限，即使拒绝用户访问父文件夹级别的内容也是如此。用户也可能被允许或拒绝执行程序的权限\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>List folder/read data\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝用户查看父文件夹中包含的文件和文件夹的权限。还可以允许用户打开和查看文件\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Read attributes\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝查看文件或文件夹的基本属性的权限。基本属性示例：system、archive、read-only 和 hidden\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Read extended attributes\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝查看文件或文件夹的扩展属性的权限。属性因程序而异\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Create files/write data\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝用户在文件夹中创建文件和更改文件的权限\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Create folders/append data\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝在文件夹中创建子文件夹的权限。可以将数据添加到文件中，但不能覆盖预先存在的内容\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Write attributes\u003C/code>\u003C/td>\n\u003Ctd>允许或拒绝用户更改文件属性。此权限不授予创建文件或文件夹的权限\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Write extended attributes\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝用户更改文件或文件夹的扩展属性的权限。属性因程序而异\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Delete subfolders and files\u003C/code>\u003C/td>\n\u003Ctd>允许用户删除子文件夹和文件的权限。不会删除父文件夹\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Delete\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝用户删除父文件夹、子文件夹和文件的权限。\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Read permissions\u003C/code>\u003C/td>\n\u003Ctd>允许或拒绝用户读取文件夹的权限\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Change permissions\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝用户更改文件或文件夹的权限\u003C/td>\n\u003C/tr>\n\u003Ctr>\n\u003Ctd>\u003Ccode>Take ownership\u003C/code>\u003C/td>\n\u003Ctd>允许用户或拒绝用户获得文件或文件夹的所有权。文件所有者具有更改任何权限的完全权限\u003C/td>\n\u003C/tr>\n\u003C/tbody>\n\u003C/table>\n\u003Cp>请记住，NTFS 权限适用于托管文件夹和文件的系统。默认情况下，在 NTFS 中创建的文件夹会从父文件夹继承权限。可以禁用继承以设置对父文件夹和子文件夹的自定义权限，就像我们稍后将在本模块中所做的那样。当通过 SMB 访问文件夹时（通常从网络中的其他系统访问），共享权限适用。这意味着在本地或通过 RDP 登录到计算机的人只需导航到文件系统上的位置即可访问共享文件夹和文件，并且只需要考虑 NTFS 权限。NTFS 级别的权限使管理员能够更精细地控制用户可以在文件夹或文件中执行的操作。\u003C/p>\n\u003Chr>\n\u003Ch2 id=\"创建网络共享\">\u003Cstrong>创建网络共享\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#创建网络共享\">#\u003C/a>\u003C/h2>\n\u003Cp>为了对 SMB 及其与 NTFS 的关系有一个扎实的基本理解，我们将在 上创建一个网络共享。\u003Ccode>Windows 10 target box\u003C/code>\u003C/p>\n\u003Cp>注意：让 Pwnbox 在单独的显示器上全屏打开是一种理想的学习体验，这样我们至少可以有一个显示器专门用于显示书面内容，还有一个显示器用于我们正在交互的盒子。或者，如果我们只能访问一个显示器，我们可以将该显示器用于与盒子和智能手机或平板电脑交互以引用写入的内容。\u003C/p>\n\u003Cp>在这种情况下，我们将首先在 Windows 10 桌面上创建一个新文件夹来创建共享文件夹。请记住，在大多数大型企业环境中，共享是在存储区域网络 （SAN）、网络连接存储设备 （NAS） 或通过服务器操作系统（如 Windows Server）访问的驱动器上的单独分区上创建的。如果我们在桌面操作系统上遇到共享，它可能是一家小型企业，也可能是渗透测试人员或恶意攻击者用来收集和泄露数据的滩头系统。\u003C/p>\n\u003Cp>我们将使用 Windows 中的 GUI 完成此过程。\u003C/p>\n\u003Ch3 id=\"创建文件夹\">\u003Cstrong>创建文件夹\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#创建文件夹\">#\u003C/a>\u003C/h3>\n\u003Cp>!\u003Ca href=\"https://academy.hackthebox.com/storage/modules/49/creating_directory.png\" target=\"_blank\" rel=\"noopener noreferrer\">https://academy.hackthebox.com/storage/modules/49/creating_directory.png\u003C/a>\u003C/p>\n\u003Cp>我们将使用该选项来配置我们的共享。\u003Ccode>Advanced Sharing\u003C/code>\u003C/p>\n\u003Ch3 id=\"将文件夹设为共享文件夹\">\u003Cstrong>将文件夹设为共享文件夹\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#将文件夹设为共享文件夹\">#\u003C/a>\u003C/h3>\n\u003Cp>!\u003Ca href=\"https://academy.hackthebox.com/storage/modules/49/configuring_share.png\" target=\"_blank\" rel=\"noopener noreferrer\">https://academy.hackthebox.com/storage/modules/49/configuring_share.png\u003C/a>\u003C/p>\n\u003Cp>请注意共享名称如何自动默认为文件夹的名称。此外，我们可以看到可以限制可以同时连接到此共享的用户数。在实际环境中，管理员最好根据经常需要访问正在共享的资源的用户数来设置此数字。\u003C/p>\n\u003Cp>与 NTFS 权限类似，有一个 （） 用于共享资源。我们可以将此视为 SMB 权限列表。请记住，对于共享资源，SMB 和 NTFS 权限列表都适用于在 Windows 中共享的每个资源。ACL 包含 （）。通常这些ACEs由&#x26;（也称为安全主体）组成，因为它们是管理和跟踪对共享资源的访问的合适机制。\u003Ccode>access control listACLaccess control entriesACEsusersgroups\u003C/code>\u003C/p>\n\u003Cp>请注意默认的 access control entry 和 permissions 设置。\u003C/p>\n\u003Ch3 id=\"共享权限-acl共享选项卡\">\u003Cstrong>共享权限 ACL（“共享”选项卡）\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#共享权限-acl共享选项卡\">#\u003C/a>\u003C/h3>\n\u003Cp>!\u003Ca href=\"https://academy.hackthebox.com/storage/modules/49/share_permissions.png\" target=\"_blank\" rel=\"noopener noreferrer\">https://academy.hackthebox.com/storage/modules/49/share_permissions.png\u003C/a>\u003C/p>\n\u003Cp>现在，我们将应用这些设置来测试此 ACL 的效果以及按原样应用的权限。我们将通过打开终端并使用 来测试 Pwnbox 的连接。\u003Ccode>smbclient\u003C/code>\u003C/p>\n\u003Cp>注意：从技术上讲，服务器是一种用于为客户端请求提供服务的软件功能。在这种情况下，Pwnbox 是我们的客户端，而 Windows 10 目标框是我们的服务器。\u003C/p>\n\u003Ch3 id=\"使用-smbclient-列出可用的共享\">\u003Cstrong>使用 smbclient 列出可用的共享\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#使用-smbclient-列出可用的共享\">#\u003C/a>\u003C/h3>\n\u003Cp>NTFS 与共享权限\u003C/p>\n\u003Cpre>\u003Ccode>DeviLeo@htb[/htb]$ smbclient -L SERVER_IP -U htb-studentEnter WORKGROUP\\htb-student's password:\n\n\tSharename       Type      Comment\n\t---------       ----      -------\n\tADMIN$          Disk      Remote Admin\tC$              Disk      Default share\tCompany Data    Disk\n\tIPC$            IPC       Remote IPC\n\u003C/code>\u003C/pre>\n\u003Ch3 id=\"连接到公司数据共享\">\u003Cstrong>连接到公司数据共享\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#连接到公司数据共享\">#\u003C/a>\u003C/h3>\n\u003Cp>NTFS 与共享权限\u003C/p>\n\u003Cpre>\u003Ccode>DeviLeo@htb[/htb]$ smbclient '\\\\SERVER_IP\\Company Data' -U htb-studentPassword for [WORKGROUP\\htb-student]:\nTry \"help\" to get a list of possible commands.\n\nsmb: \\>\n\n\u003C/code>\u003C/pre>\n\u003Cp>如果我们的所有条目都正确无误，并且我们的权限列表中存在至少具有读取权限的 Everyone 组，那么什么可能会阻止我们访问此共享？\u003C/p>\n\u003Chr>\n\u003Ch2 id=\"windows-defender-防火墙注意事项\">\u003Cstrong>Windows Defender 防火墙注意事项\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#windows-defender-防火墙注意事项\">#\u003C/a>\u003C/h2>\n\u003Cp>Windows Defender 防火墙可能会阻止对 SMB 共享的访问。由于我们从基于 Linux 的系统进行连接，因此防火墙已阻止来自任何未加入同一设备的访问 .同样重要的是要注意，当 Windows 系统是工作组的一部分时，所有请求都会根据该特定 Windows 系统的数据库进行身份验证。当 Windows 系统加入 Windows 域环境时，所有 netlogon 请求都将根据 进行身份验证。工作组和 Windows 域在身份验证方面的主要区别在于，工作组使用本地 SAM 数据库，而在 Windows 域中使用基于网络的集中式数据库 （Active Directory）。我们在尝试登录和验证Windows系统时必须知道这些信息。考虑 htb-student 账户的托管位置以正确连接到目标。\u003Ccode>workgroupnetlogonSAMActive Directory\u003C/code>\u003C/p>\n\u003Cp>在防火墙阻止连接方面，可以通过在 Windows 中完全停用每个防火墙配置文件或在 中启用特定的预定义入站防火墙规则来测试。像大多数防火墙一样，Windows Defender防火墙允许或拒绝流量（在这种情况下是访问和连接请求）流动和/或\u003Ccode>Windows Defender Firewall advanced security settingsinboundoutbound\u003C/code>\u003C/p>\n\u003Cp>不同的入站和出站规则与 Defender 中的不同防火墙配置文件相关联。\u003C/p>\n\u003Cp>Windows Defender 防火墙配置文件：\u003C/p>\n\u003Cul>\n\u003Cli>\u003Ccode>Public\u003C/code>\u003C/li>\n\u003Cli>\u003Ccode>Private\u003C/code>\u003C/li>\n\u003Cli>\u003Ccode>Domain\u003C/code>\u003C/li>\n\u003C/ul>\n\u003Cp>最佳实践是启用预定义规则或添加自定义例外，而不是完全停用防火墙。不幸的是，为了方便或缺乏理解而完全停用防火墙是很常见的。通过使用组策略加入 Windows 域环境时，可以集中管理桌面系统上的防火墙规则。组策略概念和配置超出了本模块的范围。\u003C/p>\n\u003Cp>启用适当的防火墙规则后，我们将成功连接到共享。请记住，我们只能连接到共享，因为我们使用的用户帐户 （） 位于 .回想一下，我们将 Everyone 组的特定共享权限设置为 Read，这实际上意味着我们将只能读取此共享上的文件。一旦与共享建立连接，我们就可以创建一个从 Pwnbox 到 Windows 10 目标框的文件系统。在这里，我们还必须考虑 NTFS 权限与共享权限一起应用。回想一下，NTFS 是 Windows 中的默认文件系统。让我们跳回到 Windows 10 目标框的 xfreerdp 会话，看看 Company Data 文件夹的 NTFS 权限。\u003Ccode>inboundhtb-studentEveryone groupmount point\u003C/code>\u003C/p>\n\u003Ch3 id=\"ntfs-权限-acl安全选项卡\">\u003Cstrong>NTFS 权限 ACL（“安全”选项卡）\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#ntfs-权限-acl安全选项卡\">#\u003C/a>\u003C/h3>\n\u003Cp>!\u003Ca href=\"https://academy.hackthebox.com/storage/modules/49/ntfs.png\" target=\"_blank\" rel=\"noopener noreferrer\">https://academy.hackthebox.com/storage/modules/49/ntfs.png\u003C/a>\u003C/p>\n\u003Cp>NTFS 权限可以应用于用户和组，从而进行更精细的控制。每当我们在权限旁边看到灰色复选标记时，它都是从父目录继承的。默认情况下，所有 NTFS 权限都是从父目录继承的。在 Windows 世界中，它是统治所有目录的父目录，除非系统管理员在新创建的文件夹的高级安全设置中禁用继承。\u003Ccode>C:\\ drive\u003C/code>\u003C/p>\n\u003Cp>在许多情况下，组织的系统管理员将负责决定用户或用户组对网络资源获得哪些权限。这就是为什么许多鱼叉式网络钓鱼攻击都是针对系统管理员和其他 IT 领导者的原因。他们对他们所监督的环境中允许的内容有很大的影响力，在许多情况下甚至比组织的非技术 C 级领导者还要大。例如，在医院工作的医生或管理人员将不具有对网络的管理权限，但系统管理员可以。\u003C/p>\n\u003Cp>现在让我们在共享级别为 Everyone 组提供，并通过尝试从 Pwnbox 的桌面创建到共享的挂载点来测试更改的影响\u003Ccode>Full control\u003C/code>\u003C/p>\n\u003Ch3 id=\"挂载到共享\">\u003Cstrong>挂载到共享\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#挂载到共享\">#\u003C/a>\u003C/h3>\n\u003Cp>NTFS 与共享权限\u003C/p>\n\u003Cpre>\u003Ccode>DeviLeo@htb[/htb]$ sudo mount -t cifs -o username=htb-student,password=Academy_WinFun! //ipaddoftarget/\"Company Data\" /home/user/Desktop/\n\u003C/code>\u003C/pre>\n\u003Cp>如果此命令不起作用，请检查语法。如果语法正确但命令仍然不起作用，则可能需要安装。这可以通过以下命令完成：\u003Ccode>cifs-utils\u003C/code>\u003C/p>\n\u003Ch3 id=\"安装-cifs-实用程序\">\u003Cstrong>安装 CIFS 实用程序\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#安装-cifs-实用程序\">#\u003C/a>\u003C/h3>\n\u003Cp>NTFS 与共享权限\u003C/p>\n\u003Cpre>\u003Ccode>DeviLeo@htb[/htb]$ sudo apt-get install cifs-utils\n\u003C/code>\u003C/pre>\n\u003Cp>一旦我们在 Pwnbox 的桌面上成功创建了挂载点，我们应该看看 Windows 内置的几个工具，它们将允许我们跟踪和监控我们所做的工作。\u003C/p>\n\u003Cp>该命令允许我们查看系统上的所有共享文件夹。请注意我们创建的共享以及 C：\\ 驱动器。\u003Ccode>net share\u003C/code>\u003C/p>\n\u003Cp>\u003Ccode>Do you remember us sharing the C:\\ drive?\u003C/code>\u003C/p>\n\u003Cp>我们没有手动共享 C：。Windows 系统上包含最重要文件的最重要的驱动器在安装时通过 SMB 共享。这意味着任何具有适当访问权限的人都可以远程访问网络上每个 Windows 系统的整个 C：\\。\u003C/p>\n\u003Cp>我们还可以看到我们创建的共享。\u003C/p>\n\u003Ch3 id=\"使用-net-share-显示共享\">\u003Cstrong>使用 Net Share 显示共享\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#使用-net-share-显示共享\">#\u003C/a>\u003C/h3>\n\u003Cp>NTFS 与共享权限\u003C/p>\n\u003Cpre>\u003Ccode>C:\\Users\\htb-student> net share\n\nShare name   Resource                        Remark\n\n-------------------------------------------------------------------------------\nC$           C:\\                             Default share\nIPC$                                         Remote IPC\nADMIN$       C:\\WINDOWS                      Remote Admin\nCompany Data C:\\Users\\htb-student\\Desktop\\Company Data\n\nThe command completed successfully.\n\n\u003C/code>\u003C/pre>\n\u003Cp>\u003Ccode>Computer Management\u003C/code>是我们可以用来识别和监控 Windows 系统上共享资源的另一种工具。\u003C/p>\n\u003Ch3 id=\"从计算机管理中监控共享\">\u003Cstrong>从计算机管理中监控共享\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#从计算机管理中监控共享\">#\u003C/a>\u003C/h3>\n\u003Cp>!\u003Ca href=\"https://academy.hackthebox.com/storage/modules/49/computer_management.png\" target=\"_blank\" rel=\"noopener noreferrer\">https://academy.hackthebox.com/storage/modules/49/computer_management.png\u003C/a>\u003C/p>\n\u003Cp>我们可以在 ， 中四处探索，并了解它为我们提供了什么信息。如果我们协助个人或组织应对与 SMB 相关的违规行为，这些都是检查并开始了解违规行为可能如何发生以及可能留下什么的好地方。\u003Ccode>SharesSessionsOpen Files\u003C/code>\u003C/p>\n\u003Ch3 id=\"在-event-viewer-中查看共享访问日志\">\u003Cstrong>在 Event Viewer 中查看共享访问日志\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#在-event-viewer-中查看共享访问日志\">#\u003C/a>\u003C/h3>\n\u003Cp>\u003Ccode>Event Viewer\u003C/code>是调查在 Windows 上完成的操作的另一个好位置。几乎每个操作系统都有一个日志记录机制和一个实用程序来查看捕获的日志。要知道，日志就像计算机的日志条目，计算机在其中记下执行的所有操作以及与该操作相关的许多详细信息。我们可以查看为我们在访问 Windows 10 目标框以及创建、编辑和访问共享文件夹时执行的每项操作创建的日志。\u003C/p>\n\u003Cp>\u003Cimg src=\"https://academy.hackthebox.com/storage/modules/49/event_viewer.png\" alt=\"alt text\" loading=\"lazy\" decoding=\"async\">\u003C/p>",headings:[{id:"ntfs-与共享权限",text:"NTFS 与共享权限",depth:2},{id:"共享权限",text:"共享权限",depth:3},{id:"ntfs-基本权限",text:"NTFS 基本权限",depth:3},{id:"ntfs-特殊权限",text:"NTFS 特殊权限",depth:3},{id:"创建网络共享",text:"创建网络共享",depth:2},{id:"创建文件夹",text:"创建文件夹",depth:3},{id:"将文件夹设为共享文件夹",text:"将文件夹设为共享文件夹",depth:3},{id:"共享权限-acl共享选项卡",text:"共享权限 ACL（“共享”选项卡）",depth:3},{id:"使用-smbclient-列出可用的共享",text:"使用 smbclient 列出可用的共享",depth:3},{id:"连接到公司数据共享",text:"连接到公司数据共享",depth:3},{id:"windows-defender-防火墙注意事项",text:"Windows Defender 防火墙注意事项",depth:2},{id:"ntfs-权限-acl安全选项卡",text:"NTFS 权限 ACL（“安全”选项卡）",depth:3},{id:"挂载到共享",text:"挂载到共享",depth:3},{id:"安装-cifs-实用程序",text:"安装 CIFS 实用程序",depth:3},{id:"使用-net-share-显示共享",text:"使用 Net Share 显示共享",depth:3},{id:"从计算机管理中监控共享",text:"从计算机管理中监控共享",depth:3},{id:"在-event-viewer-中查看共享访问日志",text:"在 Event Viewer 中查看共享访问日志",depth:3}],newerPost:{title:"应急响应",url:"/posts/2024/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/"},olderPost:{title:"HTTP基础",url:"/posts/2024/http%E5%9F%BA%E7%A1%80/"}},uses:{params:["slug"]}}],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>
