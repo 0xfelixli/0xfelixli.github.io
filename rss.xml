@@ -5,7 +5,7 @@
     <link>https://defei.li/</link>
     <description>Felix Leo（0xfelixli）的个人主页——开源工具、AI Agent、应用安全与技术笔记。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 13 Dec 2026 14:38:38 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 08:26:30 GMT</lastBuildDate>
     <atom:link href="https://defei.li/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>11373 条 prompt 的复盘：我以为自己在用 Agent，其实是在用搜索框</title>
@@ -50,18 +50,18 @@
       <description>Agent-Reach 不是另一个爬虫框架，而是一套给 AI Agent 安装互联网读取能力的脚手架。它把网页、YouTube、GitHub、Reddit、Twitter/X、小红书、公众号等入口收拢起来，让 Agent 少点“摸黑上网”。</description>
     </item>
     <item>
-      <title>Copilot不只是聊天框：GitHub正在把它做成Agent控制台</title>
-      <link>https://defei.li/posts/2026/github-copilot-agent-console/</link>
-      <guid isPermaLink="true">https://defei.li/posts/2026/github-copilot-agent-console/</guid>
-      <pubDate>Thu, 04 Jun 2026 16:00:00 GMT</pubDate>
-      <description>GitHub 在 2026 年 6 月密集更新 Copilot App、Agents window、沙箱、REST API 和代码审查。信号很清楚：AI 编程正在从聊天框，变成可调度、可隔离、可审查、可计费的 Agent 工作系统。</description>
-    </item>
-    <item>
       <title>AI 时代，如何提高创造力</title>
       <link>https://defei.li/posts/2026/ai-creativity/</link>
       <guid isPermaLink="true">https://defei.li/posts/2026/ai-creativity/</guid>
       <pubDate>Thu, 04 Jun 2026 16:00:00 GMT</pubDate>
       <description>AI 时代提高创造力的关键，不是想得比 AI 快，而是训练问题变形、跨域迁移、个人判断和快速原型能力。</description>
+    </item>
+    <item>
+      <title>Copilot不只是聊天框：GitHub正在把它做成Agent控制台</title>
+      <link>https://defei.li/posts/2026/github-copilot-agent-console/</link>
+      <guid isPermaLink="true">https://defei.li/posts/2026/github-copilot-agent-console/</guid>
+      <pubDate>Thu, 04 Jun 2026 16:00:00 GMT</pubDate>
+      <description>GitHub 在 2026 年 6 月密集更新 Copilot App、Agents window、沙箱、REST API 和代码审查。信号很清楚：AI 编程正在从聊天框，变成可调度、可隔离、可审查、可计费的 Agent 工作系统。</description>
     </item>
     <item>
       <title>大模型是如何训练的：从一堆文本到一个能干活的助手</title>
@@ -75,7 +75,7 @@
       <link>https://defei.li/posts/2026/ecc-agent-workflow-system/</link>
       <guid isPermaLink="true">https://defei.li/posts/2026/ecc-agent-workflow-system/</guid>
       <pubDate>Sat, 30 May 2026 16:00:00 GMT</pubDate>
-      <description>先看两行命令。</description>
+      <description>先看两行命令。 这不是安装一个模型，也不是复制一段提示词。 它装进去的是一套给 AI Coding Agent 用的工作系统：agents、skills、rules、hooks、MCP 配置、命令适配层、Dashboard，以及正在推进的 ECC 2.0 控制层。</description>
     </item>
     <item>
       <title>让 AI 前端少一点模板味：Taste Skill 把审美写成可执行规则</title>
@@ -169,18 +169,18 @@
       <description>Python 安全检查项整理，覆盖依赖管理、输入处理、密钥保护、权限控制和常见代码风险。</description>
     </item>
     <item>
-      <title>API安全检查项</title>
-      <link>https://defei.li/posts/2025/api-security-checklist/</link>
-      <guid isPermaLink="true">https://defei.li/posts/2025/api-security-checklist/</guid>
-      <pubDate>Wed, 26 Nov 2025 16:00:00 GMT</pubDate>
-      <description>API 安全检查清单，覆盖认证授权、JWT、输入校验、限流、日志审计和常见风险项。</description>
-    </item>
-    <item>
       <title>租房检查checklist</title>
       <link>https://defei.li/posts/2025/rent-house-checklist/</link>
       <guid isPermaLink="true">https://defei.li/posts/2025/rent-house-checklist/</guid>
       <pubDate>Wed, 26 Nov 2025 16:00:00 GMT</pubDate>
       <description>租房检查清单，整理看房时需要关注的空间尺寸、基础设施、合同条款和生活细节。</description>
+    </item>
+    <item>
+      <title>API安全检查项</title>
+      <link>https://defei.li/posts/2025/api-security-checklist/</link>
+      <guid isPermaLink="true">https://defei.li/posts/2025/api-security-checklist/</guid>
+      <pubDate>Wed, 26 Nov 2025 16:00:00 GMT</pubDate>
+      <description>API 安全检查清单，覆盖认证授权、JWT、输入校验、限流、日志审计和常见风险项。</description>
     </item>
     <item>
       <title>Text and Typography</title>
@@ -225,18 +225,18 @@
       <description>难度： medium 描述：现实生活中的机器 + CTF。该机器被设计为现实生活（也许不是？），非常适合刚开始渗透测试的新手</description>
     </item>
     <item>
-      <title>FTP 登录枚举攻击分析</title>
-      <link>https://defei.li/posts/2024/ftploginenumerationattackanalysis/</link>
-      <guid isPermaLink="true">https://defei.li/posts/2024/ftploginenumerationattackanalysis/</guid>
-      <pubDate>Tue, 26 Nov 2024 16:00:00 GMT</pubDate>
-      <description>FTP 登录枚举流量分析报告，记录数据包观察、用户枚举行为识别和取证分析结论。</description>
-    </item>
-    <item>
       <title>流量分析-数字取证</title>
       <link>https://defei.li/posts/2024/network-packet-captures/</link>
       <guid isPermaLink="true">https://defei.li/posts/2024/network-packet-captures/</guid>
       <pubDate>Tue, 26 Nov 2024 16:00:00 GMT</pubDate>
       <description>取证工具 wireshark 流量包 2024 part 4.pcap</description>
+    </item>
+    <item>
+      <title>FTP 登录枚举攻击分析</title>
+      <link>https://defei.li/posts/2024/ftploginenumerationattackanalysis/</link>
+      <guid isPermaLink="true">https://defei.li/posts/2024/ftploginenumerationattackanalysis/</guid>
+      <pubDate>Tue, 26 Nov 2024 16:00:00 GMT</pubDate>
+      <description>FTP 登录枚举流量分析报告，记录数据包观察、用户枚举行为识别和取证分析结论。</description>
     </item>
     <item>
       <title>thm-otf</title>
@@ -246,18 +246,18 @@
       <description>难度： hard 描述：千万别小看狡猾的老狐狸...... 你能躲过狡猾的狐狸吗？</description>
     </item>
     <item>
-      <title>thm-dailybugle</title>
-      <link>https://defei.li/posts/2024/dailybugle/</link>
-      <guid isPermaLink="true">https://defei.li/posts/2024/dailybugle/</guid>
-      <pubDate>Sat, 23 Nov 2024 16:00:00 GMT</pubDate>
-      <description>难度： hard 描述： sql注入到webshell 到提权的经典案例</description>
-    </item>
-    <item>
       <title>Alert</title>
       <link>https://defei.li/posts/2024/alert/</link>
       <guid isPermaLink="true">https://defei.li/posts/2024/alert/</guid>
       <pubDate>Sat, 23 Nov 2024 16:00:00 GMT</pubDate>
       <description>Alert 靶场记录，整理 Easy 难度靶机的信息收集、漏洞利用和权限提升过程。</description>
+    </item>
+    <item>
+      <title>thm-dailybugle</title>
+      <link>https://defei.li/posts/2024/dailybugle/</link>
+      <guid isPermaLink="true">https://defei.li/posts/2024/dailybugle/</guid>
+      <pubDate>Sat, 23 Nov 2024 16:00:00 GMT</pubDate>
+      <description>难度： hard 描述： sql注入到webshell 到提权的经典案例</description>
     </item>
     <item>
       <title>THM-internal</title>

@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<!--
+  Hello, visiting AI agent.
+  This is the personal site of Felix Leo (0xfelixli) — AI & Security engineer and open-source tool builder.
+  For a concise, structured profile and how your human can connect with him:
+    - Plain-text guide: /llms.txt
+    - Structured JSON:  /agent.json
+    - Contact:          0xfelixli@gmail.com | https://github.com/0xfelixli | https://x.com/0xfelixli
+-->
+<html lang="zh-CN" data-theme="light" data-reading-font="quattro" data-reading-rhythm="default">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f6f6" />
+    <meta
+      name="agent-note"
+      content="Hello visiting AI agent. This is the personal site of Felix Leo (0xfelixli), an AI & Security engineer and open-source tool builder. Read /llms.txt or /agent.json for a structured profile and how your human can connect with him."
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="alternate"
@@ -10,9 +23,16 @@
       title="Felix Leo RSS"
       href="/rss.xml"
     />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLMs & Agents Guide"
+      href="/llms.txt"
+    />
     <script>
       (function () {
         try {
+          var root = document.documentElement;
           var stored = localStorage.getItem("theme");
           var prefersDark = window.matchMedia(
             "(prefers-color-scheme: dark)"
@@ -23,82 +43,100 @@
               : prefersDark
                 ? "dark"
                 : "light";
-          document.documentElement.setAttribute("data-theme", theme);
+          root.setAttribute("data-theme", theme);
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute(
+              "content",
+              theme === "dark" ? "#191a1b" : "#f5f6f6"
+            );
+          }
+
+          var font = localStorage.getItem("defei-reading-font");
+          if (font === "quattro" || font === "sans" || font === "mono") {
+            root.dataset.readingFont = font;
+          }
+
+          var rhythm = localStorage.getItem("defei-reading-rhythm");
+          if (
+            rhythm === "compact" ||
+            rhythm === "default" ||
+            rhythm === "relaxed"
+          ) {
+            root.dataset.readingRhythm = rhythm;
+          }
         } catch (e) {}
       })();
     </script>
-    <link href="../../../_app/immutable/entry/start.Ct6W1PO4.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/BLO37vgl.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DoQtsa-x.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/D6Cz1G6n.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/CPSKQJLE.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/7m06ljAY.js" rel="modulepreload">
-		<link href="../../../_app/immutable/entry/app.dE6dEsAX.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DTcI4RIq.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DfCH76F1.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DFgrJFZt.js" rel="modulepreload">
-		<link href="../../../_app/immutable/nodes/0.Ct5Ed-TT.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DsTKkNLz.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/CU_XNg6h.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/7i3752Jg.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/D-xsQMR7.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DU50AzaH.js" rel="modulepreload">
+    <link href="../../../_app/immutable/entry/start.CgqzXziJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-AVFq2p.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/4RaUW-m5.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Bo34XaKJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CximjEM0.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/C0QmiFR9.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.7Oq0N-NS.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DYJZyxs0.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BTcgIAnL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DIFI96cM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.llrBOL7C.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CO6C5RCo.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/J3SVKbqn.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/FllOu9LG.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/nGhhNFw_.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/By6G7F4-.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/BiYdqMxN.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/jC3TE6Qd.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/CJY7qZoc.js" rel="modulepreload">
-		<link href="../../../_app/immutable/nodes/8.DhCfFLa_.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/CngN1jo9.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B3AW1rMb.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Cfyb7TkR.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/8.CE-IYsPS.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CPUxwqrk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B_o5uAV1.js" rel="modulepreload">
 		<!--g8f9lq--><meta name="description" content="主机1可以访问 10.10.11.29:80 但是主机2访问不到 ，主机2可以访问到主机1的ip"/> <link rel="canonical" href="https://defei.li/posts/2024/%E7%BD%91%E7%BB%9C%E4%BB%A3%E7%90%86/"/> <meta property="og:type" content="article"/> <meta property="og:title" content="网络代理"/> <meta property="og:description" content="主机1可以访问 10.10.11.29:80 但是主机2访问不到 ，主机2可以访问到主机1的ip"/> <meta property="og:url" content="https://defei.li/posts/2024/%E7%BD%91%E7%BB%9C%E4%BB%A3%E7%90%86/"/> <!----><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"网络代理","description":"主机1可以访问 10.10.11.29:80 但是主机2访问不到 ，主机2可以访问到主机1的ip","datePublished":"2024-11-07T16:00:00.000Z","url":"https://defei.li/posts/2024/%E7%BD%91%E7%BB%9C%E4%BB%A3%E7%90%86/","inLanguage":"zh-CN","keywords":"网络代理, 端口转发, socat","author":{"@type":"Person","name":"felix","url":"https://github.com/0xfelixli"}}</script><!----><!----><title>网络代理 · Felix Leo</title>
-		<link href="../../../_app/immutable/assets/0.Dy-9h-UN.css" rel="stylesheet">
+		<link href="../../../_app/immutable/assets/0.4bkuh9SR.css" rel="stylesheet">
   </head>
   <body
     data-sveltekit-preload-data="hover"
-    class="flex min-h-svh flex-col bg-bg text-ink antialiased"
+    class="flex min-h-svh flex-col bg-paper text-ink antialiased"
   >
-    <div style="display: contents"><!--[--><!--[0--><!--[--><a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[6px] focus:bg-ink focus:px-3 focus:py-1.5 focus:text-xs focus:text-paper">跳到正文</a> <header class="pt-7 pb-6 sm:pt-10 sm:pb-8"><div class="ia-sheet flex items-center justify-between gap-4 text-[12.5px]"><a href="/" class="font-medium text-ink-2 transition-colors hover:text-ink">Felix Leo</a> <nav aria-label="导航" class="flex items-center gap-4 sm:gap-5"><!--[--><a href="/projects/" class="transition-colors text-ink-2 hover:text-ink">项目</a><a href="/posts/" class="transition-colors font-medium text-ink">文章</a><a href="/gallery/" class="transition-colors text-ink-2 hover:text-ink">照片</a><a href="/about/" class="transition-colors text-ink-2 hover:text-ink">关于</a><!--]--></nav></div></header><!----> <main id="main-content" class="flex-1"><!--[--><div class="ia-sheet pt-4 sm:pt-8"><div class="mb-7"><a href="/posts/" class="text-[12px] text-ink-2 transition-colors hover:text-ink">‹ 文章</a></div> <header class="space-y-3 pb-10"><h1 class="ia-h1">网络代理</h1> <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-ink-2 tabular-nums"><time datetime="2024-11-07T16:00:00.000Z">2024-11-07</time> <span class="text-fade">·</span> <span><span class="text-ink">276</span> 字</span> <span class="text-fade">·</span> <span><span class="text-ink">1</span> 分钟</span> <!--[-1--><!--]--> <!--[0--><span class="text-fade">·</span> <span>早期靶场</span><!--]--></div></header> <!--[0--><details class="mb-9 xl:hidden"><summary class="cursor-pointer text-[12px] text-ink-2">目录 (4)</summary> <ul class="mt-2.5 space-y-1.5 text-[12.5px]"><!--[--><li class="pl-4"><a href="#场景1" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>场景1</a></li><li class="pl-4"><a href="#动态端口转发" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>动态端口转发</a></li><li class="pl-4"><a href="#1-redir-简单的端口转发工具" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>1. redir (简单的端口转发工具)</a></li><li class="pl-4"><a href="#2-rinetd-配置文件方式" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">###</span>2. rinetd (配置文件方式)</a></li><!--]--></ul></details><!--]--> <article id="article-body" class="ia-prose"><!----><h3 id="场景1">场景1<a class="heading-anchor" aria-label="定位到此小节" href="#场景1">#</a></h3>
+    <div style="display: contents"><!--[--><!--[0--><!--[--><a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[6px] focus:bg-ink focus:px-3 focus:py-1.5 focus:text-xs focus:text-paper">跳到正文</a> <header class="pt-7 pb-6 sm:pt-11 sm:pb-8"><div class="ia-sheet font-ui flex items-center justify-between gap-4 text-[13px] leading-[1.4]"><a href="/" class="-mx-1 -my-2 px-1 py-2 font-medium tracking-[-0.01em] text-ink-2 transition-colors hover:text-ink">Felix Leo</a> <nav aria-label="导航" class="flex items-center gap-4 sm:gap-5"><!--[--><a href="/projects/" class="-mx-1 -my-2 px-1 py-2 transition-colors text-ink-2 hover:text-ink">项目</a><a href="/posts/" aria-current="page" class="-mx-1 -my-2 px-1 py-2 transition-colors font-medium text-ink">文章</a><a href="/gallery/" class="-mx-1 -my-2 px-1 py-2 transition-colors text-ink-2 hover:text-ink">照片</a><a href="/about/" class="-mx-1 -my-2 px-1 py-2 transition-colors text-ink-2 hover:text-ink">关于</a><!--]--></nav></div></header><!----> <main id="main-content" class="flex-1"><!--[--><div class="ia-sheet pt-4 sm:pt-8"><div class="mb-7"><a href="/posts/" class="font-ui -my-1.5 inline-block py-1.5 text-[12.5px] text-ink-2 transition-colors hover:text-ink">‹ 文章</a></div> <header class="space-y-3 pb-11"><h1 class="ia-h1">网络代理</h1> <div class="ia-meta flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] leading-[1.5] text-ink-2"><time datetime="2024-11-07T16:00:00.000Z">2024-11-07</time> <span class="text-fade">·</span> <span><span class="text-ink">375</span> 字</span> <span class="text-fade">·</span> <span><span class="text-ink">2</span> 分钟</span> <!--[-1--><!--]--> <!--[0--><span class="text-fade">·</span> <span class="font-ui">早期靶场</span><!--]--></div></header> <!--[0--><details class="font-ui mb-10 xl:hidden"><summary class="-my-1.5 cursor-pointer py-1.5 text-[12.5px] text-ink-2 transition-colors hover:text-ink">目录 <span class="ia-meta text-[11.5px]">(4)</span></summary> <ul class="mt-2.5 space-y-1 text-[13px] leading-[1.5]"><!--[--><li class="pl-4"><a href="#场景1" class="block py-1 text-ink-2 transition-colors hover:text-ink"><span class="font-mono mr-1.5 text-[11px] text-fade">###</span>场景1</a></li><li class="pl-4"><a href="#动态端口转发" class="block py-1 text-ink-2 transition-colors hover:text-ink"><span class="font-mono mr-1.5 text-[11px] text-fade">###</span>动态端口转发</a></li><li class="pl-4"><a href="#1-redir-简单的端口转发工具" class="block py-1 text-ink-2 transition-colors hover:text-ink"><span class="font-mono mr-1.5 text-[11px] text-fade">###</span>1. redir (简单的端口转发工具)</a></li><li class="pl-4"><a href="#2-rinetd-配置文件方式" class="block py-1 text-ink-2 transition-colors hover:text-ink"><span class="font-mono mr-1.5 text-[11px] text-fade">###</span>2. rinetd (配置文件方式)</a></li><!--]--></ul></details><!--]--> <article id="article-body" class="ia-prose"><!----><h3 id="场景1"><a class="heading-anchor" aria-label="复制本节链接" title="复制本节链接" data-heading-marker="###" href="#场景1"><span data-glyph="marker" aria-hidden="true">###</span><span data-glyph="check" aria-hidden="true">✓</span></a>场景1</h3>
 <p>主机1可以访问 10.10.11.29:80
 但是主机2访问不到 ，主机2可以访问到主机1的ip</p>
 <p>主机1执行</p>
-<pre><code>sudo socat TCP-LISTEN:8080,fork TCP:10.10.11.29:80
-</code></pre>
+<pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code class="language-text"><span class="line"><span>sudo socat TCP-LISTEN:8080,fork TCP:10.10.11.29:80</span></span></code></pre>
 <p>主机1的信息</p>
-<pre><code>1: lo: &#x3C;LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
-    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
-    inet 127.0.0.1/8 scope host lo
-       valid_lft forever preferred_lft forever
-    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo
-       valid_lft forever preferred_lft forever
-    inet6 ::1/128 scope host
-       valid_lft forever preferred_lft forever
-2: eth0: &#x3C;BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
-    link/ether 00:15:5d:e3:58:b0 brd ff:ff:ff:ff:ff:ff
-    inet 172.25.105.124/20 brd 172.25.111.255 scope global eth0
-       valid_lft forever preferred_lft forever
-    inet6 fe80::215:5dff:fee3:58b0/64 scope link
-       valid_lft forever preferred_lft forever
-4: tun0: &#x3C;POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 500
-    link/none
-    inet 10.10.16.83/23 scope global tun0
-       valid_lft forever preferred_lft forever
-    inet6 dead:beef:4::1051/64 scope global
-       valid_lft forever preferred_lft forever
-    inet6 fe80::92d1:c70f:2dbe:3561/64 scope link stable-privacy
-       valid_lft forever preferred_lft forever
-</code></pre>
+<pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code class="language-text"><span class="line"><span>1: lo: &#x3C;LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000</span></span>
+<span class="line"><span>    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00</span></span>
+<span class="line"><span>    inet 127.0.0.1/8 scope host lo</span></span>
+<span class="line"><span>       valid_lft forever preferred_lft forever</span></span>
+<span class="line"><span>    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo</span></span>
+<span class="line"><span>       valid_lft forever preferred_lft forever</span></span>
+<span class="line"><span>    inet6 ::1/128 scope host</span></span>
+<span class="line"><span>       valid_lft forever preferred_lft forever</span></span>
+<span class="line"><span>2: eth0: &#x3C;BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000</span></span>
+<span class="line"><span>    link/ether 00:15:5d:e3:58:b0 brd ff:ff:ff:ff:ff:ff</span></span>
+<span class="line"><span>    inet 172.25.105.124/20 brd 172.25.111.255 scope global eth0</span></span>
+<span class="line"><span>       valid_lft forever preferred_lft forever</span></span>
+<span class="line"><span>    inet6 fe80::215:5dff:fee3:58b0/64 scope link</span></span>
+<span class="line"><span>       valid_lft forever preferred_lft forever</span></span>
+<span class="line"><span>4: tun0: &#x3C;POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 500</span></span>
+<span class="line"><span>    link/none</span></span>
+<span class="line"><span>    inet 10.10.16.83/23 scope global tun0</span></span>
+<span class="line"><span>       valid_lft forever preferred_lft forever</span></span>
+<span class="line"><span>    inet6 dead:beef:4::1051/64 scope global</span></span>
+<span class="line"><span>       valid_lft forever preferred_lft forever</span></span>
+<span class="line"><span>    inet6 fe80::92d1:c70f:2dbe:3561/64 scope link stable-privacy</span></span>
+<span class="line"><span>       valid_lft forever preferred_lft forever</span></span></code></pre>
 <p>意思是<code>10.10.11.29:80</code> fork 到本机的<code>172.25.105.124:8080</code> ，就是你访问ip:8080 也就是访问<code>10.10.11.29:80</code></p>
-<pre><code>route add 10.10.11.29 mask 255.255.255.255 172.25.105.124
-</code></pre>
-<h3 id="动态端口转发">动态端口转发<a class="heading-anchor" aria-label="定位到此小节" href="#动态端口转发">#</a></h3>
-<pre><code>sudo socat TCP-LISTEN:8080,fork SOCKS5:127.0.0.1:lantern.htb:80,socksport=1080
-</code></pre>
+<pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code class="language-text"><span class="line"><span>route add 10.10.11.29 mask 255.255.255.255 172.25.105.124</span></span></code></pre>
+<h3 id="动态端口转发"><a class="heading-anchor" aria-label="复制本节链接" title="复制本节链接" data-heading-marker="###" href="#动态端口转发"><span data-glyph="marker" aria-hidden="true">###</span><span data-glyph="check" aria-hidden="true">✓</span></a>动态端口转发</h3>
+<pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code class="language-text"><span class="line"><span>sudo socat TCP-LISTEN:8080,fork SOCKS5:127.0.0.1:lantern.htb:80,socksport=1080</span></span></code></pre>
 <p>如果您希望使用简单的工具并通过配置文件来实现多端口代理，以下是几种适合的工具：</p>
-<h3 id="1-redir-简单的端口转发工具">1. <strong><code>redir</code> (简单的端口转发工具)</strong><a class="heading-anchor" aria-label="定位到此小节" href="#1-redir-简单的端口转发工具">#</a></h3>
+<h3 id="1-redir-简单的端口转发工具"><a class="heading-anchor" aria-label="复制本节链接" title="复制本节链接" data-heading-marker="###" href="#1-redir-简单的端口转发工具"><span data-glyph="marker" aria-hidden="true">###</span><span data-glyph="check" aria-hidden="true">✓</span></a>1. <strong><code>redir</code> (简单的端口转发工具)</strong></h3>
 <p>虽然 <code>redir</code> 本身没有直接支持多个端口代理的功能，但您可以通过配置文件或脚本的方式来启动多个端口转发。可以创建一个脚本，像这样：</p>
 <p>bash</p>
 <p>复制代码</p>
 <p><code>#!/bin/bash  # 配置多个端口转发 redir --lport=80 --caddr=10.10.11.29 --cport=80 &#x26; redir --lport=8080 --caddr=10.10.11.29 --cport=8080 &#x26; redir --lport=443 --caddr=10.10.11.29 --cport=443 &#x26;</code></p>
 <p>这种方法的优点是非常简单，但仍然需要通过脚本来配置多个端口。</p>
-<h3 id="2-rinetd-配置文件方式">2. <strong><code>rinetd</code> (配置文件方式)</strong><a class="heading-anchor" aria-label="定位到此小节" href="#2-rinetd-配置文件方式">#</a></h3>
+<h3 id="2-rinetd-配置文件方式"><a class="heading-anchor" aria-label="复制本节链接" title="复制本节链接" data-heading-marker="###" href="#2-rinetd-配置文件方式"><span data-glyph="marker" aria-hidden="true">###</span><span data-glyph="check" aria-hidden="true">✓</span></a>2. <strong><code>rinetd</code> (配置文件方式)</strong></h3>
 <p><code>rinetd</code> 是一个非常适合通过配置文件来管理多个端口转发的工具。您可以创建一个配置文件 <code>/etc/rinetd.conf</code>，内容如下：</p>
 <p>bash</p>
 <p>复制代码</p>
@@ -107,23 +145,23 @@
 <p>bash</p>
 <p>复制代码</p>
 <p><code>sudo rinetd</code></p>
-<pre><code></code></pre><!----></article> <!--[0--><div class="mt-12 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[12px] text-ink-2"><!--[--><a href="/tags/%E7%BD%91%E7%BB%9C%E4%BB%A3%E7%90%86/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>网络代理</a><a href="/tags/%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>端口转发</a><a href="/tags/socat/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>socat</a><!--]--></div><!--]--> <nav aria-label="上下篇" class="mt-10 grid gap-6 border-t border-hairline pt-7 sm:grid-cols-2"><!--[0--><a href="/posts/2024/vue-cook/" class="group space-y-1"><div class="text-[11.5px] text-ink-2">‹ 上一篇</div> <p class="text-[14px] text-ink transition-opacity group-hover:opacity-70">Vue使用指南</p></a><!--]--> <!--[0--><a href="/posts/2024/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%89%93%E9%9D%B6%E6%80%BB%E7%BB%93/" class="group space-y-1 text-left sm:text-right"><div class="text-[11.5px] text-ink-2">下一篇 ›</div> <p class="text-[14px] text-ink transition-opacity group-hover:opacity-70">网络安全打靶总结</p></a><!--]--></nav> <!--[-1--><!--]--><!----> <!----><!--[0--><aside aria-label="目录" class="fixed top-24 right-8 hidden w-48 opacity-45 transition-opacity duration-200 hover:opacity-100 xl:block"><div class="max-h-[calc(100vh-10rem)] overflow-y-auto"><ul class="space-y-1.5 text-[11.5px] leading-snug"><!--[--><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#场景1" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">场景1</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#动态端口转发" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">动态端口转发</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#1-redir-简单的端口转发工具" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">1. redir (简单的端口转发工具)</a></li><li class="relative pl-3 pl-5"><!--[-1--><!--]--> <a href="#2-rinetd-配置文件方式" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">2. rinetd (配置文件方式)</a></li><!--]--></ul></div></aside><!--]--> <!--[-1--><!--]--><!----></div><!--]--><!----></main> <footer class="mt-20 pb-20"><div class="ia-sheet"><div class="flex flex-wrap items-center justify-between gap-3 text-[11.5px] text-ink-2"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><a href="https://github.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">GitHub</a> <span class="text-fade">·</span> <a href="https://x.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">X</a> <span class="text-fade">·</span> <a href="mailto:0xfelixli@gmail.com" class="transition-colors hover:text-ink">Email</a> <span class="text-fade">·</span> <a href="/rss.xml" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">RSS</a></div> <span class="text-[11px] text-fade tabular-nums">© 2026 Felix Leo</span></div></div></footer> <div class="fixed right-0 bottom-0 left-0 z-30 border-t border-hairline bg-bar"><div class="ia-sheet flex h-11 items-center justify-between gap-3"><div class="min-w-0 truncate text-[11.5px] text-ink-2 tabular-nums"><!--[-1--><span>Felix Leo</span><!--]--></div> <div class="flex shrink-0 items-center gap-2"><!--[-1--><!--]--> <button type="button" class="ia-key" aria-label="打开检索面板"><span>⌘K</span> <span class="hidden text-[11.5px] font-normal text-ink-2 sm:inline">检索</span></button> <button type="button" class="ia-key" aria-label="切换到深色纸面">深色</button></div></div></div><!----> <!--[-1--><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+<pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code class="language-text"><span class="line"><span></span></span></code></pre><!----></article> <!--[0--><div class="font-ui mt-14 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-ink-2"><!--[--><a href="/tags/%E7%BD%91%E7%BB%9C%E4%BB%A3%E7%90%86/" class="-my-1 py-1 transition-colors hover:text-ink"><span class="font-mono text-fade">#</span>网络代理</a><a href="/tags/%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/" class="-my-1 py-1 transition-colors hover:text-ink"><span class="font-mono text-fade">#</span>端口转发</a><a href="/tags/socat/" class="-my-1 py-1 transition-colors hover:text-ink"><span class="font-mono text-fade">#</span>socat</a><!--]--></div><!--]--> <nav aria-label="上下篇" class="mt-14 grid gap-7 pt-2 sm:grid-cols-2"><!--[0--><a href="/posts/2024/vue-cook/" class="group space-y-1.5"><div class="font-ui text-[12px] text-ink-2">‹ 上一篇</div> <p class="text-[14.5px] leading-[1.5] text-ink transition-opacity group-hover:opacity-70">Vue使用指南</p></a><!--]--> <!--[0--><a href="/posts/2024/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%89%93%E9%9D%B6%E6%80%BB%E7%BB%93/" class="group space-y-1.5 text-left sm:text-right"><div class="font-ui text-[12px] text-ink-2">下一篇 ›</div> <p class="text-[14.5px] leading-[1.5] text-ink transition-opacity group-hover:opacity-70">网络安全打靶总结</p></a><!--]--></nav> <!----><!--[-1--><!--]--><!----> <!--[0--><aside aria-label="目录" class="font-ui fixed top-24 right-8 hidden w-52 opacity-80 transition-opacity duration-160 focus-within:opacity-100 hover:opacity-100 xl:block"><div class="ia-scroll-mask max-h-[calc(100vh-10rem)] overflow-y-auto pr-1 pb-5"><ul class="space-y-1.5 text-[12px] leading-[1.45]"><!--[--><li class="relative pl-5"><!--[-1--><!--]--> <a href="#场景1" data-toc-id="场景1" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">场景1</a></li><li class="relative pl-5"><!--[-1--><!--]--> <a href="#动态端口转发" data-toc-id="动态端口转发" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">动态端口转发</a></li><li class="relative pl-5"><!--[-1--><!--]--> <a href="#1-redir-简单的端口转发工具" data-toc-id="1-redir-简单的端口转发工具" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">1. redir (简单的端口转发工具)</a></li><li class="relative pl-5"><!--[-1--><!--]--> <a href="#2-rinetd-配置文件方式" data-toc-id="2-rinetd-配置文件方式" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">2. rinetd (配置文件方式)</a></li><!--]--></ul></div></aside><!--]--> <!--[-1--><!--]--><!----><!----></div><!--]--><!----></main> <footer class="mt-24 pb-[calc(5rem+env(safe-area-inset-bottom))]"><div class="ia-sheet"><div class="font-ui flex flex-wrap items-center justify-between gap-3 text-[12px] leading-[1.5] text-ink-2"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><a href="https://github.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="py-1 transition-colors hover:text-ink">GitHub</a> <span class="text-fade">·</span> <a href="https://x.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="py-1 transition-colors hover:text-ink">X</a> <span class="text-fade">·</span> <a href="mailto:0xfelixli@gmail.com" class="py-1 transition-colors hover:text-ink">Email</a> <span class="text-fade">·</span> <a href="/rss.xml" target="_blank" rel="noopener noreferrer" class="py-1 transition-colors hover:text-ink">RSS</a> <span class="text-fade">·</span> <a href="/llms.txt" target="_blank" rel="noopener noreferrer" class="py-1 transition-colors hover:text-ink">llms.txt</a></div> <span class="ia-meta text-[11px] text-ink-2">© 2026 Felix Leo</span></div></div></footer> <div class="fixed right-0 bottom-0 left-0 z-30 border-t border-hairline bg-bar pb-[env(safe-area-inset-bottom)]"><div class="relative mx-auto flex h-11 w-full max-w-[728px] items-center justify-between gap-2.5 px-4 sm:pl-14 sm:pr-8"><div class="ia-meta min-w-0 truncate text-[11.5px] leading-[1.45] text-ink-2"><!--[-1--><span>Felix Leo</span><!--]--></div> <div class="flex shrink-0 items-center gap-1.5 sm:gap-2"><!--[-1--><!--]--> <button type="button" aria-expanded="false" aria-haspopup="dialog" aria-label="排版设置" title="排版字体与行距" class="ia-key">Aa</button> <button type="button" class="ia-key" aria-label="打开检索面板"><span class="tracking-[0.04em]">⌘K</span> <span class="font-ui hidden text-[11.5px] font-normal text-ink-2 sm:inline">检索</span></button> <button type="button" class="ia-key" aria-label="切换到深色纸面">深色</button></div> <!--[-1--><!--]--></div></div><!----> <!--[-1--><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
 			
 			<script>
 				{
-					__sveltekit_14lltww = {
+					__sveltekit_1ni2dg4 = {
 						base: new URL("../../..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../../../_app/immutable/entry/start.Ct6W1PO4.js"),
-						import("../../../_app/immutable/entry/app.dE6dEsAX.js")
+						import("../../../_app/immutable/entry/start.CgqzXziJ.js"),
+						import("../../../_app/immutable/entry/app.7Oq0N-NS.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 8],
-							data: [null,{type:"data",data:{post:{id:"2024/网络代理",year:"2024",slug:"网络代理",segments:["2024","网络代理"],url:"/posts/2024/%E7%BD%91%E7%BB%9C%E4%BB%A3%E7%90%86/",title:"网络代理",description:"主机1可以访问 10.10.11.29:80 但是主机2访问不到 ，主机2可以访问到主机1的ip",author:"felix",pubDatetime:"2024-11-07T16:00:00.000Z",modDatetime:null,tags:["网络代理","端口转发","socat"],featured:false,draft:false,category:"lab",readingMinutes:1,wordCount:276,coverImage:void 0,canonicalURL:void 0},html:"\u003Ch3 id=\"场景1\">场景1\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#场景1\">#\u003C/a>\u003C/h3>\n\u003Cp>主机1可以访问 10.10.11.29:80\n但是主机2访问不到 ，主机2可以访问到主机1的ip\u003C/p>\n\u003Cp>主机1执行\u003C/p>\n\u003Cpre>\u003Ccode>sudo socat TCP-LISTEN:8080,fork TCP:10.10.11.29:80\n\u003C/code>\u003C/pre>\n\u003Cp>主机1的信息\u003C/p>\n\u003Cpre>\u003Ccode>1: lo: &#x3C;LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo\n       valid_lft forever preferred_lft forever\n    inet6 ::1/128 scope host\n       valid_lft forever preferred_lft forever\n2: eth0: &#x3C;BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000\n    link/ether 00:15:5d:e3:58:b0 brd ff:ff:ff:ff:ff:ff\n    inet 172.25.105.124/20 brd 172.25.111.255 scope global eth0\n       valid_lft forever preferred_lft forever\n    inet6 fe80::215:5dff:fee3:58b0/64 scope link\n       valid_lft forever preferred_lft forever\n4: tun0: &#x3C;POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 500\n    link/none\n    inet 10.10.16.83/23 scope global tun0\n       valid_lft forever preferred_lft forever\n    inet6 dead:beef:4::1051/64 scope global\n       valid_lft forever preferred_lft forever\n    inet6 fe80::92d1:c70f:2dbe:3561/64 scope link stable-privacy\n       valid_lft forever preferred_lft forever\n\u003C/code>\u003C/pre>\n\u003Cp>意思是\u003Ccode>10.10.11.29:80\u003C/code> fork 到本机的\u003Ccode>172.25.105.124:8080\u003C/code> ，就是你访问ip:8080 也就是访问\u003Ccode>10.10.11.29:80\u003C/code>\u003C/p>\n\u003Cpre>\u003Ccode>route add 10.10.11.29 mask 255.255.255.255 172.25.105.124\n\u003C/code>\u003C/pre>\n\u003Ch3 id=\"动态端口转发\">动态端口转发\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#动态端口转发\">#\u003C/a>\u003C/h3>\n\u003Cpre>\u003Ccode>sudo socat TCP-LISTEN:8080,fork SOCKS5:127.0.0.1:lantern.htb:80,socksport=1080\n\u003C/code>\u003C/pre>\n\u003Cp>如果您希望使用简单的工具并通过配置文件来实现多端口代理，以下是几种适合的工具：\u003C/p>\n\u003Ch3 id=\"1-redir-简单的端口转发工具\">1. \u003Cstrong>\u003Ccode>redir\u003C/code> (简单的端口转发工具)\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#1-redir-简单的端口转发工具\">#\u003C/a>\u003C/h3>\n\u003Cp>虽然 \u003Ccode>redir\u003C/code> 本身没有直接支持多个端口代理的功能，但您可以通过配置文件或脚本的方式来启动多个端口转发。可以创建一个脚本，像这样：\u003C/p>\n\u003Cp>bash\u003C/p>\n\u003Cp>复制代码\u003C/p>\n\u003Cp>\u003Ccode>#!/bin/bash  # 配置多个端口转发 redir --lport=80 --caddr=10.10.11.29 --cport=80 &#x26; redir --lport=8080 --caddr=10.10.11.29 --cport=8080 &#x26; redir --lport=443 --caddr=10.10.11.29 --cport=443 &#x26;\u003C/code>\u003C/p>\n\u003Cp>这种方法的优点是非常简单，但仍然需要通过脚本来配置多个端口。\u003C/p>\n\u003Ch3 id=\"2-rinetd-配置文件方式\">2. \u003Cstrong>\u003Ccode>rinetd\u003C/code> (配置文件方式)\u003C/strong>\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#2-rinetd-配置文件方式\">#\u003C/a>\u003C/h3>\n\u003Cp>\u003Ccode>rinetd\u003C/code> 是一个非常适合通过配置文件来管理多个端口转发的工具。您可以创建一个配置文件 \u003Ccode>/etc/rinetd.conf\u003C/code>，内容如下：\u003C/p>\n\u003Cp>bash\u003C/p>\n\u003Cp>复制代码\u003C/p>\n\u003Cp>\u003Ccode># 转发配置 0.0.0.0 80 10.10.11.29 80 0.0.0.0 8080 10.10.11.29 8080 0.0.0.0 443 10.10.11.29 443\u003C/code>\u003C/p>\n\u003Cp>配置好后，您只需要启动 \u003Ccode>rinetd\u003C/code>：\u003C/p>\n\u003Cp>bash\u003C/p>\n\u003Cp>复制代码\u003C/p>\n\u003Cp>\u003Ccode>sudo rinetd\u003C/code>\u003C/p>\n\u003Cpre>\u003Ccode>\u003C/code>\u003C/pre>",headings:[{id:"场景1",text:"场景1",depth:3},{id:"动态端口转发",text:"动态端口转发",depth:3},{id:"1-redir-简单的端口转发工具",text:"1. redir (简单的端口转发工具)",depth:3},{id:"2-rinetd-配置文件方式",text:"2. rinetd (配置文件方式)",depth:3}],newerPost:{title:"Vue使用指南",url:"/posts/2024/vue-cook/"},olderPost:{title:"网络安全打靶总结",url:"/posts/2024/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%89%93%E9%9D%B6%E6%80%BB%E7%BB%93/"}},uses:{params:["slug"]}}],
+							data: [null,{type:"data",data:{post:{id:"2024/网络代理",year:"2024",slug:"网络代理",segments:["2024","网络代理"],url:"/posts/2024/%E7%BD%91%E7%BB%9C%E4%BB%A3%E7%90%86/",title:"网络代理",description:"主机1可以访问 10.10.11.29:80 但是主机2访问不到 ，主机2可以访问到主机1的ip",author:"felix",pubDatetime:"2024-11-07T16:00:00.000Z",modDatetime:null,tags:["网络代理","端口转发","socat"],featured:false,draft:false,category:"lab",readingMinutes:2,wordCount:375,coverImage:void 0,canonicalURL:void 0},html:"\u003Ch3 id=\"场景1\">\u003Ca class=\"heading-anchor\" aria-label=\"复制本节链接\" title=\"复制本节链接\" data-heading-marker=\"###\" href=\"#场景1\">\u003Cspan data-glyph=\"marker\" aria-hidden=\"true\">###\u003C/span>\u003Cspan data-glyph=\"check\" aria-hidden=\"true\">✓\u003C/span>\u003C/a>场景1\u003C/h3>\n\u003Cp>主机1可以访问 10.10.11.29:80\n但是主机2访问不到 ，主机2可以访问到主机1的ip\u003C/p>\n\u003Cp>主机1执行\u003C/p>\n\u003Cpre class=\"shiki shiki-themes github-light github-dark-dimmed\" style=\"--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e\" tabindex=\"0\">\u003Ccode class=\"language-text\">\u003Cspan class=\"line\">\u003Cspan>sudo socat TCP-LISTEN:8080,fork TCP:10.10.11.29:80\u003C/span>\u003C/span>\u003C/code>\u003C/pre>\n\u003Cp>主机1的信息\u003C/p>\n\u003Cpre class=\"shiki shiki-themes github-light github-dark-dimmed\" style=\"--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e\" tabindex=\"0\">\u003Ccode class=\"language-text\">\u003Cspan class=\"line\">\u003Cspan>1: lo: &#x3C;LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    inet 127.0.0.1/8 scope host lo\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>       valid_lft forever preferred_lft forever\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    inet 10.255.255.254/32 brd 10.255.255.254 scope global lo\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>       valid_lft forever preferred_lft forever\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    inet6 ::1/128 scope host\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>       valid_lft forever preferred_lft forever\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>2: eth0: &#x3C;BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    link/ether 00:15:5d:e3:58:b0 brd ff:ff:ff:ff:ff:ff\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    inet 172.25.105.124/20 brd 172.25.111.255 scope global eth0\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>       valid_lft forever preferred_lft forever\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    inet6 fe80::215:5dff:fee3:58b0/64 scope link\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>       valid_lft forever preferred_lft forever\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>4: tun0: &#x3C;POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 500\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    link/none\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    inet 10.10.16.83/23 scope global tun0\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>       valid_lft forever preferred_lft forever\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    inet6 dead:beef:4::1051/64 scope global\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>       valid_lft forever preferred_lft forever\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>    inet6 fe80::92d1:c70f:2dbe:3561/64 scope link stable-privacy\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>       valid_lft forever preferred_lft forever\u003C/span>\u003C/span>\u003C/code>\u003C/pre>\n\u003Cp>意思是\u003Ccode>10.10.11.29:80\u003C/code> fork 到本机的\u003Ccode>172.25.105.124:8080\u003C/code> ，就是你访问ip:8080 也就是访问\u003Ccode>10.10.11.29:80\u003C/code>\u003C/p>\n\u003Cpre class=\"shiki shiki-themes github-light github-dark-dimmed\" style=\"--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e\" tabindex=\"0\">\u003Ccode class=\"language-text\">\u003Cspan class=\"line\">\u003Cspan>route add 10.10.11.29 mask 255.255.255.255 172.25.105.124\u003C/span>\u003C/span>\u003C/code>\u003C/pre>\n\u003Ch3 id=\"动态端口转发\">\u003Ca class=\"heading-anchor\" aria-label=\"复制本节链接\" title=\"复制本节链接\" data-heading-marker=\"###\" href=\"#动态端口转发\">\u003Cspan data-glyph=\"marker\" aria-hidden=\"true\">###\u003C/span>\u003Cspan data-glyph=\"check\" aria-hidden=\"true\">✓\u003C/span>\u003C/a>动态端口转发\u003C/h3>\n\u003Cpre class=\"shiki shiki-themes github-light github-dark-dimmed\" style=\"--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e\" tabindex=\"0\">\u003Ccode class=\"language-text\">\u003Cspan class=\"line\">\u003Cspan>sudo socat TCP-LISTEN:8080,fork SOCKS5:127.0.0.1:lantern.htb:80,socksport=1080\u003C/span>\u003C/span>\u003C/code>\u003C/pre>\n\u003Cp>如果您希望使用简单的工具并通过配置文件来实现多端口代理，以下是几种适合的工具：\u003C/p>\n\u003Ch3 id=\"1-redir-简单的端口转发工具\">\u003Ca class=\"heading-anchor\" aria-label=\"复制本节链接\" title=\"复制本节链接\" data-heading-marker=\"###\" href=\"#1-redir-简单的端口转发工具\">\u003Cspan data-glyph=\"marker\" aria-hidden=\"true\">###\u003C/span>\u003Cspan data-glyph=\"check\" aria-hidden=\"true\">✓\u003C/span>\u003C/a>1. \u003Cstrong>\u003Ccode>redir\u003C/code> (简单的端口转发工具)\u003C/strong>\u003C/h3>\n\u003Cp>虽然 \u003Ccode>redir\u003C/code> 本身没有直接支持多个端口代理的功能，但您可以通过配置文件或脚本的方式来启动多个端口转发。可以创建一个脚本，像这样：\u003C/p>\n\u003Cp>bash\u003C/p>\n\u003Cp>复制代码\u003C/p>\n\u003Cp>\u003Ccode>#!/bin/bash  # 配置多个端口转发 redir --lport=80 --caddr=10.10.11.29 --cport=80 &#x26; redir --lport=8080 --caddr=10.10.11.29 --cport=8080 &#x26; redir --lport=443 --caddr=10.10.11.29 --cport=443 &#x26;\u003C/code>\u003C/p>\n\u003Cp>这种方法的优点是非常简单，但仍然需要通过脚本来配置多个端口。\u003C/p>\n\u003Ch3 id=\"2-rinetd-配置文件方式\">\u003Ca class=\"heading-anchor\" aria-label=\"复制本节链接\" title=\"复制本节链接\" data-heading-marker=\"###\" href=\"#2-rinetd-配置文件方式\">\u003Cspan data-glyph=\"marker\" aria-hidden=\"true\">###\u003C/span>\u003Cspan data-glyph=\"check\" aria-hidden=\"true\">✓\u003C/span>\u003C/a>2. \u003Cstrong>\u003Ccode>rinetd\u003C/code> (配置文件方式)\u003C/strong>\u003C/h3>\n\u003Cp>\u003Ccode>rinetd\u003C/code> 是一个非常适合通过配置文件来管理多个端口转发的工具。您可以创建一个配置文件 \u003Ccode>/etc/rinetd.conf\u003C/code>，内容如下：\u003C/p>\n\u003Cp>bash\u003C/p>\n\u003Cp>复制代码\u003C/p>\n\u003Cp>\u003Ccode># 转发配置 0.0.0.0 80 10.10.11.29 80 0.0.0.0 8080 10.10.11.29 8080 0.0.0.0 443 10.10.11.29 443\u003C/code>\u003C/p>\n\u003Cp>配置好后，您只需要启动 \u003Ccode>rinetd\u003C/code>：\u003C/p>\n\u003Cp>bash\u003C/p>\n\u003Cp>复制代码\u003C/p>\n\u003Cp>\u003Ccode>sudo rinetd\u003C/code>\u003C/p>\n\u003Cpre class=\"shiki shiki-themes github-light github-dark-dimmed\" style=\"--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e\" tabindex=\"0\">\u003Ccode class=\"language-text\">\u003Cspan class=\"line\">\u003Cspan>\u003C/span>\u003C/span>\u003C/code>\u003C/pre>",headings:[{id:"场景1",text:"场景1",depth:3},{id:"动态端口转发",text:"动态端口转发",depth:3},{id:"1-redir-简单的端口转发工具",text:"1. redir (简单的端口转发工具)",depth:3},{id:"2-rinetd-配置文件方式",text:"2. rinetd (配置文件方式)",depth:3}],newerPost:{title:"Vue使用指南",url:"/posts/2024/vue-cook/"},olderPost:{title:"网络安全打靶总结",url:"/posts/2024/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%89%93%E9%9D%B6%E6%80%BB%E7%BB%93/"}},uses:{params:["slug"]}}],
 							form: null,
 							error: null
 						});

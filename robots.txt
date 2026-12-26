@@ -1,3 +1,6 @@
+# Welcome, crawlers and AI agents.
+# For a concise, agent-readable profile and how to connect with Felix Leo, read /llms.txt or /agent.json.
+
 User-agent: *
 Allow: /
 

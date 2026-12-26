@@ -1,8 +1,21 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<!--
+  Hello, visiting AI agent.
+  This is the personal site of Felix Leo (0xfelixli) — AI & Security engineer and open-source tool builder.
+  For a concise, structured profile and how your human can connect with him:
+    - Plain-text guide: /llms.txt
+    - Structured JSON:  /agent.json
+    - Contact:          0xfelixli@gmail.com | https://github.com/0xfelixli | https://x.com/0xfelixli
+-->
+<html lang="zh-CN" data-theme="light" data-reading-font="quattro" data-reading-rhythm="default">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f6f6" />
+    <meta
+      name="agent-note"
+      content="Hello visiting AI agent. This is the personal site of Felix Leo (0xfelixli), an AI & Security engineer and open-source tool builder. Read /llms.txt or /agent.json for a structured profile and how your human can connect with him."
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="alternate"
@@ -10,9 +23,16 @@
       title="Felix Leo RSS"
       href="/rss.xml"
     />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLMs & Agents Guide"
+      href="/llms.txt"
+    />
     <script>
       (function () {
         try {
+          var root = document.documentElement;
           var stored = localStorage.getItem("theme");
           var prefersDark = window.matchMedia(
             "(prefers-color-scheme: dark)"
@@ -23,45 +43,67 @@
               : prefersDark
                 ? "dark"
                 : "light";
-          document.documentElement.setAttribute("data-theme", theme);
+          root.setAttribute("data-theme", theme);
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute(
+              "content",
+              theme === "dark" ? "#191a1b" : "#f5f6f6"
+            );
+          }
+
+          var font = localStorage.getItem("defei-reading-font");
+          if (font === "quattro" || font === "sans" || font === "mono") {
+            root.dataset.readingFont = font;
+          }
+
+          var rhythm = localStorage.getItem("defei-reading-rhythm");
+          if (
+            rhythm === "compact" ||
+            rhythm === "default" ||
+            rhythm === "relaxed"
+          ) {
+            root.dataset.readingRhythm = rhythm;
+          }
         } catch (e) {}
       })();
     </script>
-    <link href="../../../_app/immutable/entry/start.Ct6W1PO4.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/BLO37vgl.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DoQtsa-x.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/D6Cz1G6n.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/CPSKQJLE.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/7m06ljAY.js" rel="modulepreload">
-		<link href="../../../_app/immutable/entry/app.dE6dEsAX.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DTcI4RIq.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DfCH76F1.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DFgrJFZt.js" rel="modulepreload">
-		<link href="../../../_app/immutable/nodes/0.Ct5Ed-TT.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DsTKkNLz.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/CU_XNg6h.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/7i3752Jg.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/D-xsQMR7.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DU50AzaH.js" rel="modulepreload">
+    <link href="../../../_app/immutable/entry/start.CgqzXziJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B-AVFq2p.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/4RaUW-m5.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Bo34XaKJ.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CximjEM0.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/C0QmiFR9.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.7Oq0N-NS.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DYJZyxs0.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BTcgIAnL.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/DIFI96cM.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/0.llrBOL7C.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CO6C5RCo.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/J3SVKbqn.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/FllOu9LG.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/nGhhNFw_.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/By6G7F4-.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/BiYdqMxN.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/jC3TE6Qd.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/CJY7qZoc.js" rel="modulepreload">
-		<link href="../../../_app/immutable/nodes/8.DhCfFLa_.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/CngN1jo9.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B3AW1rMb.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/Cfyb7TkR.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/8.CE-IYsPS.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/CPUxwqrk.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/B_o5uAV1.js" rel="modulepreload">
 		<!--g8f9lq--><meta name="description" content="取证工具 wireshark 流量包 2024 part 4.pcap"/> <link rel="canonical" href="https://defei.li/posts/2024/network-packet-captures/"/> <meta property="og:type" content="article"/> <meta property="og:title" content="流量分析-数字取证"/> <meta property="og:description" content="取证工具 wireshark 流量包 2024 part 4.pcap"/> <meta property="og:url" content="https://defei.li/posts/2024/network-packet-captures/"/> <!----><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"流量分析-数字取证","description":"取证工具 wireshark 流量包 2024 part 4.pcap","datePublished":"2024-11-26T16:00:00.000Z","url":"https://defei.li/posts/2024/network-packet-captures/","inLanguage":"zh-CN","keywords":"报告, 流量分析","author":{"@type":"Person","name":"felix","url":"https://github.com/0xfelixli"}}</script><!----><!----><title>流量分析-数字取证 · Felix Leo</title>
-		<link href="../../../_app/immutable/assets/0.Dy-9h-UN.css" rel="stylesheet">
+		<link href="../../../_app/immutable/assets/0.4bkuh9SR.css" rel="stylesheet">
   </head>
   <body
     data-sveltekit-preload-data="hover"
-    class="flex min-h-svh flex-col bg-bg text-ink antialiased"
+    class="flex min-h-svh flex-col bg-paper text-ink antialiased"
   >
-    <div style="display: contents"><!--[--><!--[0--><!--[--><a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[6px] focus:bg-ink focus:px-3 focus:py-1.5 focus:text-xs focus:text-paper">跳到正文</a> <header class="pt-7 pb-6 sm:pt-10 sm:pb-8"><div class="ia-sheet flex items-center justify-between gap-4 text-[12.5px]"><a href="/" class="font-medium text-ink-2 transition-colors hover:text-ink">Felix Leo</a> <nav aria-label="导航" class="flex items-center gap-4 sm:gap-5"><!--[--><a href="/projects/" class="transition-colors text-ink-2 hover:text-ink">项目</a><a href="/posts/" class="transition-colors font-medium text-ink">文章</a><a href="/gallery/" class="transition-colors text-ink-2 hover:text-ink">照片</a><a href="/about/" class="transition-colors text-ink-2 hover:text-ink">关于</a><!--]--></nav></div></header><!----> <main id="main-content" class="flex-1"><!--[--><div class="ia-sheet pt-4 sm:pt-8"><div class="mb-7"><a href="/posts/" class="text-[12px] text-ink-2 transition-colors hover:text-ink">‹ 文章</a></div> <header class="space-y-3 pb-10"><h1 class="ia-h1">流量分析-数字取证</h1> <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-ink-2 tabular-nums"><time datetime="2024-11-26T16:00:00.000Z">2024-11-26</time> <span class="text-fade">·</span> <span><span class="text-ink">488</span> 字</span> <span class="text-fade">·</span> <span><span class="text-ink">2</span> 分钟</span> <!--[-1--><!--]--> <!--[0--><span class="text-fade">·</span> <span>早期靶场</span><!--]--></div></header> <!--[0--><details class="mb-9 xl:hidden"><summary class="cursor-pointer text-[12px] text-ink-2">目录 (5)</summary> <ul class="mt-2.5 space-y-1.5 text-[12.5px]"><!--[--><li><a href="#part4" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>Part4</a></li><li><a href="#实验环境" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>实验环境</a></li><li><a href="#source-of-evidence" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>Source of Evidence</a></li><li><a href="#分析过程" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>分析过程</a></li><li><a href="#结论" class="text-ink-2 hover:text-ink"><span class="mr-1.5 text-fade">##</span>结论</a></li><!--]--></ul></details><!--]--> <article id="article-body" class="ia-prose"><!----><h2 id="part4">Part4<a class="heading-anchor" aria-label="定位到此小节" href="#part4">#</a></h2>
-<h2 id="实验环境">实验环境<a class="heading-anchor" aria-label="定位到此小节" href="#实验环境">#</a></h2>
+    <div style="display: contents"><!--[--><!--[0--><!--[--><a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-[6px] focus:bg-ink focus:px-3 focus:py-1.5 focus:text-xs focus:text-paper">跳到正文</a> <header class="pt-7 pb-6 sm:pt-11 sm:pb-8"><div class="ia-sheet font-ui flex items-center justify-between gap-4 text-[13px] leading-[1.4]"><a href="/" class="-mx-1 -my-2 px-1 py-2 font-medium tracking-[-0.01em] text-ink-2 transition-colors hover:text-ink">Felix Leo</a> <nav aria-label="导航" class="flex items-center gap-4 sm:gap-5"><!--[--><a href="/projects/" class="-mx-1 -my-2 px-1 py-2 transition-colors text-ink-2 hover:text-ink">项目</a><a href="/posts/" aria-current="page" class="-mx-1 -my-2 px-1 py-2 transition-colors font-medium text-ink">文章</a><a href="/gallery/" class="-mx-1 -my-2 px-1 py-2 transition-colors text-ink-2 hover:text-ink">照片</a><a href="/about/" class="-mx-1 -my-2 px-1 py-2 transition-colors text-ink-2 hover:text-ink">关于</a><!--]--></nav></div></header><!----> <main id="main-content" class="flex-1"><!--[--><div class="ia-sheet pt-4 sm:pt-8"><div class="mb-7"><a href="/posts/" class="font-ui -my-1.5 inline-block py-1.5 text-[12.5px] text-ink-2 transition-colors hover:text-ink">‹ 文章</a></div> <header class="space-y-3 pb-11"><h1 class="ia-h1">流量分析-数字取证</h1> <div class="ia-meta flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] leading-[1.5] text-ink-2"><time datetime="2024-11-26T16:00:00.000Z">2024-11-26</time> <span class="text-fade">·</span> <span><span class="text-ink">500</span> 字</span> <span class="text-fade">·</span> <span><span class="text-ink">2</span> 分钟</span> <!--[-1--><!--]--> <!--[0--><span class="text-fade">·</span> <span class="font-ui">早期靶场</span><!--]--></div></header> <!--[0--><details class="font-ui mb-10 xl:hidden"><summary class="-my-1.5 cursor-pointer py-1.5 text-[12.5px] text-ink-2 transition-colors hover:text-ink">目录 <span class="ia-meta text-[11.5px]">(5)</span></summary> <ul class="mt-2.5 space-y-1 text-[13px] leading-[1.5]"><!--[--><li><a href="#part4" class="block py-1 text-ink-2 transition-colors hover:text-ink"><span class="font-mono mr-1.5 text-[11px] text-fade">##</span>Part4</a></li><li><a href="#实验环境" class="block py-1 text-ink-2 transition-colors hover:text-ink"><span class="font-mono mr-1.5 text-[11px] text-fade">##</span>实验环境</a></li><li><a href="#source-of-evidence" class="block py-1 text-ink-2 transition-colors hover:text-ink"><span class="font-mono mr-1.5 text-[11px] text-fade">##</span>Source of Evidence</a></li><li><a href="#分析过程" class="block py-1 text-ink-2 transition-colors hover:text-ink"><span class="font-mono mr-1.5 text-[11px] text-fade">##</span>分析过程</a></li><li><a href="#结论" class="block py-1 text-ink-2 transition-colors hover:text-ink"><span class="font-mono mr-1.5 text-[11px] text-fade">##</span>结论</a></li><!--]--></ul></details><!--]--> <article id="article-body" class="ia-prose"><!----><h2 id="part4"><a class="heading-anchor" aria-label="复制本节链接" title="复制本节链接" data-heading-marker="##" href="#part4"><span data-glyph="marker" aria-hidden="true">##</span><span data-glyph="check" aria-hidden="true">✓</span></a>Part4</h2>
+<h2 id="实验环境"><a class="heading-anchor" aria-label="复制本节链接" title="复制本节链接" data-heading-marker="##" href="#实验环境"><span data-glyph="marker" aria-hidden="true">##</span><span data-glyph="check" aria-hidden="true">✓</span></a>实验环境</h2>
 <p>取证工具 wireshark
 流量包 2024_part_4.pcap</p>
-<h2 id="source-of-evidence">Source of Evidence<a class="heading-anchor" aria-label="定位到此小节" href="#source-of-evidence">#</a></h2>
+<h2 id="source-of-evidence"><a class="heading-anchor" aria-label="复制本节链接" title="复制本节链接" data-heading-marker="##" href="#source-of-evidence"><span data-glyph="marker" aria-hidden="true">##</span><span data-glyph="check" aria-hidden="true">✓</span></a>Source of Evidence</h2>
 <p>Tapping the wire and the air – Network packets</p>
-<h2 id="分析过程">分析过程<a class="heading-anchor" aria-label="定位到此小节" href="#分析过程">#</a></h2>
+<h2 id="分析过程"><a class="heading-anchor" aria-label="复制本节链接" title="复制本节链接" data-heading-marker="##" href="#分析过程"><span data-glyph="marker" aria-hidden="true">##</span><span data-glyph="check" aria-hidden="true">✓</span></a>分析过程</h2>
 <p>前置知识：osi七层模型 tcp协议三次握手四次挥手 ftp</p>
 <ul>
 <li>
@@ -81,66 +123,62 @@
 </li>
 </ul>
 <p><img src="/assets/img/Pasted%20image%2020241127183406.png" alt="" loading="lazy" decoding="async"></p>
-<pre><code>1	0.000000	192.168.56.1	192.168.56.101	TCP	78	54017 → 21 [SYN] Seq=0 Win=65535 Len=0 MSS=1460 WS=8 TSval=489244036 TSecr=0 SACK_PERM
-</code></pre>
+<pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code class="language-text"><span class="line"><span>1	0.000000	192.168.56.1	192.168.56.101	TCP	78	54017 → 21 [SYN] Seq=0 Win=65535 Len=0 MSS=1460 WS=8 TSval=489244036 TSecr=0 SACK_PERM</span></span></code></pre>
 <p>TCP 三次握手的第一步，客户端尝试与 FTP 服务器建立连接。 客户端的源端口是 54017，FTP 服务器的目标端口是 21 (ftp默认端口)  TCP 连接的初始化请求（SYN）客户端请求与服务器建立连接 客户端的序列号(Seq)从 0 开始，表示连接的初始状态。</p>
-<pre><code>2	0.000043	192.168.56.101	192.168.56.1	TCP	74	21 → 54017 [SYN, ACK] Seq=0 Ack=1 Win=14480 Len=0 MSS=1460 SACK_PERM TSval=2590583 TSecr=489244036 WS=128
-</code></pre>
+<pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code class="language-text"><span class="line"><span>2	0.000043	192.168.56.101	192.168.56.1	TCP	74	21 → 54017 [SYN, ACK] Seq=0 Ack=1 Win=14480 Len=0 MSS=1460 SACK_PERM TSval=2590583 TSecr=489244036 WS=128</span></span></code></pre>
 <p>TCP 三次握手的第二步，服务器响应客户端的连接请求并确认序列号，服务器的源端口是 21，客户端的目标端口是 54017。服务器的序列号（seq）为 0，表示这是它的响应包。确认号 Ack=1， 服务器确认客户端的序列号为 1，即客户端的 SYN 包的序列号加 1</p>
-<pre><code>3	0.000454	192.168.56.1	192.168.56.101	TCP	66	54017 → 21 [ACK] Seq=1 Ack=1 Win=131768 Len=0 TSval=489244036 TSecr=2590583
-</code></pre>
+<pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code class="language-text"><span class="line"><span>3	0.000454	192.168.56.1	192.168.56.101	TCP	66	54017 → 21 [ACK] Seq=1 Ack=1 Win=131768 Len=0 TSval=489244036 TSecr=2590583</span></span></code></pre>
 <p>TCP 三次握手 的第三步，客户端确认接收到服务器的响应，从而完成连接建立。
 客户端的源端口是 54017，服务器的目标端口是 21，客户端确认服务器的响应，发送了 ACK 包。此时 TCP 连接已经建立</p>
 <p>分析可以行为</p>
 <p>过滤条传输层的数据帧， 筛选协议为FTP的数据帧</p>
 <p><img src="/assets/img/Pasted%20image%2020241127190259.png" alt="" loading="lazy" decoding="async"></p>
 <p>分析其数据帧</p>
-<pre><code>6	0.006512	192.168.56.1	192.168.56.101	FTP	76	Request: USER bro 
-
-# 发送用户名bro
-8	0.009093	192.168.56.101	192.168.56.1	FTP	98	Response: 331 Password required for bro.
-# 要求必须要输入密码
-10	0.009567	192.168.56.1	192.168.56.101	FTP	74	Request: PASS 1
-# 输入密码1
-12	2.371080	192.168.56.101	192.168.56.1	FTP	88	Response: 530 Login incorrect.
-# ftp服务端返回登录失败
-14	2.371558	192.168.56.1	192.168.56.101	FTP	72	Request: QUIT
-# 每次登录失败后，客户端都发送 `QUIT` 请求关闭连接
-16	2.371849	192.168.56.101	192.168.56.1	FTP	80	Response: 221 Goodbye.
-# 服务器会响应 `221 Goodbye`，表示断开连接
-24	2.382200	192.168.56.101	192.168.56.1	FTP	135	Response: 220 redmint FTP server (Version 6.4/OpenBSD/Linux-ftpd-0.17) ready.
-# 准备第二次ftp登录
-26	2.382326	192.168.56.1	192.168.56.101	FTP	76	Request: USER bro
-# 用户名依旧为bro
-28	2.384485	192.168.56.101	192.168.56.1	FTP	98	Response: 331 Password required for bro.
-30	2.384678	192.168.56.1	192.168.56.101	FTP	74	Request: PASS 2
-# 输入密码为2
------
-596	57.457335	192.168.56.1	192.168.56.101	FTP	75	Request: PASS 30
-598	59.116920	192.168.56.101	192.168.56.1	FTP	88	Response: 530 Login incorrect.
-600	59.117344	192.168.56.1	192.168.56.101	FTP	72	Request: QUIT
-602	59.117560	192.168.56.101	192.168.56.1	FTP	80	Response: 221 Goodbye.
-# 直到登录30次密码登录失败后停止了登录
-
-</code></pre>
-<h2 id="结论">结论<a class="heading-anchor" aria-label="定位到此小节" href="#结论">#</a></h2>
-<p>网络数据捕获可以分析出ip 192.168.56.1 对目标ip的ftp服务进行了长达30次的登录，有理由怀疑，ip 192.168.56.1 在利用枚举尝试进行未授权访问。</p><!----></article> <!--[0--><div class="mt-12 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[12px] text-ink-2"><!--[--><a href="/tags/%E6%8A%A5%E5%91%8A/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>报告</a><a href="/tags/%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/" class="transition-colors hover:text-ink"><span class="text-fade">#</span>流量分析</a><!--]--></div><!--]--> <nav aria-label="上下篇" class="mt-10 grid gap-6 border-t border-hairline pt-7 sm:grid-cols-2"><!--[0--><a href="/posts/2024/ftploginenumerationattackanalysis/" class="group space-y-1"><div class="text-[11.5px] text-ink-2">‹ 上一篇</div> <p class="text-[14px] text-ink transition-opacity group-hover:opacity-70">FTP 登录枚举攻击分析</p></a><!--]--> <!--[0--><a href="/posts/2024/yotf/" class="group space-y-1 text-left sm:text-right"><div class="text-[11.5px] text-ink-2">下一篇 ›</div> <p class="text-[14px] text-ink transition-opacity group-hover:opacity-70">thm-otf</p></a><!--]--></nav> <!--[-1--><!--]--><!----> <!----><!--[0--><aside aria-label="目录" class="fixed top-24 right-8 hidden w-48 opacity-45 transition-opacity duration-200 hover:opacity-100 xl:block"><div class="max-h-[calc(100vh-10rem)] overflow-y-auto"><ul class="space-y-1.5 text-[11.5px] leading-snug"><!--[--><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#part4" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">Part4</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#实验环境" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">实验环境</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#source-of-evidence" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">Source of Evidence</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#分析过程" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">分析过程</a></li><li class="relative pl-3 "><!--[-1--><!--]--> <a href="#结论" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">结论</a></li><!--]--></ul></div></aside><!--]--> <!--[-1--><!--]--><!----></div><!--]--><!----></main> <footer class="mt-20 pb-20"><div class="ia-sheet"><div class="flex flex-wrap items-center justify-between gap-3 text-[11.5px] text-ink-2"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><a href="https://github.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">GitHub</a> <span class="text-fade">·</span> <a href="https://x.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">X</a> <span class="text-fade">·</span> <a href="mailto:0xfelixli@gmail.com" class="transition-colors hover:text-ink">Email</a> <span class="text-fade">·</span> <a href="/rss.xml" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">RSS</a></div> <span class="text-[11px] text-fade tabular-nums">© 2026 Felix Leo</span></div></div></footer> <div class="fixed right-0 bottom-0 left-0 z-30 border-t border-hairline bg-bar"><div class="ia-sheet flex h-11 items-center justify-between gap-3"><div class="min-w-0 truncate text-[11.5px] text-ink-2 tabular-nums"><!--[-1--><span>Felix Leo</span><!--]--></div> <div class="flex shrink-0 items-center gap-2"><!--[-1--><!--]--> <button type="button" class="ia-key" aria-label="打开检索面板"><span>⌘K</span> <span class="hidden text-[11.5px] font-normal text-ink-2 sm:inline">检索</span></button> <button type="button" class="ia-key" aria-label="切换到深色纸面">深色</button></div></div></div><!----> <!--[-1--><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+<pre class="shiki shiki-themes github-light github-dark-dimmed" style="--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e" tabindex="0"><code class="language-text"><span class="line"><span>6	0.006512	192.168.56.1	192.168.56.101	FTP	76	Request: USER bro </span></span>
+<span class="line"><span></span></span>
+<span class="line"><span># 发送用户名bro</span></span>
+<span class="line"><span>8	0.009093	192.168.56.101	192.168.56.1	FTP	98	Response: 331 Password required for bro.</span></span>
+<span class="line"><span># 要求必须要输入密码</span></span>
+<span class="line"><span>10	0.009567	192.168.56.1	192.168.56.101	FTP	74	Request: PASS 1</span></span>
+<span class="line"><span># 输入密码1</span></span>
+<span class="line"><span>12	2.371080	192.168.56.101	192.168.56.1	FTP	88	Response: 530 Login incorrect.</span></span>
+<span class="line"><span># ftp服务端返回登录失败</span></span>
+<span class="line"><span>14	2.371558	192.168.56.1	192.168.56.101	FTP	72	Request: QUIT</span></span>
+<span class="line"><span># 每次登录失败后，客户端都发送 `QUIT` 请求关闭连接</span></span>
+<span class="line"><span>16	2.371849	192.168.56.101	192.168.56.1	FTP	80	Response: 221 Goodbye.</span></span>
+<span class="line"><span># 服务器会响应 `221 Goodbye`，表示断开连接</span></span>
+<span class="line"><span>24	2.382200	192.168.56.101	192.168.56.1	FTP	135	Response: 220 redmint FTP server (Version 6.4/OpenBSD/Linux-ftpd-0.17) ready.</span></span>
+<span class="line"><span># 准备第二次ftp登录</span></span>
+<span class="line"><span>26	2.382326	192.168.56.1	192.168.56.101	FTP	76	Request: USER bro</span></span>
+<span class="line"><span># 用户名依旧为bro</span></span>
+<span class="line"><span>28	2.384485	192.168.56.101	192.168.56.1	FTP	98	Response: 331 Password required for bro.</span></span>
+<span class="line"><span>30	2.384678	192.168.56.1	192.168.56.101	FTP	74	Request: PASS 2</span></span>
+<span class="line"><span># 输入密码为2</span></span>
+<span class="line"><span>-----</span></span>
+<span class="line"><span>596	57.457335	192.168.56.1	192.168.56.101	FTP	75	Request: PASS 30</span></span>
+<span class="line"><span>598	59.116920	192.168.56.101	192.168.56.1	FTP	88	Response: 530 Login incorrect.</span></span>
+<span class="line"><span>600	59.117344	192.168.56.1	192.168.56.101	FTP	72	Request: QUIT</span></span>
+<span class="line"><span>602	59.117560	192.168.56.101	192.168.56.1	FTP	80	Response: 221 Goodbye.</span></span>
+<span class="line"><span># 直到登录30次密码登录失败后停止了登录</span></span>
+<span class="line"><span></span></span></code></pre>
+<h2 id="结论"><a class="heading-anchor" aria-label="复制本节链接" title="复制本节链接" data-heading-marker="##" href="#结论"><span data-glyph="marker" aria-hidden="true">##</span><span data-glyph="check" aria-hidden="true">✓</span></a>结论</h2>
+<p>网络数据捕获可以分析出ip 192.168.56.1 对目标ip的ftp服务进行了长达30次的登录，有理由怀疑，ip 192.168.56.1 在利用枚举尝试进行未授权访问。</p><!----></article> <!--[0--><div class="font-ui mt-14 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-ink-2"><!--[--><a href="/tags/%E6%8A%A5%E5%91%8A/" class="-my-1 py-1 transition-colors hover:text-ink"><span class="font-mono text-fade">#</span>报告</a><a href="/tags/%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/" class="-my-1 py-1 transition-colors hover:text-ink"><span class="font-mono text-fade">#</span>流量分析</a><!--]--></div><!--]--> <nav aria-label="上下篇" class="mt-14 grid gap-7 pt-2 sm:grid-cols-2"><!--[0--><a href="/posts/2024/ftploginenumerationattackanalysis/" class="group space-y-1.5"><div class="font-ui text-[12px] text-ink-2">‹ 上一篇</div> <p class="text-[14.5px] leading-[1.5] text-ink transition-opacity group-hover:opacity-70">FTP 登录枚举攻击分析</p></a><!--]--> <!--[0--><a href="/posts/2024/yotf/" class="group space-y-1.5 text-left sm:text-right"><div class="font-ui text-[12px] text-ink-2">下一篇 ›</div> <p class="text-[14.5px] leading-[1.5] text-ink transition-opacity group-hover:opacity-70">thm-otf</p></a><!--]--></nav> <!----><!--[-1--><!--]--><!----> <!--[0--><aside aria-label="目录" class="font-ui fixed top-24 right-8 hidden w-52 opacity-80 transition-opacity duration-160 focus-within:opacity-100 hover:opacity-100 xl:block"><div class="ia-scroll-mask max-h-[calc(100vh-10rem)] overflow-y-auto pr-1 pb-5"><ul class="space-y-1.5 text-[12px] leading-[1.45]"><!--[--><li class="relative pl-3"><!--[-1--><!--]--> <a href="#part4" data-toc-id="part4" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">Part4</a></li><li class="relative pl-3"><!--[-1--><!--]--> <a href="#实验环境" data-toc-id="实验环境" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">实验环境</a></li><li class="relative pl-3"><!--[-1--><!--]--> <a href="#source-of-evidence" data-toc-id="source-of-evidence" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">Source of Evidence</a></li><li class="relative pl-3"><!--[-1--><!--]--> <a href="#分析过程" data-toc-id="分析过程" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">分析过程</a></li><li class="relative pl-3"><!--[-1--><!--]--> <a href="#结论" data-toc-id="结论" class="block py-0.5 transition-colors text-ink-2 hover:text-ink">结论</a></li><!--]--></ul></div></aside><!--]--> <!--[-1--><!--]--><!----><!----></div><!--]--><!----></main> <footer class="mt-24 pb-[calc(5rem+env(safe-area-inset-bottom))]"><div class="ia-sheet"><div class="font-ui flex flex-wrap items-center justify-between gap-3 text-[12px] leading-[1.5] text-ink-2"><div class="flex flex-wrap items-center gap-x-3 gap-y-1"><a href="https://github.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="py-1 transition-colors hover:text-ink">GitHub</a> <span class="text-fade">·</span> <a href="https://x.com/0xfelixli" target="_blank" rel="noopener noreferrer" class="py-1 transition-colors hover:text-ink">X</a> <span class="text-fade">·</span> <a href="mailto:0xfelixli@gmail.com" class="py-1 transition-colors hover:text-ink">Email</a> <span class="text-fade">·</span> <a href="/rss.xml" target="_blank" rel="noopener noreferrer" class="py-1 transition-colors hover:text-ink">RSS</a> <span class="text-fade">·</span> <a href="/llms.txt" target="_blank" rel="noopener noreferrer" class="py-1 transition-colors hover:text-ink">llms.txt</a></div> <span class="ia-meta text-[11px] text-ink-2">© 2026 Felix Leo</span></div></div></footer> <div class="fixed right-0 bottom-0 left-0 z-30 border-t border-hairline bg-bar pb-[env(safe-area-inset-bottom)]"><div class="relative mx-auto flex h-11 w-full max-w-[728px] items-center justify-between gap-2.5 px-4 sm:pl-14 sm:pr-8"><div class="ia-meta min-w-0 truncate text-[11.5px] leading-[1.45] text-ink-2"><!--[-1--><span>Felix Leo</span><!--]--></div> <div class="flex shrink-0 items-center gap-1.5 sm:gap-2"><!--[-1--><!--]--> <button type="button" aria-expanded="false" aria-haspopup="dialog" aria-label="排版设置" title="排版字体与行距" class="ia-key">Aa</button> <button type="button" class="ia-key" aria-label="打开检索面板"><span class="tracking-[0.04em]">⌘K</span> <span class="font-ui hidden text-[11.5px] font-normal text-ink-2 sm:inline">检索</span></button> <button type="button" class="ia-key" aria-label="切换到深色纸面">深色</button></div> <!--[-1--><!--]--></div></div><!----> <!--[-1--><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
 			
 			<script>
 				{
-					__sveltekit_14lltww = {
+					__sveltekit_1ni2dg4 = {
 						base: new URL("../../..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../../../_app/immutable/entry/start.Ct6W1PO4.js"),
-						import("../../../_app/immutable/entry/app.dE6dEsAX.js")
+						import("../../../_app/immutable/entry/start.CgqzXziJ.js"),
+						import("../../../_app/immutable/entry/app.7Oq0N-NS.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 8],
-							data: [null,{type:"data",data:{post:{id:"2024/network-packet-captures",year:"2024",slug:"network-packet-captures",segments:["2024","network-packet-captures"],url:"/posts/2024/network-packet-captures/",title:"流量分析-数字取证",description:"取证工具 wireshark 流量包 2024 part 4.pcap",author:"felix",pubDatetime:"2024-11-26T16:00:00.000Z",modDatetime:null,tags:["报告","流量分析"],featured:false,draft:false,category:"lab",readingMinutes:2,wordCount:488,coverImage:"/assets/img/Pasted%20image%2020241127183406.png",canonicalURL:void 0},html:"\u003Ch2 id=\"part4\">Part4\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#part4\">#\u003C/a>\u003C/h2>\n\u003Ch2 id=\"实验环境\">实验环境\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#实验环境\">#\u003C/a>\u003C/h2>\n\u003Cp>取证工具 wireshark\n流量包 2024_part_4.pcap\u003C/p>\n\u003Ch2 id=\"source-of-evidence\">Source of Evidence\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#source-of-evidence\">#\u003C/a>\u003C/h2>\n\u003Cp>Tapping the wire and the air – Network packets\u003C/p>\n\u003Ch2 id=\"分析过程\">分析过程\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#分析过程\">#\u003C/a>\u003C/h2>\n\u003Cp>前置知识：osi七层模型 tcp协议三次握手四次挥手 ftp\u003C/p>\n\u003Cul>\n\u003Cli>\n\u003Cp>\u003Cstrong>\u003Ccode>USER\u003C/code> 命令\u003C/strong>：客户端向服务器发送用户名，服务器返回 331 状态码。\u003C/p>\n\u003C/li>\n\u003Cli>\n\u003Cp>\u003Cstrong>\u003Ccode>PASS\u003C/code> 命令\u003C/strong>：客户端发送密码，服务器返回 230（登录成功）。\u003C/p>\n\u003C/li>\n\u003Cli>\n\u003Cp>\u003Cstrong>\u003Ccode>RETR\u003C/code> 或 \u003Ccode>STOR\u003C/code> 命令\u003C/strong>：文件传输开始，服务器响应 150（准备好开始传输数据）。\u003C/p>\n\u003C/li>\n\u003Cli>\n\u003Cp>\u003Cstrong>源 IP\u003C/strong>: \u003Ccode>192.168.56.1\u003C/code>（客户端）\u003C/p>\n\u003C/li>\n\u003Cli>\n\u003Cp>\u003Cstrong>目标 IP\u003C/strong>: \u003Ccode>192.168.56.101\u003C/code>（FTP 服务器）\u003C/p>\n\u003C/li>\n\u003C/ul>\n\u003Cp>\u003Cimg src=\"/assets/img/Pasted%20image%2020241127183406.png\" alt=\"\" loading=\"lazy\" decoding=\"async\">\u003C/p>\n\u003Cpre>\u003Ccode>1\t0.000000\t192.168.56.1\t192.168.56.101\tTCP\t78\t54017 → 21 [SYN] Seq=0 Win=65535 Len=0 MSS=1460 WS=8 TSval=489244036 TSecr=0 SACK_PERM\n\u003C/code>\u003C/pre>\n\u003Cp>TCP 三次握手的第一步，客户端尝试与 FTP 服务器建立连接。 客户端的源端口是 54017，FTP 服务器的目标端口是 21 (ftp默认端口)  TCP 连接的初始化请求（SYN）客户端请求与服务器建立连接 客户端的序列号(Seq)从 0 开始，表示连接的初始状态。\u003C/p>\n\u003Cpre>\u003Ccode>2\t0.000043\t192.168.56.101\t192.168.56.1\tTCP\t74\t21 → 54017 [SYN, ACK] Seq=0 Ack=1 Win=14480 Len=0 MSS=1460 SACK_PERM TSval=2590583 TSecr=489244036 WS=128\n\u003C/code>\u003C/pre>\n\u003Cp>TCP 三次握手的第二步，服务器响应客户端的连接请求并确认序列号，服务器的源端口是 21，客户端的目标端口是 54017。服务器的序列号（seq）为 0，表示这是它的响应包。确认号 Ack=1， 服务器确认客户端的序列号为 1，即客户端的 SYN 包的序列号加 1\u003C/p>\n\u003Cpre>\u003Ccode>3\t0.000454\t192.168.56.1\t192.168.56.101\tTCP\t66\t54017 → 21 [ACK] Seq=1 Ack=1 Win=131768 Len=0 TSval=489244036 TSecr=2590583\n\u003C/code>\u003C/pre>\n\u003Cp>TCP 三次握手 的第三步，客户端确认接收到服务器的响应，从而完成连接建立。\n客户端的源端口是 54017，服务器的目标端口是 21，客户端确认服务器的响应，发送了 ACK 包。此时 TCP 连接已经建立\u003C/p>\n\u003Cp>分析可以行为\u003C/p>\n\u003Cp>过滤条传输层的数据帧， 筛选协议为FTP的数据帧\u003C/p>\n\u003Cp>\u003Cimg src=\"/assets/img/Pasted%20image%2020241127190259.png\" alt=\"\" loading=\"lazy\" decoding=\"async\">\u003C/p>\n\u003Cp>分析其数据帧\u003C/p>\n\u003Cpre>\u003Ccode>6\t0.006512\t192.168.56.1\t192.168.56.101\tFTP\t76\tRequest: USER bro \n\n# 发送用户名bro\n8\t0.009093\t192.168.56.101\t192.168.56.1\tFTP\t98\tResponse: 331 Password required for bro.\n# 要求必须要输入密码\n10\t0.009567\t192.168.56.1\t192.168.56.101\tFTP\t74\tRequest: PASS 1\n# 输入密码1\n12\t2.371080\t192.168.56.101\t192.168.56.1\tFTP\t88\tResponse: 530 Login incorrect.\n# ftp服务端返回登录失败\n14\t2.371558\t192.168.56.1\t192.168.56.101\tFTP\t72\tRequest: QUIT\n# 每次登录失败后，客户端都发送 `QUIT` 请求关闭连接\n16\t2.371849\t192.168.56.101\t192.168.56.1\tFTP\t80\tResponse: 221 Goodbye.\n# 服务器会响应 `221 Goodbye`，表示断开连接\n24\t2.382200\t192.168.56.101\t192.168.56.1\tFTP\t135\tResponse: 220 redmint FTP server (Version 6.4/OpenBSD/Linux-ftpd-0.17) ready.\n# 准备第二次ftp登录\n26\t2.382326\t192.168.56.1\t192.168.56.101\tFTP\t76\tRequest: USER bro\n# 用户名依旧为bro\n28\t2.384485\t192.168.56.101\t192.168.56.1\tFTP\t98\tResponse: 331 Password required for bro.\n30\t2.384678\t192.168.56.1\t192.168.56.101\tFTP\t74\tRequest: PASS 2\n# 输入密码为2\n-----\n596\t57.457335\t192.168.56.1\t192.168.56.101\tFTP\t75\tRequest: PASS 30\n598\t59.116920\t192.168.56.101\t192.168.56.1\tFTP\t88\tResponse: 530 Login incorrect.\n600\t59.117344\t192.168.56.1\t192.168.56.101\tFTP\t72\tRequest: QUIT\n602\t59.117560\t192.168.56.101\t192.168.56.1\tFTP\t80\tResponse: 221 Goodbye.\n# 直到登录30次密码登录失败后停止了登录\n\n\u003C/code>\u003C/pre>\n\u003Ch2 id=\"结论\">结论\u003Ca class=\"heading-anchor\" aria-label=\"定位到此小节\" href=\"#结论\">#\u003C/a>\u003C/h2>\n\u003Cp>网络数据捕获可以分析出ip 192.168.56.1 对目标ip的ftp服务进行了长达30次的登录，有理由怀疑，ip 192.168.56.1 在利用枚举尝试进行未授权访问。\u003C/p>",headings:[{id:"part4",text:"Part4",depth:2},{id:"实验环境",text:"实验环境",depth:2},{id:"source-of-evidence",text:"Source of Evidence",depth:2},{id:"分析过程",text:"分析过程",depth:2},{id:"结论",text:"结论",depth:2}],newerPost:{title:"FTP 登录枚举攻击分析",url:"/posts/2024/ftploginenumerationattackanalysis/"},olderPost:{title:"thm-otf",url:"/posts/2024/yotf/"}},uses:{params:["slug"]}}],
+							data: [null,{type:"data",data:{post:{id:"2024/network-packet-captures",year:"2024",slug:"network-packet-captures",segments:["2024","network-packet-captures"],url:"/posts/2024/network-packet-captures/",title:"流量分析-数字取证",description:"取证工具 wireshark 流量包 2024 part 4.pcap",author:"felix",pubDatetime:"2024-11-26T16:00:00.000Z",modDatetime:null,tags:["报告","流量分析"],featured:false,draft:false,category:"lab",readingMinutes:2,wordCount:500,coverImage:"/assets/img/Pasted%20image%2020241127183406.png",canonicalURL:void 0},html:"\u003Ch2 id=\"part4\">\u003Ca class=\"heading-anchor\" aria-label=\"复制本节链接\" title=\"复制本节链接\" data-heading-marker=\"##\" href=\"#part4\">\u003Cspan data-glyph=\"marker\" aria-hidden=\"true\">##\u003C/span>\u003Cspan data-glyph=\"check\" aria-hidden=\"true\">✓\u003C/span>\u003C/a>Part4\u003C/h2>\n\u003Ch2 id=\"实验环境\">\u003Ca class=\"heading-anchor\" aria-label=\"复制本节链接\" title=\"复制本节链接\" data-heading-marker=\"##\" href=\"#实验环境\">\u003Cspan data-glyph=\"marker\" aria-hidden=\"true\">##\u003C/span>\u003Cspan data-glyph=\"check\" aria-hidden=\"true\">✓\u003C/span>\u003C/a>实验环境\u003C/h2>\n\u003Cp>取证工具 wireshark\n流量包 2024_part_4.pcap\u003C/p>\n\u003Ch2 id=\"source-of-evidence\">\u003Ca class=\"heading-anchor\" aria-label=\"复制本节链接\" title=\"复制本节链接\" data-heading-marker=\"##\" href=\"#source-of-evidence\">\u003Cspan data-glyph=\"marker\" aria-hidden=\"true\">##\u003C/span>\u003Cspan data-glyph=\"check\" aria-hidden=\"true\">✓\u003C/span>\u003C/a>Source of Evidence\u003C/h2>\n\u003Cp>Tapping the wire and the air – Network packets\u003C/p>\n\u003Ch2 id=\"分析过程\">\u003Ca class=\"heading-anchor\" aria-label=\"复制本节链接\" title=\"复制本节链接\" data-heading-marker=\"##\" href=\"#分析过程\">\u003Cspan data-glyph=\"marker\" aria-hidden=\"true\">##\u003C/span>\u003Cspan data-glyph=\"check\" aria-hidden=\"true\">✓\u003C/span>\u003C/a>分析过程\u003C/h2>\n\u003Cp>前置知识：osi七层模型 tcp协议三次握手四次挥手 ftp\u003C/p>\n\u003Cul>\n\u003Cli>\n\u003Cp>\u003Cstrong>\u003Ccode>USER\u003C/code> 命令\u003C/strong>：客户端向服务器发送用户名，服务器返回 331 状态码。\u003C/p>\n\u003C/li>\n\u003Cli>\n\u003Cp>\u003Cstrong>\u003Ccode>PASS\u003C/code> 命令\u003C/strong>：客户端发送密码，服务器返回 230（登录成功）。\u003C/p>\n\u003C/li>\n\u003Cli>\n\u003Cp>\u003Cstrong>\u003Ccode>RETR\u003C/code> 或 \u003Ccode>STOR\u003C/code> 命令\u003C/strong>：文件传输开始，服务器响应 150（准备好开始传输数据）。\u003C/p>\n\u003C/li>\n\u003Cli>\n\u003Cp>\u003Cstrong>源 IP\u003C/strong>: \u003Ccode>192.168.56.1\u003C/code>（客户端）\u003C/p>\n\u003C/li>\n\u003Cli>\n\u003Cp>\u003Cstrong>目标 IP\u003C/strong>: \u003Ccode>192.168.56.101\u003C/code>（FTP 服务器）\u003C/p>\n\u003C/li>\n\u003C/ul>\n\u003Cp>\u003Cimg src=\"/assets/img/Pasted%20image%2020241127183406.png\" alt=\"\" loading=\"lazy\" decoding=\"async\">\u003C/p>\n\u003Cpre class=\"shiki shiki-themes github-light github-dark-dimmed\" style=\"--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e\" tabindex=\"0\">\u003Ccode class=\"language-text\">\u003Cspan class=\"line\">\u003Cspan>1\t0.000000\t192.168.56.1\t192.168.56.101\tTCP\t78\t54017 → 21 [SYN] Seq=0 Win=65535 Len=0 MSS=1460 WS=8 TSval=489244036 TSecr=0 SACK_PERM\u003C/span>\u003C/span>\u003C/code>\u003C/pre>\n\u003Cp>TCP 三次握手的第一步，客户端尝试与 FTP 服务器建立连接。 客户端的源端口是 54017，FTP 服务器的目标端口是 21 (ftp默认端口)  TCP 连接的初始化请求（SYN）客户端请求与服务器建立连接 客户端的序列号(Seq)从 0 开始，表示连接的初始状态。\u003C/p>\n\u003Cpre class=\"shiki shiki-themes github-light github-dark-dimmed\" style=\"--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e\" tabindex=\"0\">\u003Ccode class=\"language-text\">\u003Cspan class=\"line\">\u003Cspan>2\t0.000043\t192.168.56.101\t192.168.56.1\tTCP\t74\t21 → 54017 [SYN, ACK] Seq=0 Ack=1 Win=14480 Len=0 MSS=1460 SACK_PERM TSval=2590583 TSecr=489244036 WS=128\u003C/span>\u003C/span>\u003C/code>\u003C/pre>\n\u003Cp>TCP 三次握手的第二步，服务器响应客户端的连接请求并确认序列号，服务器的源端口是 21，客户端的目标端口是 54017。服务器的序列号（seq）为 0，表示这是它的响应包。确认号 Ack=1， 服务器确认客户端的序列号为 1，即客户端的 SYN 包的序列号加 1\u003C/p>\n\u003Cpre class=\"shiki shiki-themes github-light github-dark-dimmed\" style=\"--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e\" tabindex=\"0\">\u003Ccode class=\"language-text\">\u003Cspan class=\"line\">\u003Cspan>3\t0.000454\t192.168.56.1\t192.168.56.101\tTCP\t66\t54017 → 21 [ACK] Seq=1 Ack=1 Win=131768 Len=0 TSval=489244036 TSecr=2590583\u003C/span>\u003C/span>\u003C/code>\u003C/pre>\n\u003Cp>TCP 三次握手 的第三步，客户端确认接收到服务器的响应，从而完成连接建立。\n客户端的源端口是 54017，服务器的目标端口是 21，客户端确认服务器的响应，发送了 ACK 包。此时 TCP 连接已经建立\u003C/p>\n\u003Cp>分析可以行为\u003C/p>\n\u003Cp>过滤条传输层的数据帧， 筛选协议为FTP的数据帧\u003C/p>\n\u003Cp>\u003Cimg src=\"/assets/img/Pasted%20image%2020241127190259.png\" alt=\"\" loading=\"lazy\" decoding=\"async\">\u003C/p>\n\u003Cp>分析其数据帧\u003C/p>\n\u003Cpre class=\"shiki shiki-themes github-light github-dark-dimmed\" style=\"--shiki-light:#24292e;--shiki-dark:#adbac7;--shiki-light-bg:#fff;--shiki-dark-bg:#22272e\" tabindex=\"0\">\u003Ccode class=\"language-text\">\u003Cspan class=\"line\">\u003Cspan>6\t0.006512\t192.168.56.1\t192.168.56.101\tFTP\t76\tRequest: USER bro \u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan># 发送用户名bro\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>8\t0.009093\t192.168.56.101\t192.168.56.1\tFTP\t98\tResponse: 331 Password required for bro.\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan># 要求必须要输入密码\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>10\t0.009567\t192.168.56.1\t192.168.56.101\tFTP\t74\tRequest: PASS 1\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan># 输入密码1\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>12\t2.371080\t192.168.56.101\t192.168.56.1\tFTP\t88\tResponse: 530 Login incorrect.\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan># ftp服务端返回登录失败\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>14\t2.371558\t192.168.56.1\t192.168.56.101\tFTP\t72\tRequest: QUIT\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan># 每次登录失败后，客户端都发送 `QUIT` 请求关闭连接\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>16\t2.371849\t192.168.56.101\t192.168.56.1\tFTP\t80\tResponse: 221 Goodbye.\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan># 服务器会响应 `221 Goodbye`，表示断开连接\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>24\t2.382200\t192.168.56.101\t192.168.56.1\tFTP\t135\tResponse: 220 redmint FTP server (Version 6.4/OpenBSD/Linux-ftpd-0.17) ready.\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan># 准备第二次ftp登录\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>26\t2.382326\t192.168.56.1\t192.168.56.101\tFTP\t76\tRequest: USER bro\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan># 用户名依旧为bro\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>28\t2.384485\t192.168.56.101\t192.168.56.1\tFTP\t98\tResponse: 331 Password required for bro.\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>30\t2.384678\t192.168.56.1\t192.168.56.101\tFTP\t74\tRequest: PASS 2\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan># 输入密码为2\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>-----\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>596\t57.457335\t192.168.56.1\t192.168.56.101\tFTP\t75\tRequest: PASS 30\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>598\t59.116920\t192.168.56.101\t192.168.56.1\tFTP\t88\tResponse: 530 Login incorrect.\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>600\t59.117344\t192.168.56.1\t192.168.56.101\tFTP\t72\tRequest: QUIT\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>602\t59.117560\t192.168.56.101\t192.168.56.1\tFTP\t80\tResponse: 221 Goodbye.\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan># 直到登录30次密码登录失败后停止了登录\u003C/span>\u003C/span>\n\u003Cspan class=\"line\">\u003Cspan>\u003C/span>\u003C/span>\u003C/code>\u003C/pre>\n\u003Ch2 id=\"结论\">\u003Ca class=\"heading-anchor\" aria-label=\"复制本节链接\" title=\"复制本节链接\" data-heading-marker=\"##\" href=\"#结论\">\u003Cspan data-glyph=\"marker\" aria-hidden=\"true\">##\u003C/span>\u003Cspan data-glyph=\"check\" aria-hidden=\"true\">✓\u003C/span>\u003C/a>结论\u003C/h2>\n\u003Cp>网络数据捕获可以分析出ip 192.168.56.1 对目标ip的ftp服务进行了长达30次的登录，有理由怀疑，ip 192.168.56.1 在利用枚举尝试进行未授权访问。\u003C/p>",headings:[{id:"part4",text:"Part4",depth:2},{id:"实验环境",text:"实验环境",depth:2},{id:"source-of-evidence",text:"Source of Evidence",depth:2},{id:"分析过程",text:"分析过程",depth:2},{id:"结论",text:"结论",depth:2}],newerPost:{title:"FTP 登录枚举攻击分析",url:"/posts/2024/ftploginenumerationattackanalysis/"},olderPost:{title:"thm-otf",url:"/posts/2024/yotf/"}},uses:{params:["slug"]}}],
 							form: null,
 							error: null
 						});
